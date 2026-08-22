@@ -4,9 +4,7 @@ import { NotificationProvider, useNotifications } from './context/NotificationCo
 import { Navbar } from './components/Navbar.tsx';
 import { NotificationDrawer } from './components/NotificationDrawer.tsx';
 import { AuditLogsModal } from './views/AuditLogsModal.tsx';
-import { DatabaseManagementModal } from './components/DatabaseManagementModal.tsx';
 import { EmailVerificationModal } from './components/EmailVerificationModal.tsx';
-import { syncAllToFirestore } from './services/firebase.ts';
 
 // Views
 import { LoginView } from './views/LoginView.tsx';
@@ -34,13 +32,7 @@ const AppContent: React.FC = () => {
   const [activeTab, setActiveTab] = useState('dashboard');
   const [selectedEmpId, setSelectedEmpId] = useState<string | undefined>(undefined);
   const [isAuditModalOpen, setIsAuditModalOpen] = useState(false);
-  const [isDatabaseModalOpen, setIsDatabaseModalOpen] = useState(false);
   const [isEmailVerifModalOpen, setIsEmailVerifModalOpen] = useState(false);
-
-  // Auto-seed Firestore on initial app boot so collections appear immediately in Firebase console
-  useEffect(() => {
-    syncAllToFirestore().catch(e => console.warn('Background Firestore sync note:', e));
-  }, []);
 
   if (loading) {
     return (
@@ -92,7 +84,6 @@ const AppContent: React.FC = () => {
         activeTab={activeTab}
         onTabChange={handleNavigate}
         onOpenAuditLogs={() => setIsAuditModalOpen(true)}
-        onOpenDatabaseModal={() => setIsDatabaseModalOpen(true)}
         onOpenEmailVerification={() => setIsEmailVerifModalOpen(true)}
       />
 
@@ -138,12 +129,6 @@ const AppContent: React.FC = () => {
       <AuditLogsModal
         isOpen={isAuditModalOpen}
         onClose={() => setIsAuditModalOpen(false)}
-      />
-
-      {/* Firebase Dual-Database Console Modal */}
-      <DatabaseManagementModal
-        isOpen={isDatabaseModalOpen}
-        onClose={() => setIsDatabaseModalOpen(false)}
       />
 
       {/* Email Verification OTP Modal */}

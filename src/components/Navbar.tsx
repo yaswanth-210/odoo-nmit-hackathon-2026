@@ -243,16 +243,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                   </button>
                 )}
 
-                {onOpenDatabaseModal && (
-                  <button
-                    onClick={onOpenDatabaseModal}
-                    className="w-full text-left px-3 py-2 hover:bg-slate-800/80 flex items-center gap-2 text-purple-300 cursor-pointer"
-                  >
-                    <Database className="w-3.5 h-3.5 text-purple-400" />
-                    Firebase Database Hub
-                  </button>
-                )}
-
                 <div className="border-t border-slate-800 my-1" />
 
                 <button

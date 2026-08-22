@@ -1,5 +1,13 @@
 import { initializeApp, getApps, getApp } from 'firebase/app';
 import {
+  getAuth,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  signOut as fbSignOut,
+  onAuthStateChanged as fbOnAuthStateChanged,
+  type User as FirebaseUser,
+} from 'firebase/auth';
+import {
   getFirestore,
   collection,
   doc,
@@ -30,6 +38,77 @@ export const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
 export const db = firebaseConfig.firestoreDatabaseId && firebaseConfig.firestoreDatabaseId !== '(default)'
   ? getFirestore(app, firebaseConfig.firestoreDatabaseId)
   : getFirestore(app);
+
+// Firebase Auth instance (Email/Password)
+export const auth = getAuth(app);
+
+/**
+ * Firebase Authentication helpers.
+ * Use these to sign in, sign up, sign out, and observe session state.
+ * Session is automatically persisted by Firebase across browser restarts.
+ */
+export const firebaseAuth = {
+  /** Sign in an existing Firebase Auth user with email + password */
+  signIn: (email: string, password: string) =>
+    signInWithEmailAndPassword(auth, email, password),
+
+  /** Create a new Firebase Auth account with email + password */
+  signUp: (email: string, password: string) =>
+    createUserWithEmailAndPassword(auth, email, password),
+
+  /** Sign the current user out of Firebase Auth */
+  signOut: () => fbSignOut(auth),
+
+  /** Subscribe to Firebase auth state changes (returns unsubscribe fn) */
+  onStateChanged: (callback: (user: FirebaseUser | null) => void) =>
+    fbOnAuthStateChanged(auth, callback),
+
+  /** Get the currently signed-in Firebase user (null if not signed in) */
+  getCurrentUser: () => auth.currentUser,
+};
+
+// ----------------------------------------------------
+// LOGIN ACTIVITY LOGGER
+// ----------------------------------------------------
+
+export interface LoginActivityRecord {
+  id: string;
+  email: string;
+  name: string;
+  role: string;
+  employeeId: string;
+  firebaseUid: string | null;
+  loginAt: string;
+  status: 'success' | 'failed';
+  browser: string;
+  platform: string;
+  ipHint: string;
+}
+
+/**
+ * Save a login event to the 'login_activity' Firestore collection.
+ * Called after every successful login so activity is visible in Firebase Console.
+ */
+export async function saveLoginActivity(
+  details: Omit<LoginActivityRecord, 'id' | 'loginAt' | 'browser' | 'platform' | 'ipHint'>
+): Promise<void> {
+  try {
+    const id = `login_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
+    const record: LoginActivityRecord = {
+      id,
+      ...details,
+      loginAt: new Date().toISOString(),
+      browser: navigator.userAgent.split(' ').slice(-1)[0] || 'Unknown',
+      platform: navigator.platform || 'Unknown',
+      ipHint: 'client-side', // Server-side IP not available from browser
+    };
+    await setDoc(doc(db, 'login_activity', id), record);
+    console.log('Login activity saved to Firestore:', record.email);
+  } catch (err) {
+    // Non-fatal — never block login due to logging failure
+    console.warn('Failed to save login activity to Firestore:', err);
+  }
+}
 
 // ----------------------------------------------------
 // DATABASE 1: USER CREDENTIALS & LOGIN DATABASE

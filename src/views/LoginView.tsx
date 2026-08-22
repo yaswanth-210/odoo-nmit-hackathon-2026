@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Layers, Eye, EyeOff, Lock, Mail, ArrowRight, CheckCircle2, AlertTriangle, KeyRound, UserPlus, Database, ShieldCheck } from 'lucide-react';
+import { Layers, Eye, EyeOff, Lock, Mail, ArrowRight, CheckCircle2, AlertTriangle, KeyRound, UserPlus, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.tsx';
-import { DatabaseManagementModal } from '../components/DatabaseManagementModal.tsx';
 import { EmailVerificationModal } from '../components/EmailVerificationModal.tsx';
 
 interface LoginViewProps {
@@ -22,7 +21,6 @@ export const LoginView: React.FC<LoginViewProps> = ({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(initialSuccessMessage || null);
-  const [showDbModal, setShowDbModal] = useState(false);
   const [showVerifModal, setShowVerifModal] = useState(false);
 
   useEffect(() => {
@@ -207,29 +205,10 @@ export const LoginView: React.FC<LoginViewProps> = ({
             </button>
           </div>
 
-          {/* Firebase Database Status Bar */}
-          <div className="flex items-center justify-between px-3 py-2 bg-[#090d18] border border-slate-800/90 rounded-lg text-[11px]">
-            <div className="flex items-center gap-2 text-slate-400">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span>Firebase Dual-Database: <strong className="text-purple-300">Connected</strong></span>
-            </div>
-            <button
-              type="button"
-              onClick={() => setShowDbModal(true)}
-              className="text-purple-400 hover:text-purple-300 font-semibold flex items-center gap-1 cursor-pointer transition text-[10px]"
-            >
-              <Database className="w-3 h-3" />
-              Inspect DBs
-            </button>
-          </div>
         </div>
       </div>
 
       {/* Modals */}
-      <DatabaseManagementModal
-        isOpen={showDbModal}
-        onClose={() => setShowDbModal(false)}
-      />
       <EmailVerificationModal
         isOpen={showVerifModal}
         onClose={() => setShowVerifModal(false)}
