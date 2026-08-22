@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Layers, Eye, EyeOff, Lock, Mail, ArrowRight, CheckCircle2, AlertTriangle, KeyRound, UserPlus, ShieldCheck } from 'lucide-react';
+import { Layers, Eye, EyeOff, Lock, Mail, ArrowRight, CheckCircle2, AlertTriangle, UserPlus, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.tsx';
 import { EmailVerificationModal } from '../components/EmailVerificationModal.tsx';
 
@@ -73,23 +73,6 @@ export const LoginView: React.FC<LoginViewProps> = ({
           <p className="text-xs text-slate-400 mt-1">Enterprise Workforce & Payroll Management Portal</p>
         </div>
 
-        {/* Master Admin Credentials Information Card */}
-        <div id="admin-credentials-banner" className="mb-4 p-3.5 bg-gradient-to-br from-[#131b2e] to-[#101726] border border-purple-800/40 rounded-lg shadow-inner">
-          <div className="flex items-center gap-2 mb-2 text-purple-300 text-xs font-semibold">
-            <KeyRound className="w-3.5 h-3.5 text-purple-400 shrink-0" />
-            <span>Master Administrator Credentials</span>
-          </div>
-          <div className="space-y-1.5 font-mono text-[11px] bg-black/40 p-2.5 rounded border border-slate-800">
-            <div className="flex justify-between items-center text-slate-300">
-              <span className="text-slate-400">Email:</span>
-              <span className="text-purple-300 font-semibold selection:bg-purple-700">admin@dayflow.com</span>
-            </div>
-            <div className="flex justify-between items-center text-slate-300">
-              <span className="text-slate-400">Password:</span>
-              <span className="text-purple-300 font-semibold selection:bg-purple-700">Admin@Dayflow2026</span>
-            </div>
-          </div>
-        </div>
 
         {/* Success Message Alert */}
         {successMessage && (

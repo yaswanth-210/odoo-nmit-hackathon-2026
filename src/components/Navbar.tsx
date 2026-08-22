@@ -18,6 +18,8 @@ import {
   X,
   History,
   MailCheck,
+  Ticket,
+  Briefcase,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.tsx';
 import { useNotifications } from '../context/NotificationContext.tsx';
@@ -56,31 +58,54 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   const employeeLinks = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
+    { id: 'projects', label: 'Work & Projects', icon: Briefcase },
     { id: 'profile', label: 'My Profile', icon: UserIcon },
     { id: 'attendance', label: 'Attendance', icon: CalendarCheck },
     { id: 'leave', label: 'Time Off', icon: Calendar },
+    { id: 'tokens', label: 'Raise Token / Claims', icon: Ticket },
+    { id: 'payroll', label: 'Payroll', icon: CreditCard },
+  ];
+
+  const managerLinks = [
+    { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
+    { id: 'projects', label: 'Assign & Track Projects', icon: Briefcase },
+    { id: 'profile', label: 'My Profile', icon: UserIcon },
+    { id: 'attendance', label: 'Attendance', icon: CalendarCheck },
+    { id: 'leave', label: 'Time Off', icon: Calendar },
+    { id: 'tokens', label: 'Raise Token / Claims', icon: Ticket },
     { id: 'payroll', label: 'Payroll', icon: CreditCard },
   ];
 
   const hrLinks = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
+    { id: 'projects', label: 'Project Work & Deadlines', icon: Briefcase },
     { id: 'employees', label: 'Employees', icon: Users },
     { id: 'attendance', label: 'Attendance', icon: CalendarCheck },
     { id: 'leaves', label: 'Leave Approvals', icon: FileCheck2 },
+    { id: 'tokens', label: 'Token Requests & Claims', icon: Ticket },
     { id: 'payroll', label: 'Payroll', icon: CreditCard },
     { id: 'reports', label: 'Reports & Analytics', icon: BarChart3 },
   ];
 
   const adminLinks = [
     { id: 'dashboard', label: 'Admin Dashboard', icon: LayoutDashboard },
+    { id: 'projects', label: 'Project Work & Deadlines', icon: Briefcase },
     { id: 'employees', label: 'HR Team', icon: Users },
     { id: 'attendance', label: 'Attendance Oversight', icon: CalendarCheck },
     { id: 'leaves', label: 'HR Leave Approvals', icon: FileCheck2 },
+    { id: 'tokens', label: 'Token Requests & Claims', icon: Ticket },
     { id: 'payroll', label: 'Payroll Oversight', icon: CreditCard },
     { id: 'reports', label: 'Reports & Analytics', icon: BarChart3 },
   ];
 
-  const links = user.role === 'ADMIN' ? adminLinks : user.role === 'HR' ? hrLinks : employeeLinks;
+  const links =
+    user.role === 'ADMIN'
+      ? adminLinks
+      : user.role === 'HR'
+      ? hrLinks
+      : user.role === 'MANAGER'
+      ? managerLinks
+      : employeeLinks;
 
   const getRoleBadge = (role: UserRole) => {
     switch (role) {
@@ -88,6 +113,8 @@ export const Navbar: React.FC<NavbarProps> = ({
         return <span className="px-1.5 py-0.5 text-[10px] font-semibold bg-rose-950/80 border border-rose-800 text-rose-300 rounded">ADMIN</span>;
       case 'HR':
         return <span className="px-1.5 py-0.5 text-[10px] font-semibold bg-blue-950/80 border border-blue-800 text-blue-300 rounded">HR</span>;
+      case 'MANAGER':
+        return <span className="px-1.5 py-0.5 text-[10px] font-semibold bg-purple-950/80 border border-purple-800 text-purple-300 rounded">MANAGER</span>;
       default:
         return <span className="px-1.5 py-0.5 text-[10px] font-semibold bg-emerald-950/80 border border-emerald-800 text-emerald-300 rounded">EMP</span>;
     }

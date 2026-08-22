@@ -11,6 +11,8 @@ import {
   FirebaseDatabaseStatus,
   UserCredentialRecord,
   EmailVerificationRecord,
+  TokenRequest,
+  WorkAssignment,
 } from '../types.ts';
 
 const TOKEN_KEY = 'dayflow_auth_token';
@@ -43,9 +45,18 @@ async function request<T>(endpoint: string, options: RequestInit = {}): Promise<
     headers,
   });
 
-  const data = await res.json();
+  const text = await res.text();
+  let data: any = {};
+  if (text) {
+    try {
+      data = JSON.parse(text);
+    } catch {
+      data = { error: text };
+    }
+  }
+
   if (!res.ok) {
-    throw new Error(data.error || `Request failed with status ${res.status}`);
+    throw new Error(data.error || data.message || `Request failed with status ${res.status}`);
   }
 
   return data as T;
@@ -240,6 +251,66 @@ export const api = {
     request<Employee['salaryDetails']>(`/api/payroll/${employeeId}`, {
       method: 'PUT',
       body: JSON.stringify(salaryData),
+    }),
+
+  // Token Requests & Claims (Hardware repairs, advances, reimbursements, issues)
+  getMyTokens: (params?: { status?: string; category?: string }) => {
+    const query = new URLSearchParams(params as Record<string, string> || {}).toString();
+    return request<TokenRequest[]>(`/api/tokens/my?${query}`);
+  },
+  getAllTokens: (params?: { employeeId?: string; status?: string; category?: string }) => {
+    const query = new URLSearchParams(params as Record<string, string> || {}).toString();
+    return request<TokenRequest[]>(`/api/tokens/all?${query}`);
+  },
+  createToken: (payload: {
+    category: string;
+    title: string;
+    description: string;
+    amount?: number;
+    priority?: string;
+    attachment?: string;
+  }) =>
+    request<TokenRequest>('/api/tokens', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+  updateTokenStatus: (id: string, payload: { status: string; adminComment?: string }) =>
+    request<TokenRequest>(`/api/tokens/${id}/status`, {
+      method: 'PUT',
+      body: JSON.stringify(payload),
+    }),
+
+  // Project Work & Timeline Assignments
+  getMyProjects: (params?: { status?: string }) => {
+    const query = new URLSearchParams(params as Record<string, string> || {}).toString();
+    return request<WorkAssignment[]>(`/api/projects/my?${query}`);
+  },
+  getAllProjects: (params?: { employeeId?: string; managerId?: string; status?: string }) => {
+    const query = new URLSearchParams(params as Record<string, string> || {}).toString();
+    return request<WorkAssignment[]>(`/api/projects/all?${query}`);
+  },
+  createProject: (payload: {
+    title: string;
+    projectName: string;
+    description: string;
+    assignedTo: { employeeId: string; employeeName: string; department?: string }[];
+    startDate: string;
+    deadline: string;
+    priority?: string;
+    color?: string;
+  }) =>
+    request<WorkAssignment>('/api/projects', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+  updateProject: (id: string, payload: Partial<WorkAssignment>) =>
+    request<WorkAssignment>(`/api/projects/${id}`, {
+      method: 'PUT',
+      body: JSON.stringify(payload),
+    }),
+  deleteProject: (id: string) =>
+    request<{ message: string }>(`/api/projects/${id}`, {
+      method: 'DELETE',
     }),
 
   // Notifications

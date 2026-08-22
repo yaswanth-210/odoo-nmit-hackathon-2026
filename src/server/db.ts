@@ -11,6 +11,9 @@ import {
   AuditLog,
   UserCredentialRecord,
   EmailVerificationRecord,
+  TokenRequest,
+  TokenStatus,
+  WorkAssignment,
 } from '../types.ts';
 
 interface DatabaseSchema {
@@ -21,6 +24,8 @@ interface DatabaseSchema {
   payroll: PayrollRecord[];
   notifications: AppNotification[];
   auditLogs: AuditLog[];
+  tokens?: TokenRequest[];
+  projects?: WorkAssignment[];
   userCredentials?: UserCredentialRecord[];
   emailVerifications?: EmailVerificationRecord[];
 }
@@ -142,6 +147,8 @@ function getInitialData(): DatabaseSchema {
     payroll,
     notifications,
     auditLogs,
+    tokens: [],
+    projects: [],
   };
 }
 
@@ -213,9 +220,11 @@ class Database {
           });
         }
 
-        // Ensure userCredentials and emailVerifications are arrays
+        // Ensure userCredentials, emailVerifications, tokens, and projects are arrays
         parsed.userCredentials = parsed.userCredentials || [];
         parsed.emailVerifications = parsed.emailVerifications || [];
+        parsed.tokens = parsed.tokens || [];
+        parsed.projects = parsed.projects || [];
 
         // Ensure user credentials exist for all users
         parsed.users.forEach(u => {
@@ -892,6 +901,198 @@ class Database {
 
   public getAuditLogs(): AuditLog[] {
     return this.data.auditLogs.slice(0, 50);
+  }
+
+  // ----------------------------------------------------
+  // TOKEN REQUESTS & COMPANY CLAIMS (REPAIRS, LOANS, EXPENSES)
+  // ----------------------------------------------------
+  public getTokens(filter?: { employeeId?: string; status?: string; category?: string }): TokenRequest[] {
+    let list = this.data.tokens || [];
+    if (filter?.employeeId) {
+      list = list.filter(t => t.employeeId === filter.employeeId);
+    }
+    if (filter?.status && filter.status !== 'All') {
+      list = list.filter(t => t.status === filter.status);
+    }
+    if (filter?.category && filter.category !== 'All') {
+      list = list.filter(t => t.category === filter.category);
+    }
+    return list.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+  }
+
+  public createToken(token: Omit<TokenRequest, 'id' | 'createdAt' | 'status'>): TokenRequest {
+    const id = `tok_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
+    const newToken: TokenRequest = {
+      ...token,
+      id,
+      status: 'Pending',
+      createdAt: new Date().toISOString(),
+    };
+    if (!this.data.tokens) this.data.tokens = [];
+    this.data.tokens.unshift(newToken);
+
+    // Notify HR / Admins about new token request
+    const hrUsers = this.data.users.filter(u => u.role === 'HR' || u.role === 'ADMIN');
+    const amountStr = token.amount ? ` (Claim: ₹${token.amount.toLocaleString('en-IN')})` : '';
+    for (const u of hrUsers) {
+      this.createNotification({
+        userId: u.id,
+        employeeId: token.employeeId,
+        title: `New Token: ${token.category}`,
+        message: `${token.employeeName} (${token.employeeId}) raised a token: "${token.title}"${amountStr}. Priority: ${token.priority}.`,
+        type: 'token',
+      });
+    }
+
+    this.addAuditLog(
+      'TOKEN_RAISED',
+      token.employeeName,
+      token.employeeId,
+      `Raised ${token.category} token: ${token.title}${amountStr}`
+    );
+
+    this.save();
+    return newToken;
+  }
+
+  public updateTokenStatus(
+    id: string,
+    status: TokenStatus,
+    adminComment: string,
+    approvedBy: string
+  ): TokenRequest | null {
+    if (!this.data.tokens) this.data.tokens = [];
+    const token = this.data.tokens.find(t => t.id === id);
+    if (!token) return null;
+
+    token.status = status;
+    token.adminComment = adminComment || (status === 'Approved' ? 'Approved by HR/Admin' : 'Updated by HR/Admin');
+    token.approvedBy = approvedBy;
+    token.updatedAt = new Date().toISOString();
+
+    // Notify applicant employee
+    const empUser = this.findUserByEmployeeId(token.employeeId);
+    if (empUser) {
+      const amountStr = token.amount ? ` for ₹${token.amount.toLocaleString('en-IN')}` : '';
+      this.createNotification({
+        userId: empUser.id,
+        employeeId: token.employeeId,
+        title: `Token Request ${status}`,
+        message: `Your token "${token.title}" (${token.category}${amountStr}) was marked as ${status} by ${approvedBy}. Remarks: ${token.adminComment}`,
+        type: 'token',
+      });
+    }
+
+    this.addAuditLog(
+      `TOKEN_${status.toUpperCase()}`,
+      approvedBy,
+      token.employeeId,
+      `Token "${token.title}" marked as ${status}: ${adminComment}`
+    );
+
+    this.save();
+    return token;
+  }
+
+  // ----------------------------------------------------
+  // PROJECT WORK ASSIGNMENT & TIMELINE / DEADLINE MANAGEMENT
+  // ----------------------------------------------------
+  public getProjects(filter?: { employeeId?: string; managerId?: string; status?: string }): WorkAssignment[] {
+    let list = this.data.projects || [];
+    if (filter?.employeeId) {
+      list = list.filter(p => p.assignedTo.some(a => a.employeeId === filter.employeeId) || p.assignedBy.employeeId === filter.employeeId);
+    }
+    if (filter?.managerId) {
+      list = list.filter(p => p.assignedBy.employeeId === filter.managerId);
+    }
+    if (filter?.status && filter.status !== 'All') {
+      list = list.filter(p => p.status === filter.status);
+    }
+    return list.sort((a, b) => new Date(a.deadline).getTime() - new Date(b.deadline).getTime());
+  }
+
+  public findProjectById(id: string): WorkAssignment | undefined {
+    return (this.data.projects || []).find(p => p.id === id);
+  }
+
+  public createProject(
+    project: Omit<WorkAssignment, 'id' | 'createdAt'> & { id?: string }
+  ): WorkAssignment {
+    const id = project.id || `proj_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
+    const newProject: WorkAssignment = {
+      ...project,
+      id,
+      status: project.status || 'To Do',
+      progress: project.progress !== undefined ? project.progress : 0,
+      createdAt: new Date().toISOString(),
+    };
+    if (!this.data.projects) this.data.projects = [];
+    this.data.projects.unshift(newProject);
+
+    // Notify each assigned employee
+    for (const member of newProject.assignedTo) {
+      const empUser = this.findUserByEmployeeId(member.employeeId);
+      if (empUser) {
+        this.createNotification({
+          userId: empUser.id,
+          employeeId: member.employeeId,
+          title: `New Project Work Assigned: ${newProject.projectName}`,
+          message: `Manager ${newProject.assignedBy.name} assigned you to "${newProject.title}". Deadline: ${newProject.deadline} (Priority: ${newProject.priority}). Check your Calendar for timeline dates.`,
+          type: 'project',
+        });
+      }
+    }
+
+    this.addAuditLog(
+      'PROJECT_ASSIGNED',
+      newProject.assignedBy.name,
+      newProject.id,
+      `Assigned project "${newProject.projectName}: ${newProject.title}" to ${newProject.assignedTo.map(a => a.employeeName).join(', ')} (Deadline: ${newProject.deadline})`
+    );
+
+    this.save();
+    return newProject;
+  }
+
+  public updateProject(
+    id: string,
+    updates: Partial<WorkAssignment>,
+    modifierName: string
+  ): WorkAssignment | null {
+    if (!this.data.projects) this.data.projects = [];
+    const idx = this.data.projects.findIndex(p => p.id === id);
+    if (idx === -1) return null;
+
+    const existing = this.data.projects[idx];
+    const updated: WorkAssignment = {
+      ...existing,
+      ...updates,
+      updatedAt: new Date().toISOString(),
+    };
+
+    this.data.projects[idx] = updated;
+
+    this.addAuditLog(
+      'PROJECT_UPDATED',
+      modifierName,
+      id,
+      `Updated work assignment "${updated.title}" — Status: ${updated.status}, Progress: ${updated.progress}%`
+    );
+
+    this.save();
+    return updated;
+  }
+
+  public deleteProject(id: string, deleterName: string): boolean {
+    if (!this.data.projects) return false;
+    const initialLen = this.data.projects.length;
+    this.data.projects = this.data.projects.filter(p => p.id !== id);
+    if (this.data.projects.length !== initialLen) {
+      this.addAuditLog('PROJECT_DELETED', deleterName, id, `Deleted project task assignment ${id}`);
+      this.save();
+      return true;
+    }
+    return false;
   }
 
   // ----------------------------------------------------

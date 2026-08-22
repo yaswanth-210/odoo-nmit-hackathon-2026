@@ -46,9 +46,17 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
   const isHRorAdmin = user?.role === 'ADMIN' || user?.role === 'HR';
 
   const drawerOpen = propIsOpen !== undefined ? propIsOpen : contextIsOpen;
-  const handleClose = () => {
-    if (propOnClose) propOnClose();
-    setIsOpen(false);
+  const handleClose = (e?: React.MouseEvent) => {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    if (typeof propOnClose === 'function') {
+      propOnClose();
+    }
+    if (typeof setIsOpen === 'function') {
+      setIsOpen(false);
+    }
   };
 
   const [filter, setFilter] = useState<'all' | 'unread' | 'leave' | 'payroll' | 'attendance'>('all');
@@ -239,6 +247,7 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
               {unreadCount > 0 && (
                 <button
                   id="btn-mark-all-read"
+                  type="button"
                   onClick={() => markAllAsRead()}
                   className="text-[11px] text-purple-400 hover:text-purple-300 hover:underline cursor-pointer"
                 >
@@ -247,6 +256,7 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
               )}
               <button
                 id="btn-close-notifs"
+                type="button"
                 onClick={handleClose}
                 className="p-1 text-slate-400 hover:text-white rounded hover:bg-slate-800 cursor-pointer transition"
               >
@@ -261,7 +271,7 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                 {actionSuccessMsg}
               </span>
-              <button onClick={() => setActionSuccessMsg(null)} className="text-emerald-400 hover:text-white">
+              <button type="button" onClick={() => setActionSuccessMsg(null)} className="text-emerald-400 hover:text-white">
                 <X className="w-3 h-3" />
               </button>
             </div>
@@ -272,6 +282,7 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
             {(['all', 'unread', 'leave', 'payroll', 'attendance'] as const).map(tab => (
               <button
                 key={tab}
+                type="button"
                 onClick={() => setFilter(tab)}
                 className={`px-2.5 py-0.5 text-[11px] font-medium rounded transition capitalize whitespace-nowrap cursor-pointer ${
                   filter === tab
@@ -337,6 +348,7 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
                           <div className="flex items-center gap-2">
                             {!notif.read && (
                               <button
+                                type="button"
                                 onClick={e => {
                                   e.stopPropagation();
                                   markAsRead(notif.id);

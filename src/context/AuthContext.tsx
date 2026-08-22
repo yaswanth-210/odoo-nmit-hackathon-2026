@@ -41,33 +41,43 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
-  // Listen to Firebase Auth state changes for session persistence.
-  // When Firebase says the user is still signed in (e.g. after a page refresh),
-  // we restore the app session using the stored bearer token.
+  // Session persistence: on mount, restore user session from stored Bearer token
   useEffect(() => {
-    const unsubscribe = firebaseAuth.onStateChanged(async (firebaseUser) => {
-      if (firebaseUser) {
-        // Firebase session is active — restore app profile from local DB
-        const token = getStoredToken();
-        if (token) {
-          try {
-            await refreshUser();
-          } catch {
-            clearStoredToken();
+    let isMounted = true;
+
+    const initSession = async () => {
+      const token = getStoredToken();
+      if (token) {
+        try {
+          const data = await api.getMe();
+          if (isMounted) {
+            setUser(data.user);
+            setEmployee(data.employee);
+          }
+        } catch (e) {
+          console.warn('Stored session invalid or expired:', e);
+          clearStoredToken();
+          if (isMounted) {
             setUser(null);
             setEmployee(null);
           }
         }
       } else {
-        // Firebase session ended — clear local state
-        clearStoredToken();
-        setUser(null);
-        setEmployee(null);
+        if (isMounted) {
+          setUser(null);
+          setEmployee(null);
+        }
       }
-      setIsLoading(false);
-    });
+      if (isMounted) {
+        setIsLoading(false);
+      }
+    };
 
-    return () => unsubscribe();
+    initSession();
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   const login = async (email: string, pass: string) => {

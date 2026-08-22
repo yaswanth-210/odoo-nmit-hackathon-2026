@@ -1,9 +1,38 @@
-export type UserRole = 'EMPLOYEE' | 'HR' | 'ADMIN';
+export type UserRole = 'EMPLOYEE' | 'MANAGER' | 'HR' | 'ADMIN';
 
 export type AttendanceStatus = 'Present' | 'Absent' | 'Half Day' | 'Leave';
 export type LeaveType = 'Paid Leave' | 'Sick Leave' | 'Unpaid Leave';
 export type LeaveStatus = 'Pending' | 'Approved' | 'Rejected' | 'Cancelled';
 export type EmploymentType = 'Full-time' | 'Part-time' | 'Contract' | 'Internship';
+
+export type ProjectPriority = 'Low' | 'Medium' | 'High' | 'Critical';
+export type ProjectStatus = 'To Do' | 'In Progress' | 'Under Review' | 'Completed';
+
+export interface WorkAssignment {
+  id: string;
+  title: string;
+  projectName: string;
+  description: string;
+  assignedBy: {
+    userId: string;
+    employeeId: string;
+    name: string;
+    role: UserRole;
+  };
+  assignedTo: {
+    employeeId: string;
+    employeeName: string;
+    department?: string;
+  }[];
+  startDate: string; // YYYY-MM-DD
+  deadline: string;  // YYYY-MM-DD
+  priority: ProjectPriority;
+  status: ProjectStatus;
+  progress: number;  // 0 - 100%
+  color?: string;    // Theme color for calendar & timeline
+  createdAt: string;
+  updatedAt?: string;
+}
 
 export interface User {
   id: string;
@@ -153,13 +182,42 @@ export interface PayrollRecord {
   createdAt: string;
 }
 
+export type TokenCategory =
+  | 'Hardware / Laptop Repair'
+  | 'Salary Advance / Loan'
+  | 'Expense / Reimbursement'
+  | 'Workplace / Facilities'
+  | 'IT / Technical Support'
+  | 'Other';
+
+export type TokenPriority = 'Low' | 'Medium' | 'High' | 'Urgent';
+export type TokenStatus = 'Pending' | 'Approved' | 'Rejected' | 'Resolved';
+
+export interface TokenRequest {
+  id: string;
+  employeeId: string;
+  employeeName: string;
+  department: string;
+  category: TokenCategory;
+  title: string;
+  description: string;
+  amount?: number;
+  priority: TokenPriority;
+  status: TokenStatus;
+  attachment?: string;
+  adminComment?: string;
+  approvedBy?: string;
+  createdAt: string;
+  updatedAt?: string;
+}
+
 export interface AppNotification {
   id: string;
   userId: string;
   employeeId?: string;
   title: string;
   message: string;
-  type: 'leave' | 'attendance' | 'payroll' | 'profile' | 'system';
+  type: 'leave' | 'attendance' | 'payroll' | 'profile' | 'token' | 'project' | 'system';
   read: boolean;
   leaveId?: string;
   actionData?: {

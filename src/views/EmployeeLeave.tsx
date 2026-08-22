@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.tsx';
 import { api } from '../services/api.ts';
-import { LeaveRequest, LeaveType } from '../types.ts';
+import { LeaveRequest, LeaveType, WorkAssignment } from '../types.ts';
 import { StatusBadge } from '../components/StatusBadge.tsx';
 import { StatCard } from '../components/StatCard.tsx';
 import { LeaveCalendar } from '../components/LeaveCalendar.tsx';
@@ -27,6 +27,7 @@ import { formatINR } from '../utils/formatters.ts';
 export const EmployeeLeave: React.FC = () => {
   const { user, employee, refreshUser } = useAuth();
   const [leaves, setLeaves] = useState<LeaveRequest[]>([]);
+  const [projects, setProjects] = useState<WorkAssignment[]>([]);
   const [balance, setBalance] = useState<{ paid: number; sick: number; unpaidUsed: number }>({
     paid: 18,
     sick: 9,
@@ -49,8 +50,12 @@ export const EmployeeLeave: React.FC = () => {
   const fetchLeaves = async () => {
     setLoading(true);
     try {
-      const data = await api.getMyLeaves();
+      const [data, projData] = await Promise.all([
+        api.getMyLeaves(),
+        api.getMyProjects().catch(() => []),
+      ]);
       setLeaves(data.leaves);
+      setProjects(projData);
       if (data.balance) {
         setBalance(data.balance);
       }
@@ -257,8 +262,9 @@ export const EmployeeLeave: React.FC = () => {
       {activeTab === 'calendar' ? (
         <LeaveCalendar
           leaves={leaves}
+          projects={projects}
           title="My Leave Schedule & Status Calendar"
-          subtitle="Color-coded tracking of approved paid leaves, half days, pending requests, and salary cut impacts."
+          subtitle="Color-coded tracking of approved paid leaves, half days, pending requests, and project work dates."
           showEmployeeName={false}
           onRequestLeaveClick={() => setIsModalOpen(true)}
         />

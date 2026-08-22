@@ -9,6 +9,8 @@ interface NotificationContextType {
   isLoading: boolean;
   isOpen: boolean;
   setIsOpen: (open: boolean) => void;
+  isDrawerOpen?: boolean;
+  setIsDrawerOpen?: (open: boolean) => void;
   toggleOpen: () => void;
   markAsRead: (id: string) => Promise<void>;
   markAllAsRead: () => Promise<void>;
@@ -78,6 +80,8 @@ export const NotificationProvider: React.FC<{ children: React.ReactNode }> = ({ 
         isLoading,
         isOpen,
         setIsOpen,
+        isDrawerOpen: isOpen,
+        setIsDrawerOpen: setIsOpen,
         toggleOpen,
         markAsRead,
         markAllAsRead,

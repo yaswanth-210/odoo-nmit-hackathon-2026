@@ -51,7 +51,7 @@ export const AuditLogsModal: React.FC<AuditLogsModalProps> = ({ isOpen, onClose 
               <p className="text-[10px] text-slate-400">Chronological ledger of security and data mutations.</p>
             </div>
           </div>
-          <button onClick={onClose} className="text-slate-400 hover:text-white p-1">
+          <button type="button" onClick={onClose} className="text-slate-400 hover:text-white p-1 cursor-pointer">
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -102,6 +102,7 @@ export const AuditLogsModal: React.FC<AuditLogsModalProps> = ({ isOpen, onClose 
         {/* Footer */}
         <div className="p-3 bg-[#111726] border-t border-slate-800 flex justify-end shrink-0">
           <button
+            type="button"
             onClick={onClose}
             className="px-3.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium rounded border border-slate-700 cursor-pointer"
           >

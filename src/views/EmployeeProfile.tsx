@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   User,
   Briefcase,
@@ -15,6 +15,7 @@ import {
   Calendar,
   Lock,
   ShieldCheck,
+  Camera,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.tsx';
 import { api } from '../services/api.ts';
@@ -33,6 +34,26 @@ export const EmployeeProfile: React.FC = () => {
   const [address, setAddress] = useState(employee?.personalDetails.address || '');
   const [emergencyContact, setEmergencyContact] = useState(employee?.personalDetails.emergencyContact || '');
   const [profilePicture, setProfilePicture] = useState(employee?.profilePicture || '');
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  // Convert chosen file to base64 data URL
+  const handleImageFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      setErrorMessage('Please choose an image file (JPG, PNG, GIF, WebP).');
+      return;
+    }
+    if (file.size > 2 * 1024 * 1024) {
+      setErrorMessage('Image must be smaller than 2 MB.');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      setProfilePicture(ev.target?.result as string);
+    };
+    reader.readAsDataURL(file);
+  };
 
   // Document upload simulation
   const [newDocName, setNewDocName] = useState('');
@@ -113,11 +134,22 @@ export const EmployeeProfile: React.FC = () => {
       {/* Top Banner with Profile Card */}
       <div className="bg-[#111726] border border-slate-800 rounded-lg p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="flex items-center gap-4">
-          <div className="relative">
+          <div className="relative group cursor-pointer" onClick={() => fileInputRef.current?.click()}>
             <img
               src={profilePicture || employee.profilePicture || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150'}
               alt={employee.personalDetails.fullName}
               className="w-16 h-16 rounded-md object-cover border-2 border-purple-500/50 shadow-md"
+            />
+            {/* Camera overlay on hover */}
+            <div className="absolute inset-0 bg-black/50 rounded-md flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+              <Camera className="w-5 h-5 text-white" />
+            </div>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/*"
+              className="hidden"
+              onChange={handleImageFileChange}
             />
           </div>
           <div>
@@ -310,14 +342,25 @@ export const EmployeeProfile: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-slate-300 font-medium mb-1">Avatar Image URL (Editable)</label>
-                <input
-                  type="text"
-                  value={profilePicture}
-                  onChange={e => setProfilePicture(e.target.value)}
-                  placeholder="https://..."
-                  className="w-full bg-[#0d1322] border border-slate-700 rounded px-3 py-2 text-slate-100 focus:outline-none focus:border-purple-500"
-                />
+                <label className="block text-slate-300 font-medium mb-1">Profile Photo</label>
+                <div className="flex items-center gap-3">
+                  <img
+                    src={profilePicture || employee.profilePicture || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150'}
+                    alt="Preview"
+                    className="w-12 h-12 rounded-md object-cover border border-slate-700"
+                  />
+                  <div className="flex-1">
+                    <button
+                      type="button"
+                      onClick={() => fileInputRef.current?.click()}
+                      className="flex items-center gap-2 px-3 py-2 bg-purple-900/50 hover:bg-purple-800/60 border border-purple-700 text-purple-200 text-xs rounded transition cursor-pointer"
+                    >
+                      <Camera className="w-3.5 h-3.5" />
+                      Choose Photo from Device
+                    </button>
+                    <p className="text-[10px] text-slate-500 mt-1">JPG, PNG, WebP · Max 2 MB</p>
+                  </div>
+                </div>
               </div>
             </div>
           </form>

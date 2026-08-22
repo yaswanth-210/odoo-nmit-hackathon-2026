@@ -320,6 +320,7 @@ Portal URL: http://localhost:3000
                     className="w-full bg-[#0a0f1c] border border-slate-700 rounded px-2.5 py-1.5 text-slate-100 focus:outline-none focus:border-purple-500"
                   >
                     <option value="EMPLOYEE">Standard Employee</option>
+                    <option value="MANAGER">Team Lead / Project Manager</option>
                     <option value="HR">HR Specialist</option>
                     <option value="ADMIN">System Admin</option>
                   </select>

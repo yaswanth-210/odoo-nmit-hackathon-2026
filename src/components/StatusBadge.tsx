@@ -16,6 +16,7 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({ status, size = 'sm' })
     case 'Approved':
     case 'Paid':
     case 'Active':
+    case 'Resolved':
       colorClasses = 'bg-emerald-950/60 text-emerald-400 border-emerald-800/60';
       break;
     case 'Absent':

@@ -18,6 +18,7 @@ import {
   Sparkles,
   ShieldCheck,
   UserCheck,
+  Ticket,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.tsx';
 import { api } from '../services/api.ts';
@@ -443,6 +444,17 @@ export const EmployeeDashboard: React.FC<EmployeeDashboardProps> = ({ onNavigate
               <div>
                 <span className="text-xs font-semibold text-slate-200 block">View Payroll</span>
                 <span className="text-[10px] text-slate-500">Salary slips & CTC</span>
+              </div>
+            </button>
+
+            <button
+              onClick={() => onNavigate('tokens')}
+              className="p-3 bg-[#0a0f1c] hover:bg-[#141d30] border border-purple-900/40 rounded text-left transition flex flex-col justify-between cursor-pointer group col-span-2"
+            >
+              <Ticket className="w-4 h-4 text-purple-400 mb-2 group-hover:scale-110 transition-transform" />
+              <div>
+                <span className="text-xs font-semibold text-purple-200 block">Raise Token / Company Claims</span>
+                <span className="text-[10px] text-slate-400">Laptop repairs, salary advance & expense claims</span>
               </div>
             </button>
           </div>

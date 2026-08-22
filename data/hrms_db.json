@@ -54,6 +54,16 @@
       "active": true,
       "createdAt": "2026-08-22T08:56:59.726Z",
       "password": "harthik@11"
+    },
+    {
+      "id": "usr_1787396126037",
+      "employeeId": "EMP-5988",
+      "name": "gan",
+      "email": "gan@dayflow.com",
+      "role": "EMPLOYEE",
+      "emailVerified": true,
+      "active": true,
+      "createdAt": "2026-08-22T10:55:26.037Z"
     }
   ],
   "employees": [
@@ -373,6 +383,68 @@
         "role": "HR",
         "date": "2026-08-22"
       }
+    },
+    {
+      "id": "emp_1787396126040",
+      "userId": "usr_1787396126037",
+      "employeeId": "EMP-5988",
+      "active": true,
+      "profilePicture": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80",
+      "personalDetails": {
+        "fullName": "gan",
+        "email": "gan@dayflow.com",
+        "phone": "+91 98765 27157",
+        "address": "Bengaluru HQ Campus, India",
+        "dateOfBirth": "1995-05-15",
+        "gender": "Not specified",
+        "emergencyContact": "Emergency Contact on file"
+      },
+      "jobDetails": {
+        "department": "Engineering",
+        "designation": "manager",
+        "joiningDate": "2026-08-22",
+        "employmentType": "Full-time",
+        "reportingManager": "vikki (HR)",
+        "workLocation": "Bengaluru HQ Campus",
+        "shift": "General (09:00 - 18:00)"
+      },
+      "salaryDetails": {
+        "basicSalary": 720000,
+        "hra": 288000,
+        "allowances": 144000,
+        "deductions": 86400,
+        "grossSalary": 1152000,
+        "netSalary": 1065600,
+        "currency": "INR",
+        "paymentMethod": "Direct Bank Transfer",
+        "bankAccountNumber": "•••• •••• •••• 9921"
+      },
+      "documents": [
+        {
+          "id": "doc_1787396126040",
+          "name": "Offer_Letter.pdf",
+          "type": "Offer Letter",
+          "uploadDate": "2026-08-22",
+          "size": "1.2 MB"
+        }
+      ],
+      "leaveBalance": {
+        "paid": 20,
+        "sick": 10,
+        "unpaidUsed": 0
+      },
+      "managedBy": {
+        "name": "vikki",
+        "email": "vikki@dayflow.com",
+        "role": "HR",
+        "designation": "HR Operations Manager"
+      },
+      "createdBy": {
+        "name": "vikki",
+        "email": "vikki@dayflow.com",
+        "role": "HR",
+        "date": "2026-08-22"
+      }
     }
   ],
   "attendance": [],
@@ -406,6 +478,35 @@
   ],
   "payroll": [],
   "notifications": [
+    {
+      "userId": "usr_1787396126037",
+      "employeeId": "EMP-5988",
+      "title": "New Project Work Assigned: odoo",
+      "message": "Manager vikki assigned you to \"odoo\". Deadline: 2026-09-05 (Priority: Medium). Check your Calendar for timeline dates.",
+      "type": "project",
+      "id": "notif_1787397996132_25",
+      "read": false,
+      "createdAt": "2026-08-22T11:26:36.132Z"
+    },
+    {
+      "userId": "usr_1787389019726",
+      "employeeId": "EMP-7196",
+      "title": "New Project Work Assigned: odoo",
+      "message": "Manager vikki assigned you to \"odoo\". Deadline: 2026-09-05 (Priority: Medium). Check your Calendar for timeline dates.",
+      "type": "project",
+      "id": "notif_1787397996126_167",
+      "read": false,
+      "createdAt": "2026-08-22T11:26:36.126Z"
+    },
+    {
+      "userId": "usr_1787388922527",
+      "title": "Employee Onboarded",
+      "message": "Employee gan (EMP-5988) onboarded successfully with company email gan@dayflow.com.",
+      "type": "profile",
+      "id": "notif_1787396126042_549",
+      "read": false,
+      "createdAt": "2026-08-22T10:55:26.042Z"
+    },
     {
       "userId": "usr_1787389019726",
       "employeeId": "EMP-7196",
@@ -441,7 +542,7 @@
       "message": "HR Team Member vikki (EMP-1909) has been successfully created with official email vikki@dayflow.com.",
       "type": "profile",
       "id": "notif_1787388922536_337",
-      "read": false,
+      "read": true,
       "createdAt": "2026-08-22T08:55:22.536Z"
     },
     {
@@ -548,7 +649,7 @@
       "message": "HR Team Member yash (EMP-5871) has been successfully created with official email yash@dayflow.com.",
       "type": "profile",
       "id": "notif_1787386325051_38",
-      "read": false,
+      "read": true,
       "createdAt": "2026-08-22T08:12:05.051Z"
     },
     {
@@ -557,11 +658,19 @@
       "title": "Workspace Initialized",
       "message": "Dayflow HRMS initialized successfully. Logged in as System Administrator. You can onboard HR team members and manage organization personnel.",
       "type": "system",
-      "read": false,
+      "read": true,
       "createdAt": "2026-08-22T08:10:29.198Z"
     }
   ],
   "auditLogs": [
+    {
+      "id": "log_1787397996135_30",
+      "action": "PROJECT_ASSIGNED",
+      "performedBy": "vikki",
+      "targetId": "proj_1787397996126_386",
+      "timestamp": "2026-08-22T11:26:36.135Z",
+      "details": "Assigned project \"odoo: odoo\" to harthik, gan (Deadline: 2026-09-05)"
+    },
     {
       "id": "log_1787389065312_17",
       "action": "PASSWORD_CONFIGURED",
@@ -687,7 +796,77 @@
       "isEmailVerified": true,
       "createdAt": "2026-08-22T08:13:58.317Z",
       "updatedAt": "2026-08-22T08:25:29.396Z"
+    },
+    {
+      "id": "cred_usr_1787388922527",
+      "userId": "usr_1787388922527",
+      "employeeId": "EMP-1909",
+      "name": "vikki",
+      "email": "vikki@dayflow.com",
+      "role": "HR",
+      "status": "Active",
+      "isEmailVerified": true,
+      "createdAt": "2026-08-22T08:55:22.527Z",
+      "updatedAt": "2026-08-22T11:24:56.734Z"
+    },
+    {
+      "id": "cred_usr_1787389019726",
+      "userId": "usr_1787389019726",
+      "employeeId": "EMP-7196",
+      "name": "harthik",
+      "email": "harthik@dayflow.com",
+      "role": "EMPLOYEE",
+      "status": "Active",
+      "isEmailVerified": true,
+      "createdAt": "2026-08-22T08:56:59.726Z",
+      "updatedAt": "2026-08-22T11:24:56.738Z"
+    },
+    {
+      "id": "cred_usr_1787396126037",
+      "userId": "usr_1787396126037",
+      "employeeId": "EMP-5988",
+      "name": "gan",
+      "email": "gan@dayflow.com",
+      "role": "EMPLOYEE",
+      "status": "Active",
+      "isEmailVerified": true,
+      "createdAt": "2026-08-22T10:55:26.037Z",
+      "updatedAt": "2026-08-22T11:24:56.738Z"
     }
   ],
-  "emailVerifications": []
+  "emailVerifications": [],
+  "tokens": [],
+  "projects": [
+    {
+      "title": "odoo",
+      "projectName": "odoo",
+      "description": "",
+      "assignedBy": {
+        "userId": "usr_1787388922527",
+        "employeeId": "EMP-1909",
+        "name": "vikki",
+        "role": "HR"
+      },
+      "assignedTo": [
+        {
+          "employeeId": "EMP-7196",
+          "employeeName": "harthik",
+          "department": "Engineering"
+        },
+        {
+          "employeeId": "EMP-5988",
+          "employeeName": "gan",
+          "department": "Engineering"
+        }
+      ],
+      "startDate": "2026-08-22",
+      "deadline": "2026-09-05",
+      "priority": "Medium",
+      "status": "To Do",
+      "progress": 0,
+      "color": "#8b5cf6",
+      "id": "proj_1787397996126_386",
+      "createdAt": "2026-08-22T11:26:36.126Z"
+    }
+  ]
 }

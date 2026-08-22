@@ -13,13 +13,15 @@ import {
   Info,
   CalendarDays,
   Sparkles,
+  Briefcase,
 } from 'lucide-react';
-import { LeaveRequest } from '../types.ts';
+import { LeaveRequest, WorkAssignment } from '../types.ts';
 import { StatusBadge } from './StatusBadge.tsx';
 import { formatINR } from '../utils/formatters.ts';
 
 interface LeaveCalendarProps {
   leaves: LeaveRequest[];
+  projects?: WorkAssignment[];
   title?: string;
   subtitle?: string;
   showEmployeeName?: boolean;
@@ -29,6 +31,7 @@ interface LeaveCalendarProps {
 
 export const LeaveCalendar: React.FC<LeaveCalendarProps> = ({
   leaves,
+  projects = [],
   title = 'Leave Approval & Schedule Calendar',
   subtitle = 'Track full-day and half-day approved leaves, pending requests, and financial deductions.',
   showEmployeeName = true,
@@ -132,9 +135,13 @@ export const LeaveCalendar: React.FC<LeaveCalendarProps> = ({
       isCurrentMonth: boolean;
       isToday: boolean;
       leaves: LeaveRequest[];
+      projects: WorkAssignment[];
     }> = [];
 
     const todayStr = new Date().toISOString().substring(0, 10);
+
+    const getProjectsForDate = (dStr: string) =>
+      projects.filter(p => dStr >= p.startDate && dStr <= p.deadline);
 
     // Previous month padding days
     const prevMonthLastDay = new Date(year, month, 0).getDate();
@@ -151,6 +158,7 @@ export const LeaveCalendar: React.FC<LeaveCalendarProps> = ({
         isCurrentMonth: false,
         isToday: dStr === todayStr,
         leaves: dateLeavesMap.get(dStr) || [],
+        projects: getProjectsForDate(dStr),
       });
     }
 
@@ -164,6 +172,7 @@ export const LeaveCalendar: React.FC<LeaveCalendarProps> = ({
         isCurrentMonth: true,
         isToday: dStr === todayStr,
         leaves: dateLeavesMap.get(dStr) || [],
+        projects: getProjectsForDate(dStr),
       });
     }
 
@@ -181,11 +190,12 @@ export const LeaveCalendar: React.FC<LeaveCalendarProps> = ({
         isCurrentMonth: false,
         isToday: dStr === todayStr,
         leaves: dateLeavesMap.get(dStr) || [],
+        projects: getProjectsForDate(dStr),
       });
     }
 
     return daysArray;
-  }, [year, month, dateLeavesMap]);
+  }, [year, month, dateLeavesMap, projects]);
 
   // Selected date leaves
   const selectedDateLeaves = useMemo(() => {
@@ -458,6 +468,19 @@ export const LeaveCalendar: React.FC<LeaveCalendarProps> = ({
                       +{cell.leaves.length - 2} more...
                     </div>
                   )}
+
+                  {/* Project Work Indicators on this date */}
+                  {cell.projects && cell.projects.slice(0, 1).map((p) => (
+                    <div
+                      key={p.id}
+                      style={{ borderColor: p.color || '#8b5cf6' }}
+                      className="px-1 py-0.5 rounded text-[9px] font-medium bg-[#1e1b4b]/80 text-purple-200 border-l-2 truncate flex items-center gap-1 leading-tight"
+                      title={`Project: ${p.projectName} - ${p.title} (Deadline: ${p.deadline})`}
+                    >
+                      <Briefcase className="w-2.5 h-2.5 text-purple-400 shrink-0" />
+                      <span className="truncate">{p.projectName}</span>
+                    </div>
+                  ))}
                 </div>
 
                 {/* Bottom indicators */}
@@ -578,6 +601,38 @@ export const LeaveCalendar: React.FC<LeaveCalendarProps> = ({
                 </div>
               );
             })}
+          </div>
+        )}
+
+        {/* Active Project Work deliverables on this date */}
+        {projects.filter(p => selectedDateStr >= p.startDate && selectedDateStr <= p.deadline).length > 0 && (
+          <div className="pt-3 border-t border-slate-800 space-y-2">
+            <div className="flex items-center gap-2">
+              <Briefcase className="w-3.5 h-3.5 text-purple-400" />
+              <h4 className="text-xs font-bold text-purple-200">
+                Assigned Project Work on this Date
+              </h4>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              {projects
+                .filter(p => selectedDateStr >= p.startDate && selectedDateStr <= p.deadline)
+                .map(p => (
+                  <div
+                    key={p.id}
+                    style={{ borderLeftColor: p.color || '#8b5cf6' }}
+                    className="p-2.5 bg-[#111726] border border-slate-800 border-l-4 rounded-lg text-xs space-y-1"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="font-bold text-white truncate">{p.projectName}: {p.title}</span>
+                      <span className="text-[10px] font-mono text-purple-300 font-semibold">{p.progress}%</span>
+                    </div>
+                    <div className="flex items-center justify-between text-[10px] text-slate-400">
+                      <span>Timeline: {p.startDate} &rarr; {p.deadline}</span>
+                      <span>By: {p.assignedBy.name}</span>
+                    </div>
+                  </div>
+                ))}
+            </div>
           </div>
         )}
       </div>

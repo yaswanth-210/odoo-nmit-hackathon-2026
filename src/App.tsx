@@ -14,6 +14,7 @@ import { EmployeeProfile } from './views/EmployeeProfile.tsx';
 import { EmployeeAttendance } from './views/EmployeeAttendance.tsx';
 import { EmployeeLeave } from './views/EmployeeLeave.tsx';
 import { EmployeePayroll } from './views/EmployeePayroll.tsx';
+import { EmployeeTokens } from './views/EmployeeTokens.tsx';
 
 // Admin / HR Views
 import { AdminDashboard } from './views/AdminDashboard.tsx';
@@ -22,10 +23,12 @@ import { AdminAttendance } from './views/AdminAttendance.tsx';
 import { AdminLeaves } from './views/AdminLeaves.tsx';
 import { AdminPayroll } from './views/AdminPayroll.tsx';
 import { AdminReports } from './views/AdminReports.tsx';
+import { AdminTokens } from './views/AdminTokens.tsx';
+import { ProjectWorkView } from './views/ProjectWorkView.tsx';
 
 const AppContent: React.FC = () => {
   const { user, loading } = useAuth();
-  const { isDrawerOpen, setIsDrawerOpen } = useNotifications();
+  const { isOpen: isNotificationsOpen, setIsOpen: setIsNotificationsOpen } = useNotifications();
   const [authView, setAuthView] = useState<'login' | 'register'>('login');
   const [prefilledEmail, setPrefilledEmail] = useState('');
   const [loginSuccessMsg, setLoginSuccessMsg] = useState('');
@@ -89,14 +92,36 @@ const AppContent: React.FC = () => {
 
       {/* Main Viewport Container */}
       <main className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8">
-        {/* EMPLOYEE WORKSPACE */}
+        {/* EMPLOYEE & MANAGER WORKSPACE */}
         {!isHRorAdmin && (
           <>
             {activeTab === 'dashboard' && <EmployeeDashboard onNavigate={handleNavigate} />}
+            {activeTab === 'projects' && <ProjectWorkView />}
             {activeTab === 'profile' && <EmployeeProfile />}
             {activeTab === 'attendance' && <EmployeeAttendance />}
-            {activeTab === 'leave' && <EmployeeLeave />}
+            {(activeTab === 'leave' || activeTab === 'leaves') && <EmployeeLeave />}
+            {activeTab === 'tokens' && <EmployeeTokens />}
             {activeTab === 'payroll' && <EmployeePayroll />}
+            {activeTab === 'employees' && (
+              <AdminEmployees
+                selectedEmpId={selectedEmpId}
+                onClearSelected={() => setSelectedEmpId(undefined)}
+              />
+            )}
+            {activeTab === 'reports' && <AdminReports />}
+            {/* Safe Fallback for any unmapped tab */}
+            {![
+              'dashboard',
+              'projects',
+              'profile',
+              'attendance',
+              'leave',
+              'leaves',
+              'tokens',
+              'payroll',
+              'employees',
+              'reports',
+            ].includes(activeTab) && <EmployeeDashboard onNavigate={handleNavigate} />}
           </>
         )}
 
@@ -104,6 +129,8 @@ const AppContent: React.FC = () => {
         {isHRorAdmin && (
           <>
             {activeTab === 'dashboard' && <AdminDashboard onNavigate={handleNavigate} />}
+            {activeTab === 'projects' && <ProjectWorkView />}
+            {activeTab === 'profile' && <EmployeeProfile />}
             {activeTab === 'employees' && (
               <AdminEmployees
                 selectedEmpId={selectedEmpId}
@@ -111,17 +138,31 @@ const AppContent: React.FC = () => {
               />
             )}
             {activeTab === 'attendance' && <AdminAttendance />}
-            {activeTab === 'leaves' && <AdminLeaves />}
+            {(activeTab === 'leaves' || activeTab === 'leave') && <AdminLeaves />}
+            {activeTab === 'tokens' && <AdminTokens />}
             {activeTab === 'payroll' && <AdminPayroll />}
             {activeTab === 'reports' && <AdminReports />}
+            {/* Safe Fallback for any unmapped tab */}
+            {![
+              'dashboard',
+              'projects',
+              'profile',
+              'employees',
+              'attendance',
+              'leaves',
+              'leave',
+              'tokens',
+              'payroll',
+              'reports',
+            ].includes(activeTab) && <AdminDashboard onNavigate={handleNavigate} />}
           </>
         )}
       </main>
 
       {/* Notification Drawer */}
       <NotificationDrawer
-        isOpen={isDrawerOpen}
-        onClose={() => setIsDrawerOpen(false)}
+        isOpen={isNotificationsOpen}
+        onClose={() => setIsNotificationsOpen(false)}
         onNavigate={handleNavigate}
       />
 

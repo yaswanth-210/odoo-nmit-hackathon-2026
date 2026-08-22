@@ -193,6 +193,7 @@ export const LeaveApprovalModal: React.FC<LeaveApprovalModalProps> = ({
           </div>
           <button
             id="close-leave-modal-btn"
+            type="button"
             onClick={onClose}
             className="text-slate-400 hover:text-slate-200 hover:bg-slate-800 p-1.5 rounded-lg transition"
             title="Close"
