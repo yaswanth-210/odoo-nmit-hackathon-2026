@@ -268,7 +268,7 @@ export const AdminEmployees: React.FC<AdminEmployeesProps> = ({ selectedEmpId, o
       {activeEmployee ? (
         <div className="space-y-4">
           {/* Top Bar with Back Button */}
-          <div className="bg-[#111726] border border-slate-800 rounded-lg p-4 flex items-center justify-between gap-3">
+          <div className="bg-[#111726] border border-divider rounded-lg p-4 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <button
                 id="btn-back-to-employees"
@@ -276,19 +276,19 @@ export const AdminEmployees: React.FC<AdminEmployeesProps> = ({ selectedEmpId, o
                   setActiveEmployee(null);
                   if (onClearSelected) onClearSelected();
                 }}
-                className="p-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded border border-slate-700 transition cursor-pointer"
+                className="p-1.5 bg-surface-raised hover:bg-surface-elevated text-muted rounded border border-divider-strong transition cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4" />
               </button>
               <div>
                 <div className="flex items-center gap-2">
-                  <h2 className="text-sm font-bold text-slate-100">{activeEmployee.personalDetails.fullName}</h2>
+                  <h2 className="text-sm font-bold text-primary">{activeEmployee.personalDetails.fullName}</h2>
                   <span className="px-2 py-0.5 text-xs font-mono font-medium bg-purple-950/80 border border-purple-800 text-purple-300 rounded">
                     {activeEmployee.employeeId}
                   </span>
                   <StatusBadge status={activeEmployee.active ? 'Active' : 'Inactive'} size="sm" />
                 </div>
-                <p className="text-[11px] text-slate-400 mt-0.5">
+                <p className="text-[11px] text-subtle mt-0.5">
                   {activeEmployee.jobDetails.designation} &bull; {activeEmployee.jobDetails.department}
                 </p>
               </div>
@@ -298,7 +298,7 @@ export const AdminEmployees: React.FC<AdminEmployeesProps> = ({ selectedEmpId, o
               <button
                 id="btn-save-admin-emp"
                 onClick={handleSaveActiveEmployee}
-                className="px-3 py-1.5 bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold rounded border border-purple-500 transition flex items-center gap-1.5 cursor-pointer shadow-xs"
+                className="px-3 py-1.5 bg-purple-600 hover:bg-purple-500 text-primary-strong text-xs font-semibold rounded border border-purple-500 transition flex items-center gap-1.5 cursor-pointer shadow-xs"
               >
                 <Save className="w-3.5 h-3.5" />
                 Save Changes
@@ -314,7 +314,7 @@ export const AdminEmployees: React.FC<AdminEmployeesProps> = ({ selectedEmpId, o
           </div>
 
           {/* 7 Tabs Bar */}
-          <div className="border-b border-slate-800 flex items-center gap-1.5 bg-[#0c1220] p-1.5 rounded-t-lg overflow-x-auto">
+          <div className="border-b border-divider flex items-center gap-1.5 bg-[#0c1220] p-1.5 rounded-t-lg overflow-x-auto">
             {[
               { id: 'overview', label: 'Overview', icon: Eye },
               { id: 'personal', label: 'Personal', icon: User },
@@ -333,7 +333,7 @@ export const AdminEmployees: React.FC<AdminEmployeesProps> = ({ selectedEmpId, o
                   className={`px-3 py-1.5 text-xs font-medium rounded transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
                     active
                       ? 'bg-purple-950/80 text-purple-300 border border-purple-800'
-                      : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
+                      : 'text-subtle hover:text-secondary hover:bg-surface-raised/60'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
@@ -344,81 +344,81 @@ export const AdminEmployees: React.FC<AdminEmployeesProps> = ({ selectedEmpId, o
           </div>
 
           {/* Tab Panes */}
-          <div className="bg-[#111726] border border-slate-800 rounded-b-lg p-5">
+          <div className="bg-[#111726] border border-divider rounded-b-lg p-5">
             {/* 1. OVERVIEW */}
             {activeTab === 'overview' && (
               <div className="space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="p-4 bg-[#0a0f1c] border border-slate-800 rounded">
+                  <div className="p-4 bg-surface border border-divider rounded">
                     <span className="text-[10px] text-slate-500 uppercase tracking-wider block">Compensation</span>
                     <span className="text-xl font-bold font-mono text-emerald-400 mt-1 block">
                       ${activeEmployee.salaryDetails?.netSalary?.toLocaleString()} USD
                     </span>
-                    <span className="text-[11px] text-slate-400 mt-1 block">
+                    <span className="text-[11px] text-subtle mt-1 block">
                       Gross: ${activeEmployee.salaryDetails?.grossSalary?.toLocaleString()}
                     </span>
                   </div>
 
-                  <div className="p-4 bg-[#0a0f1c] border border-slate-800 rounded">
+                  <div className="p-4 bg-surface border border-divider rounded">
                     <span className="text-[10px] text-slate-500 uppercase tracking-wider block">Leave Balance</span>
                     <span className="text-xl font-bold font-mono text-purple-300 mt-1 block">
                       {activeEmployee.leaveBalance?.paid ?? 20} Paid / {activeEmployee.leaveBalance?.sick ?? 10} Sick
                     </span>
-                    <span className="text-[11px] text-slate-400 mt-1 block">Annual allocation FY26</span>
+                    <span className="text-[11px] text-subtle mt-1 block">Annual allocation FY26</span>
                   </div>
 
-                  <div className="p-4 bg-[#0a0f1c] border border-slate-800 rounded">
+                  <div className="p-4 bg-surface border border-divider rounded">
                     <span className="text-[10px] text-slate-500 uppercase tracking-wider block">Organization</span>
-                    <span className="text-sm font-semibold text-slate-200 mt-1 block">
+                    <span className="text-sm font-semibold text-secondary mt-1 block">
                       {activeEmployee.jobDetails.department}
                     </span>
-                    <span className="text-[11px] text-slate-400 mt-1 block">
+                    <span className="text-[11px] text-subtle mt-1 block">
                       Manager: {activeEmployee.jobDetails.reportingManager}
                     </span>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                  <div className="p-4 bg-[#0a0f1c] border border-slate-800 rounded space-y-2">
-                    <h4 className="font-semibold text-purple-300 border-b border-slate-800 pb-1">Contact Summary</h4>
-                    <p className="text-slate-300">Email: {activeEmployee.personalDetails.email}</p>
-                    <p className="text-slate-300">Phone: {activeEmployee.personalDetails.phone}</p>
-                    <p className="text-slate-300">Address: {activeEmployee.personalDetails.address}</p>
-                    <p className="text-slate-300">Emergency: {activeEmployee.personalDetails.emergencyContact || 'None'}</p>
+                  <div className="p-4 bg-surface border border-divider rounded space-y-2">
+                    <h4 className="font-semibold text-purple-300 border-b border-divider pb-1">Contact Summary</h4>
+                    <p className="text-muted">Email: {activeEmployee.personalDetails.email}</p>
+                    <p className="text-muted">Phone: {activeEmployee.personalDetails.phone}</p>
+                    <p className="text-muted">Address: {activeEmployee.personalDetails.address}</p>
+                    <p className="text-muted">Emergency: {activeEmployee.personalDetails.emergencyContact || 'None'}</p>
                   </div>
 
-                  <div className="p-4 bg-[#0a0f1c] border border-slate-800 rounded space-y-2">
-                    <h4 className="font-semibold text-purple-300 border-b border-slate-800 pb-1">Work Policy</h4>
-                    <p className="text-slate-300">Joining Date: {activeEmployee.jobDetails.joiningDate}</p>
-                    <p className="text-slate-300">Employment Type: {activeEmployee.jobDetails.employmentType}</p>
-                    <p className="text-slate-300">Shift: {activeEmployee.jobDetails.shift || 'General Shift'}</p>
-                    <p className="text-slate-300">Location: {activeEmployee.jobDetails.workLocation || 'Bengaluru HQ'}</p>
+                  <div className="p-4 bg-surface border border-divider rounded space-y-2">
+                    <h4 className="font-semibold text-purple-300 border-b border-divider pb-1">Work Policy</h4>
+                    <p className="text-muted">Joining Date: {activeEmployee.jobDetails.joiningDate}</p>
+                    <p className="text-muted">Employment Type: {activeEmployee.jobDetails.employmentType}</p>
+                    <p className="text-muted">Shift: {activeEmployee.jobDetails.shift || 'General Shift'}</p>
+                    <p className="text-muted">Location: {activeEmployee.jobDetails.workLocation || 'Bengaluru HQ'}</p>
                   </div>
                 </div>
 
                 {/* Management Oversight & Provisioning Hierarchy */}
-                <div className="p-4 bg-[#0a0f1c] border border-purple-900/40 rounded-lg space-y-2">
-                  <h4 className="font-semibold text-purple-300 border-b border-slate-800 pb-1 flex items-center gap-1.5 text-xs">
+                <div className="p-4 bg-surface border border-purple-900/40 rounded-lg space-y-2">
+                  <h4 className="font-semibold text-purple-300 border-b border-divider pb-1 flex items-center gap-1.5 text-xs">
                     <ShieldCheck className="w-3.5 h-3.5 text-purple-400" />
                     Management & Onboarding Authority
                   </h4>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                     <div>
                       <span className="text-[10px] text-slate-500 uppercase block font-semibold">Managing HR Oversight</span>
-                      <span className="font-bold text-slate-200 block text-xs mt-0.5">
+                      <span className="font-bold text-secondary block text-xs mt-0.5">
                         {activeEmployee.managedBy?.name || 'Assigned HR Team (Sneha Patel)'}
                       </span>
-                      <span className="text-[10px] text-slate-400 font-mono">
+                      <span className="text-[10px] text-subtle font-mono">
                         {activeEmployee.managedBy?.email || 'hr@company.com'}
                       </span>
                     </div>
 
                     <div>
                       <span className="text-[10px] text-slate-500 uppercase block font-semibold">Onboarded / Created By</span>
-                      <span className="font-bold text-slate-200 block text-xs mt-0.5">
+                      <span className="font-bold text-secondary block text-xs mt-0.5">
                         {activeEmployee.createdBy?.name || 'System Executive Administrator'}
                       </span>
-                      <span className="text-[10px] text-slate-400 font-mono">
+                      <span className="text-[10px] text-subtle font-mono">
                         {activeEmployee.createdBy?.email || 'admin@dayflow.internal'}
                       </span>
                     </div>
@@ -430,62 +430,62 @@ export const AdminEmployees: React.FC<AdminEmployeesProps> = ({ selectedEmpId, o
             {/* 2. PERSONAL TAB (EDITABLE BY ADMIN) */}
             {activeTab === 'personal' && (
               <div className="space-y-4 text-xs">
-                <h3 className="text-xs font-bold text-slate-200 uppercase tracking-wider pb-2 border-b border-slate-800">
+                <h3 className="text-xs font-bold text-secondary uppercase tracking-wider pb-2 border-b border-divider">
                   Personal Particulars (Admin Edit Mode)
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-slate-400 mb-1">Full Legal Name</label>
+                    <label className="block text-subtle mb-1">Full Legal Name</label>
                     <input
                       type="text"
                       value={editPersonal.fullName || ''}
                       onChange={e => setEditPersonal({ ...editPersonal, fullName: e.target.value })}
-                      className="w-full bg-[#0a0f1c] border border-slate-700 rounded px-3 py-2 text-slate-100 focus:outline-none focus:border-purple-500"
+                      className="w-full bg-surface border border-divider-strong rounded px-3 py-2 text-primary focus:outline-none focus:border-purple-500"
                     />
                   </div>
                   <div>
-                    <label className="block text-slate-400 mb-1">Corporate Email</label>
+                    <label className="block text-subtle mb-1">Corporate Email</label>
                     <input
                       type="email"
                       value={editPersonal.email || ''}
                       onChange={e => setEditPersonal({ ...editPersonal, email: e.target.value })}
-                      className="w-full bg-[#0a0f1c] border border-slate-700 rounded px-3 py-2 text-slate-100 focus:outline-none focus:border-purple-500"
+                      className="w-full bg-surface border border-divider-strong rounded px-3 py-2 text-primary focus:outline-none focus:border-purple-500"
                     />
                   </div>
                   <div>
-                    <label className="block text-slate-400 mb-1">Contact Phone</label>
+                    <label className="block text-subtle mb-1">Contact Phone</label>
                     <input
                       type="text"
                       value={editPersonal.phone || ''}
                       onChange={e => setEditPersonal({ ...editPersonal, phone: e.target.value })}
-                      className="w-full bg-[#0a0f1c] border border-slate-700 rounded px-3 py-2 text-slate-100 focus:outline-none focus:border-purple-500"
+                      className="w-full bg-surface border border-divider-strong rounded px-3 py-2 text-primary focus:outline-none focus:border-purple-500"
                     />
                   </div>
                   <div>
-                    <label className="block text-slate-400 mb-1">Emergency Contact</label>
+                    <label className="block text-subtle mb-1">Emergency Contact</label>
                     <input
                       type="text"
                       value={editPersonal.emergencyContact || ''}
                       onChange={e => setEditPersonal({ ...editPersonal, emergencyContact: e.target.value })}
-                      className="w-full bg-[#0a0f1c] border border-slate-700 rounded px-3 py-2 text-slate-100 focus:outline-none focus:border-purple-500"
+                      className="w-full bg-surface border border-divider-strong rounded px-3 py-2 text-primary focus:outline-none focus:border-purple-500"
                     />
                   </div>
                   <div className="md:col-span-2">
-                    <label className="block text-slate-400 mb-1">Residential Address</label>
+                    <label className="block text-subtle mb-1">Residential Address</label>
                     <input
                       type="text"
                       value={editPersonal.address || ''}
                       onChange={e => setEditPersonal({ ...editPersonal, address: e.target.value })}
-                      className="w-full bg-[#0a0f1c] border border-slate-700 rounded px-3 py-2 text-slate-100 focus:outline-none focus:border-purple-500"
+                      className="w-full bg-surface border border-divider-strong rounded px-3 py-2 text-primary focus:outline-none focus:border-purple-500"
                     />
                   </div>
                   <div>
-                    <label className="block text-slate-400 mb-1">Date of Birth</label>
+                    <label className="block text-subtle mb-1">Date of Birth</label>
                     <input
                       type="date"
                       value={editPersonal.dateOfBirth || ''}
                       onChange={e => setEditPersonal({ ...editPersonal, dateOfBirth: e.target.value })}
-                      className="w-full bg-[#0a0f1c] border border-slate-700 rounded px-3 py-2 text-slate-100 focus:outline-none focus:border-purple-500 font-mono"
+                      className="w-full bg-surface border border-divider-strong rounded px-3 py-2 text-primary focus:outline-none focus:border-purple-500 font-mono"
                     />
                   </div>
                 </div>
@@ -495,44 +495,44 @@ export const AdminEmployees: React.FC<AdminEmployeesProps> = ({ selectedEmpId, o
             {/* 3. JOB PROFILE TAB (EDITABLE BY ADMIN) */}
             {activeTab === 'job' && (
               <div className="space-y-4 text-xs">
-                <h3 className="text-xs font-bold text-slate-200 uppercase tracking-wider pb-2 border-b border-slate-800">
+                <h3 className="text-xs font-bold text-secondary uppercase tracking-wider pb-2 border-b border-divider">
                   Job Designation & Hierarchy
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-slate-400 mb-1">Department</label>
+                    <label className="block text-subtle mb-1">Department</label>
                     <input
                       type="text"
                       value={editJob.department || ''}
                       onChange={e => setEditJob({ ...editJob, department: e.target.value })}
-                      className="w-full bg-[#0a0f1c] border border-slate-700 rounded px-3 py-2 text-slate-100 focus:outline-none focus:border-purple-500"
+                      className="w-full bg-surface border border-divider-strong rounded px-3 py-2 text-primary focus:outline-none focus:border-purple-500"
                     />
                   </div>
                   <div>
-                    <label className="block text-slate-400 mb-1">Designation / Title</label>
+                    <label className="block text-subtle mb-1">Designation / Title</label>
                     <input
                       type="text"
                       value={editJob.designation || ''}
                       onChange={e => setEditJob({ ...editJob, designation: e.target.value })}
-                      className="w-full bg-[#0a0f1c] border border-slate-700 rounded px-3 py-2 text-slate-100 focus:outline-none focus:border-purple-500"
+                      className="w-full bg-surface border border-divider-strong rounded px-3 py-2 text-primary focus:outline-none focus:border-purple-500"
                     />
                   </div>
                   <div>
-                    <label className="block text-slate-400 mb-1">Reporting Manager</label>
+                    <label className="block text-subtle mb-1">Reporting Manager</label>
                     <input
                       type="text"
                       value={editJob.reportingManager || ''}
                       onChange={e => setEditJob({ ...editJob, reportingManager: e.target.value })}
-                      className="w-full bg-[#0a0f1c] border border-slate-700 rounded px-3 py-2 text-slate-100 focus:outline-none focus:border-purple-500"
+                      className="w-full bg-surface border border-divider-strong rounded px-3 py-2 text-primary focus:outline-none focus:border-purple-500"
                     />
                   </div>
                   <div>
-                    <label className="block text-slate-400 mb-1">Work Location</label>
+                    <label className="block text-subtle mb-1">Work Location</label>
                     <input
                       type="text"
                       value={editJob.workLocation || ''}
                       onChange={e => setEditJob({ ...editJob, workLocation: e.target.value })}
-                      className="w-full bg-[#0a0f1c] border border-slate-700 rounded px-3 py-2 text-slate-100 focus:outline-none focus:border-purple-500"
+                      className="w-full bg-surface border border-divider-strong rounded px-3 py-2 text-primary focus:outline-none focus:border-purple-500"
                     />
                   </div>
                 </div>
@@ -542,13 +542,13 @@ export const AdminEmployees: React.FC<AdminEmployeesProps> = ({ selectedEmpId, o
             {/* 4. ATTENDANCE FOR THIS EMPLOYEE */}
             {activeTab === 'attendance' && (
               <div className="space-y-3">
-                <div className="flex justify-between items-center pb-2 border-b border-slate-800">
-                  <h3 className="text-xs font-bold text-slate-200 uppercase tracking-wider">Attendance Records</h3>
+                <div className="flex justify-between items-center pb-2 border-b border-divider">
+                  <h3 className="text-xs font-bold text-secondary uppercase tracking-wider">Attendance Records</h3>
                   <span className="text-xs font-mono text-purple-300">{empAttendance.length} logs</span>
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="text-[10px] text-slate-400 uppercase bg-[#0a0f1c] border-b border-slate-800">
+                    <thead className="text-[10px] text-subtle uppercase bg-surface border-b border-divider">
                       <tr>
                         <th className="py-2 px-3">Date</th>
                         <th className="py-2 px-3">In</th>
@@ -565,13 +565,13 @@ export const AdminEmployees: React.FC<AdminEmployeesProps> = ({ selectedEmpId, o
                         </tr>
                       ) : (
                         empAttendance.map(a => (
-                          <tr key={a.id} className="hover:bg-slate-800/30">
-                            <td className="py-2 px-3 text-slate-200">{a.date}</td>
-                            <td className="py-2 px-3 text-slate-300">{a.checkIn || '--:--'}</td>
-                            <td className="py-2 px-3 text-slate-300">{a.checkOut || '--:--'}</td>
+                          <tr key={a.id} className="hover:bg-surface-raised/30">
+                            <td className="py-2 px-3 text-secondary">{a.date}</td>
+                            <td className="py-2 px-3 text-muted">{a.checkIn || '--:--'}</td>
+                            <td className="py-2 px-3 text-muted">{a.checkOut || '--:--'}</td>
                             <td className="py-2 px-3 font-semibold text-purple-300">{a.workHours}h</td>
                             <td className="py-2 px-3 font-sans"><StatusBadge status={a.status} size="sm" /></td>
-                            <td className="py-2 px-3 text-[11px] font-sans text-slate-400">{a.notes || '—'}</td>
+                            <td className="py-2 px-3 text-[11px] font-sans text-subtle">{a.notes || '—'}</td>
                           </tr>
                         ))
                       )}
@@ -584,8 +584,8 @@ export const AdminEmployees: React.FC<AdminEmployeesProps> = ({ selectedEmpId, o
             {/* 5. LEAVE HISTORY FOR THIS EMPLOYEE */}
             {activeTab === 'leave' && (
               <div className="space-y-3">
-                <div className="flex justify-between items-center pb-2 border-b border-slate-800">
-                  <h3 className="text-xs font-bold text-slate-200 uppercase tracking-wider">Leave Applications</h3>
+                <div className="flex justify-between items-center pb-2 border-b border-divider">
+                  <h3 className="text-xs font-bold text-secondary uppercase tracking-wider">Leave Applications</h3>
                   <span className="text-xs font-mono text-purple-300">{empLeaves.length} requests</span>
                 </div>
                 <div className="divide-y divide-slate-800/60">
@@ -596,11 +596,11 @@ export const AdminEmployees: React.FC<AdminEmployeesProps> = ({ selectedEmpId, o
                       <div key={l.id} className="py-2.5 flex items-center justify-between gap-3 text-xs">
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="font-semibold text-slate-200">{l.leaveType}</span>
-                            <span className="font-mono text-slate-400">({l.days} days)</span>
+                            <span className="font-semibold text-secondary">{l.leaveType}</span>
+                            <span className="font-mono text-subtle">({l.days} days)</span>
                             <StatusBadge status={l.status} size="sm" />
                           </div>
-                          <p className="text-[11px] text-slate-400 mt-0.5">
+                          <p className="text-[11px] text-subtle mt-0.5">
                             {l.startDate} to {l.endDate} &bull; Reason: {l.reason}
                           </p>
                         </div>
@@ -614,16 +614,16 @@ export const AdminEmployees: React.FC<AdminEmployeesProps> = ({ selectedEmpId, o
             {/* 6. PAYROLL FOR THIS EMPLOYEE (EDITABLE BY ADMIN) */}
             {activeTab === 'payroll' && (
               <div className="space-y-4 text-xs">
-                <div className="flex items-center justify-between pb-2 border-b border-slate-800">
+                <div className="flex items-center justify-between pb-2 border-b border-divider">
                   <div>
-                    <h3 className="text-xs font-bold text-slate-200 uppercase tracking-wider">Salary & CTC Setup</h3>
-                    <p className="text-[11px] text-slate-400">Authorized Admin and HR can adjust salary parameters.</p>
+                    <h3 className="text-xs font-bold text-secondary uppercase tracking-wider">Salary & CTC Setup</h3>
+                    <p className="text-[11px] text-subtle">Authorized Admin and HR can adjust salary parameters.</p>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-slate-400 mb-1">Basic Salary (₹ Annual)</label>
+                    <label className="block text-subtle mb-1">Basic Salary (₹ Annual)</label>
                     <input
                       type="number"
                       value={editSalary.basicSalary || 0}
@@ -640,12 +640,12 @@ export const AdminEmployees: React.FC<AdminEmployeesProps> = ({ selectedEmpId, o
                           netSalary: Math.max(0, gross - deductions),
                         });
                       }}
-                      className="w-full bg-[#0a0f1c] border border-slate-700 rounded px-3 py-2 text-slate-100 font-mono focus:outline-none focus:border-purple-500"
+                      className="w-full bg-surface border border-divider-strong rounded px-3 py-2 text-primary font-mono focus:outline-none focus:border-purple-500"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-slate-400 mb-1">House Rent Allowance (HRA ₹)</label>
+                    <label className="block text-subtle mb-1">House Rent Allowance (HRA ₹)</label>
                     <input
                       type="number"
                       value={editSalary.hra || 0}
@@ -662,12 +662,12 @@ export const AdminEmployees: React.FC<AdminEmployeesProps> = ({ selectedEmpId, o
                           netSalary: Math.max(0, gross - deductions),
                         });
                       }}
-                      className="w-full bg-[#0a0f1c] border border-slate-700 rounded px-3 py-2 text-slate-100 font-mono focus:outline-none focus:border-purple-500"
+                      className="w-full bg-surface border border-divider-strong rounded px-3 py-2 text-primary font-mono focus:outline-none focus:border-purple-500"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-slate-400 mb-1">Special & Flex Allowances (₹)</label>
+                    <label className="block text-subtle mb-1">Special & Flex Allowances (₹)</label>
                     <input
                       type="number"
                       value={editSalary.allowances || 0}
@@ -684,12 +684,12 @@ export const AdminEmployees: React.FC<AdminEmployeesProps> = ({ selectedEmpId, o
                           netSalary: Math.max(0, gross - deductions),
                         });
                       }}
-                      className="w-full bg-[#0a0f1c] border border-slate-700 rounded px-3 py-2 text-slate-100 font-mono focus:outline-none focus:border-purple-500"
+                      className="w-full bg-surface border border-divider-strong rounded px-3 py-2 text-primary font-mono focus:outline-none focus:border-purple-500"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-slate-400 mb-1">Statutory Deductions (TDS / PF ₹)</label>
+                    <label className="block text-subtle mb-1">Statutory Deductions (TDS / PF ₹)</label>
                     <input
                       type="number"
                       value={editSalary.deductions || 0}
@@ -703,20 +703,20 @@ export const AdminEmployees: React.FC<AdminEmployeesProps> = ({ selectedEmpId, o
                           netSalary: Math.max(0, gross - deductions),
                         });
                       }}
-                      className="w-full bg-[#0a0f1c] border border-slate-700 rounded px-3 py-2 text-slate-100 font-mono focus:outline-none focus:border-purple-500"
+                      className="w-full bg-surface border border-divider-strong rounded px-3 py-2 text-primary font-mono focus:outline-none focus:border-purple-500"
                     />
                   </div>
                 </div>
 
-                <div className="p-3 bg-[#0a0f1c] border border-slate-800 rounded flex items-center justify-between">
+                <div className="p-3 bg-surface border border-divider rounded flex items-center justify-between">
                   <div>
-                    <span className="text-slate-400 font-semibold uppercase text-[10px]">Calculated Annual Net:</span>
+                    <span className="text-subtle font-semibold uppercase text-[10px]">Calculated Annual Net:</span>
                     <span className="text-base font-bold font-mono text-emerald-400 ml-2">
                       ₹{editSalary.netSalary?.toLocaleString('en-IN') || 0} INR
                     </span>
                   </div>
                   <div>
-                    <span className="text-slate-400 font-semibold uppercase text-[10px]">Monthly Net:</span>
+                    <span className="text-subtle font-semibold uppercase text-[10px]">Monthly Net:</span>
                     <span className="text-base font-bold font-mono text-purple-300 ml-2">
                       ₹{Math.round((editSalary.netSalary || 0) / 12).toLocaleString('en-IN')} INR
                     </span>
@@ -728,17 +728,17 @@ export const AdminEmployees: React.FC<AdminEmployeesProps> = ({ selectedEmpId, o
             {/* 7. DOCUMENTS TAB */}
             {activeTab === 'documents' && (
               <div className="space-y-3">
-                <div className="flex justify-between items-center pb-2 border-b border-slate-800">
-                  <h3 className="text-xs font-bold text-slate-200 uppercase tracking-wider">Employee Documents</h3>
+                <div className="flex justify-between items-center pb-2 border-b border-divider">
+                  <h3 className="text-xs font-bold text-secondary uppercase tracking-wider">Employee Documents</h3>
                 </div>
                 <div className="divide-y divide-slate-800/60">
                   {activeEmployee.documents?.map(d => (
                     <div key={d.id} className="py-2.5 flex items-center justify-between text-xs">
                       <div>
-                        <span className="font-semibold text-slate-200 block">{d.name}</span>
-                        <span className="text-[10px] text-slate-400">{d.type} &bull; {d.size} &bull; {d.uploadDate}</span>
+                        <span className="font-semibold text-secondary block">{d.name}</span>
+                        <span className="text-[10px] text-subtle">{d.type} &bull; {d.size} &bull; {d.uploadDate}</span>
                       </div>
-                      <span className="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">Verified</span>
+                      <span className="text-[10px] px-2 py-0.5 rounded bg-surface-raised text-muted">Verified</span>
                     </div>
                   ))}
                 </div>
@@ -750,10 +750,10 @@ export const AdminEmployees: React.FC<AdminEmployeesProps> = ({ selectedEmpId, o
         /* Employee List Directory */
         <div className="space-y-4">
           {/* Header Controls */}
-          <div className="bg-[#111726] border border-slate-800 rounded-lg p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div className="bg-[#111726] border border-divider rounded-lg p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-sm font-bold text-slate-100 uppercase tracking-wider flex items-center gap-2">
+                <h1 className="text-sm font-bold text-primary uppercase tracking-wider flex items-center gap-2">
                   <Users className="w-4 h-4 text-purple-400" />
                   {isAdmin ? 'HR Team Leadership & Management' : 'Employee Workforce Management'}
                 </h1>
@@ -763,7 +763,7 @@ export const AdminEmployees: React.FC<AdminEmployeesProps> = ({ selectedEmpId, o
                   {isAdmin ? 'Admin Scope: HR Staff Only' : 'HR Scope: Employee Workforce'}
                 </span>
               </div>
-              <p className="text-[11px] text-slate-400 mt-0.5">
+              <p className="text-[11px] text-subtle mt-0.5">
                 {isAdmin
                   ? 'Executive Admin Portal: Provision, configure, and manage Human Resources personnel exclusively.'
                   : 'HR Operations Portal: Manage and onboard employee workforce across organization departments.'}
@@ -773,7 +773,7 @@ export const AdminEmployees: React.FC<AdminEmployeesProps> = ({ selectedEmpId, o
             <button
               id="btn-open-add-employee"
               onClick={handleOpenAddModal}
-              className="px-3.5 py-1.5 bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold rounded border border-purple-500 transition flex items-center gap-1.5 cursor-pointer shadow-xs"
+              className="px-3.5 py-1.5 bg-purple-600 hover:bg-purple-500 text-primary-strong text-xs font-semibold rounded border border-purple-500 transition flex items-center gap-1.5 cursor-pointer shadow-xs"
             >
               <Plus className="w-4 h-4" />
               {isAdmin ? 'Add New HR Member' : 'Add New Employee'}
@@ -786,11 +786,11 @@ export const AdminEmployees: React.FC<AdminEmployeesProps> = ({ selectedEmpId, o
             <div className="text-[11px] leading-relaxed">
               {isAdmin ? (
                 <span>
-                  <strong className="text-white">Role Access Boundary:</strong> As System Admin, you can add and manage <strong>only HR team members</strong>. You cannot alter regular employee records or approve employee leaves (those belong to HR managers). All salaries are maintained in Indian Rupees (₹).
+                  <strong className="text-primary-strong">Role Access Boundary:</strong> As System Admin, you can add and manage <strong>only HR team members</strong>. You cannot alter regular employee records or approve employee leaves (those belong to HR managers). All salaries are maintained in Indian Rupees (₹).
                 </span>
               ) : (
                 <span>
-                  <strong className="text-white">Role Access Boundary:</strong> As HR Manager, you can onboard and manage <strong>regular employees</strong> and review their leave requests. Admin and executive accounts are managed by Admin Directors.
+                  <strong className="text-primary-strong">Role Access Boundary:</strong> As HR Manager, you can onboard and manage <strong>regular employees</strong> and review their leave requests. Admin and executive accounts are managed by Admin Directors.
                 </span>
               )}
             </div>
@@ -806,14 +806,14 @@ export const AdminEmployees: React.FC<AdminEmployeesProps> = ({ selectedEmpId, o
               }`}
             >
               <span>{statusMsg.text}</span>
-              <button onClick={() => setStatusMsg(null)} className="text-slate-400 hover:text-white text-[10px]">
+              <button onClick={() => setStatusMsg(null)} className="text-subtle hover:text-primary-strong text-[10px]">
                 Dismiss
               </button>
             </div>
           )}
 
           {/* Filter Toolbar */}
-          <div className="p-3 bg-[#111726] border border-slate-800 rounded-lg grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
+          <div className="p-3 bg-[#111726] border border-divider rounded-lg grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
             <div className="relative">
               <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-2.5" />
               <input
@@ -821,7 +821,7 @@ export const AdminEmployees: React.FC<AdminEmployeesProps> = ({ selectedEmpId, o
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
                 placeholder="Search name, ID..."
-                className="w-full bg-[#0a0f1c] border border-slate-700/80 rounded px-2.5 py-1.5 pl-8 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-purple-500"
+                className="w-full bg-surface border border-divider-strong/80 rounded px-2.5 py-1.5 pl-8 text-xs text-primary placeholder-slate-500 focus:outline-none focus:border-purple-500"
               />
             </div>
 
@@ -829,7 +829,7 @@ export const AdminEmployees: React.FC<AdminEmployeesProps> = ({ selectedEmpId, o
               <select
                 value={departmentFilter}
                 onChange={e => setDepartmentFilter(e.target.value)}
-                className="w-full bg-[#0a0f1c] border border-slate-700/80 rounded px-2.5 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-purple-500"
+                className="w-full bg-surface border border-divider-strong/80 rounded px-2.5 py-1.5 text-xs text-primary focus:outline-none focus:border-purple-500"
               >
                 {departments.map(d => (
                   <option key={d} value={d}>
@@ -843,7 +843,7 @@ export const AdminEmployees: React.FC<AdminEmployeesProps> = ({ selectedEmpId, o
               <select
                 value={statusFilter}
                 onChange={e => setStatusFilter(e.target.value)}
-                className="w-full bg-[#0a0f1c] border border-slate-700/80 rounded px-2.5 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-purple-500"
+                className="w-full bg-surface border border-divider-strong/80 rounded px-2.5 py-1.5 text-xs text-primary focus:outline-none focus:border-purple-500"
               >
                 <option value="All">All Statuses</option>
                 <option value="Active">Active</option>
@@ -855,7 +855,7 @@ export const AdminEmployees: React.FC<AdminEmployeesProps> = ({ selectedEmpId, o
               <select
                 value={sortBy}
                 onChange={e => setSortBy(e.target.value as any)}
-                className="w-full bg-[#0a0f1c] border border-slate-700/80 rounded px-2.5 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-purple-500"
+                className="w-full bg-surface border border-divider-strong/80 rounded px-2.5 py-1.5 text-xs text-primary focus:outline-none focus:border-purple-500"
               >
                 <option value="id">Sort by Employee ID</option>
                 <option value="name">Sort by Name</option>
@@ -865,10 +865,10 @@ export const AdminEmployees: React.FC<AdminEmployeesProps> = ({ selectedEmpId, o
           </div>
 
           {/* Employee Records Table */}
-          <div className="bg-[#111726] border border-slate-800 rounded-lg overflow-hidden">
+          <div className="bg-[#111726] border border-divider rounded-lg overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="text-[10px] text-slate-400 uppercase bg-[#0a0f1c] border-b border-slate-800">
+                <thead className="text-[10px] text-subtle uppercase bg-surface border-b border-divider">
                   <tr>
                     <th className="py-2.5 px-3">Member</th>
                     <th className="py-2.5 px-3">Employee ID</th>
@@ -895,24 +895,24 @@ export const AdminEmployees: React.FC<AdminEmployeesProps> = ({ selectedEmpId, o
                     </tr>
                   ) : (
                     filtered.map(emp => (
-                      <tr key={emp.id} className="hover:bg-slate-800/30 transition">
+                      <tr key={emp.id} className="hover:bg-surface-raised/30 transition">
                         <td className="py-2.5 px-3">
                           <div className="flex items-center gap-2">
                             <img
                               src={emp.profilePicture || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100'}
                               alt={emp.personalDetails.fullName}
-                              className="w-7 h-7 rounded-md object-cover border border-slate-700"
+                              className="w-7 h-7 rounded-md object-cover border border-divider-strong"
                             />
                             <div>
-                              <span className="font-semibold text-slate-100 block">{emp.personalDetails.fullName}</span>
-                              <span className="text-[10px] text-slate-400 font-mono">{emp.personalDetails.email}</span>
+                              <span className="font-semibold text-primary block">{emp.personalDetails.fullName}</span>
+                              <span className="text-[10px] text-subtle font-mono">{emp.personalDetails.email}</span>
                             </div>
                           </div>
                         </td>
                         <td className="py-2.5 px-3 font-mono font-medium text-purple-300">{emp.employeeId}</td>
-                        <td className="py-2.5 px-3 text-slate-300">{emp.jobDetails.department}</td>
-                        <td className="py-2.5 px-3 text-slate-400">{emp.jobDetails.designation}</td>
-                        <td className="py-2.5 px-3 text-slate-400 font-mono">{emp.jobDetails.joiningDate}</td>
+                        <td className="py-2.5 px-3 text-muted">{emp.jobDetails.department}</td>
+                        <td className="py-2.5 px-3 text-subtle">{emp.jobDetails.designation}</td>
+                        <td className="py-2.5 px-3 text-subtle font-mono">{emp.jobDetails.joiningDate}</td>
                         <td className="py-2.5 px-3 font-mono font-semibold text-emerald-400">
                           ₹{emp.salaryDetails?.netSalary?.toLocaleString('en-IN')}
                         </td>
@@ -943,15 +943,15 @@ export const AdminEmployees: React.FC<AdminEmployeesProps> = ({ selectedEmpId, o
       {/* Add Modal */}
       {isAddModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs overflow-y-auto">
-          <div className="w-full max-w-xl bg-[#0f172a] border border-slate-700/80 rounded-lg shadow-2xl overflow-hidden my-8">
-            <div className="flex items-center justify-between px-5 py-3.5 bg-[#141e33] border-b border-slate-800">
+          <div className="w-full max-w-xl bg-[#0f172a] border border-divider-strong/80 rounded-lg shadow-2xl overflow-hidden my-8">
+            <div className="flex items-center justify-between px-5 py-3.5 bg-[#141e33] border-b border-divider">
               <div className="flex items-center gap-2">
                 <Plus className="w-4 h-4 text-purple-400" />
-                <h3 className="text-sm font-semibold text-slate-200">
+                <h3 className="text-sm font-semibold text-secondary">
                   {isAdmin ? 'Onboard New HR Team Member' : 'Onboard New Employee'}
                 </h3>
               </div>
-              <button onClick={() => setIsAddModalOpen(false)} className="text-slate-400 hover:text-white p-1">
+              <button onClick={() => setIsAddModalOpen(false)} className="text-subtle hover:text-primary-strong p-1">
                 <X className="w-4 h-4" />
               </button>
             </div>
@@ -968,40 +968,40 @@ export const AdminEmployees: React.FC<AdminEmployeesProps> = ({ selectedEmpId, o
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-slate-300 font-medium mb-1">Employee ID</label>
+                  <label className="block text-muted font-medium mb-1">Employee ID</label>
                   <input
                     type="text"
                     required
                     value={newEmpId}
                     onChange={e => setNewEmpId(e.target.value)}
-                    className="w-full bg-[#111827] border border-slate-700 rounded px-2.5 py-1.5 text-slate-100 font-mono focus:outline-none focus:border-purple-500"
+                    className="w-full bg-[#111827] border border-divider-strong rounded px-2.5 py-1.5 text-primary font-mono focus:outline-none focus:border-purple-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-300 font-medium mb-1">Assigned Role</label>
+                  <label className="block text-muted font-medium mb-1">Assigned Role</label>
                   <input
                     type="text"
                     disabled
                     value={isAdmin ? 'HR (Human Resources Manager)' : 'EMPLOYEE (Staff Member)'}
-                    className="w-full bg-[#0a0f1c] border border-slate-700/60 rounded px-2.5 py-1.5 text-slate-400 font-mono"
+                    className="w-full bg-surface border border-divider-strong/60 rounded px-2.5 py-1.5 text-subtle font-mono"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-slate-300 font-medium mb-1">Full Legal Name</label>
+                  <label className="block text-muted font-medium mb-1">Full Legal Name</label>
                   <input
                     type="text"
                     required
                     value={newName}
                     onChange={e => handleNameChange(e.target.value)}
                     placeholder={isAdmin ? "e.g. Priya Sharma" : "e.g. Rahul Verma"}
-                    className="w-full bg-[#111827] border border-slate-700 rounded px-2.5 py-1.5 text-slate-100 focus:outline-none focus:border-purple-500"
+                    className="w-full bg-[#111827] border border-divider-strong rounded px-2.5 py-1.5 text-primary focus:outline-none focus:border-purple-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-300 font-medium mb-1">
+                  <label className="block text-muted font-medium mb-1">
                     Corporate Email (Auto-Generated)
                   </label>
                   <input
@@ -1013,73 +1013,73 @@ export const AdminEmployees: React.FC<AdminEmployeesProps> = ({ selectedEmpId, o
                       setIsEmailCustom(true);
                     }}
                     placeholder="name@dayflow.com"
-                    className="w-full bg-[#111827] border border-slate-700 rounded px-2.5 py-1.5 text-slate-100 font-mono focus:outline-none focus:border-purple-500"
+                    className="w-full bg-[#111827] border border-divider-strong rounded px-2.5 py-1.5 text-primary font-mono focus:outline-none focus:border-purple-500"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-slate-300 font-medium mb-1">Department</label>
+                  <label className="block text-muted font-medium mb-1">Department</label>
                   <input
                     type="text"
                     required
                     value={newDept}
                     onChange={e => setNewDept(e.target.value)}
                     placeholder={isAdmin ? "Human Resources" : "Engineering"}
-                    className="w-full bg-[#111827] border border-slate-700 rounded px-2.5 py-1.5 text-slate-100 focus:outline-none focus:border-purple-500"
+                    className="w-full bg-[#111827] border border-divider-strong rounded px-2.5 py-1.5 text-primary focus:outline-none focus:border-purple-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-300 font-medium mb-1">Designation</label>
+                  <label className="block text-muted font-medium mb-1">Designation</label>
                   <input
                     type="text"
                     required
                     value={newDesig}
                     onChange={e => setNewDesig(e.target.value)}
                     placeholder={isAdmin ? "HR Talent Partner" : "Senior Software Engineer"}
-                    className="w-full bg-[#111827] border border-slate-700 rounded px-2.5 py-1.5 text-slate-100 focus:outline-none focus:border-purple-500"
+                    className="w-full bg-[#111827] border border-divider-strong rounded px-2.5 py-1.5 text-primary focus:outline-none focus:border-purple-500"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-slate-300 font-medium mb-1">Annual Basic Salary (₹ INR/yr)</label>
+                  <label className="block text-muted font-medium mb-1">Annual Basic Salary (₹ INR/yr)</label>
                   <input
                     type="number"
                     required
                     value={newBasicSal}
                     onChange={e => setNewBasicSal(Number(e.target.value))}
-                    className="w-full bg-[#111827] border border-slate-700 rounded px-2.5 py-1.5 text-slate-100 font-mono focus:outline-none focus:border-purple-500"
+                    className="w-full bg-[#111827] border border-divider-strong rounded px-2.5 py-1.5 text-primary font-mono focus:outline-none focus:border-purple-500"
                   />
-                  <span className="text-[10px] text-slate-400 mt-0.5 block">
+                  <span className="text-[10px] text-subtle mt-0.5 block">
                     Est. Net: ₹{Math.round((newBasicSal * 1.48) / 12).toLocaleString('en-IN')} / month
                   </span>
                 </div>
                 <div>
-                  <label className="block text-slate-300 font-medium mb-1">Contact Phone</label>
+                  <label className="block text-muted font-medium mb-1">Contact Phone</label>
                   <input
                     type="text"
                     value={newPhone}
                     onChange={e => setNewPhone(e.target.value)}
-                    className="w-full bg-[#111827] border border-slate-700 rounded px-2.5 py-1.5 text-slate-100 focus:outline-none focus:border-purple-500"
+                    className="w-full bg-[#111827] border border-divider-strong rounded px-2.5 py-1.5 text-primary focus:outline-none focus:border-purple-500"
                   />
                 </div>
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-800">
+              <div className="flex items-center justify-end gap-2 pt-3 border-t border-divider">
                 <button
                   type="button"
                   onClick={() => setIsAddModalOpen(false)}
-                  className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded border border-slate-700 cursor-pointer"
+                  className="px-3 py-1.5 bg-surface-raised hover:bg-surface-elevated text-muted rounded border border-divider-strong cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   id="btn-submit-create-employee"
-                  className="px-4 py-1.5 bg-purple-600 hover:bg-purple-500 text-white font-semibold rounded border border-purple-500 cursor-pointer"
+                  className="px-4 py-1.5 bg-purple-600 hover:bg-purple-500 text-primary-strong font-semibold rounded border border-purple-500 cursor-pointer"
                 >
                   {isAdmin ? 'Register HR Member' : 'Register Employee'}
                 </button>

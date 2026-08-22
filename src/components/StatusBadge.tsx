@@ -9,7 +9,7 @@ interface StatusBadgeProps {
 export const StatusBadge: React.FC<StatusBadgeProps> = ({ status, size = 'sm' }) => {
   const sizeClasses = size === 'sm' ? 'px-2 py-0.5 text-[11px]' : 'px-2.5 py-1 text-xs';
 
-  let colorClasses = 'bg-slate-800/80 text-slate-300 border-slate-700';
+  let colorClasses = 'bg-surface-raised/80 text-muted border-divider-strong';
 
   switch (status) {
     case 'Present':
@@ -40,7 +40,7 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({ status, size = 'sm' })
       colorClasses = 'bg-blue-950/60 text-blue-400 border-blue-800/60';
       break;
     case 'Unpaid Leave':
-      colorClasses = 'bg-slate-900 text-slate-400 border-slate-700';
+      colorClasses = 'bg-background text-subtle border-divider-strong';
       break;
   }
 

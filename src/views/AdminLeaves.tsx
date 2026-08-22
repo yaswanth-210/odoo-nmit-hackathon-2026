@@ -108,10 +108,10 @@ export const AdminLeaves: React.FC = () => {
   return (
     <div className="space-y-5">
       {/* Header */}
-      <div className="bg-[#111726] border border-slate-800 rounded-lg p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <div className="bg-[#111726] border border-divider rounded-lg p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-sm font-bold text-slate-100 uppercase tracking-wider flex items-center gap-2">
+            <h1 className="text-sm font-bold text-primary uppercase tracking-wider flex items-center gap-2">
               <FileCheck2 className="w-4 h-4 text-purple-400" />
               {isAdmin ? 'HR Team Leave Approvals & Executive Review' : 'Employee Leave Approvals Pipeline'}
             </h1>
@@ -121,7 +121,7 @@ export const AdminLeaves: React.FC = () => {
               {isAdmin ? 'Admin Authority: HR Leaves Only' : 'HR Authority: Employee Leaves Only'}
             </span>
           </div>
-          <p className="text-[11px] text-slate-400 mt-0.5">
+          <p className="text-[11px] text-subtle mt-0.5">
             {isAdmin
               ? 'Executive Admin Review: Sole approval authority for Human Resources managers and leadership staff.'
               : 'HR Department Review: Review and approve full-day/half-day leaves for the organization workforce.'}
@@ -129,13 +129,13 @@ export const AdminLeaves: React.FC = () => {
         </div>
 
         {/* Tab View Selector */}
-        <div className="flex bg-[#0a0f1c] p-0.5 rounded border border-slate-800 text-xs">
+        <div className="flex bg-surface p-0.5 rounded border border-divider text-xs">
           <button
             onClick={() => setActiveTab('calendar')}
             className={`px-3 py-1 rounded font-medium transition cursor-pointer flex items-center gap-1.5 ${
               activeTab === 'calendar'
-                ? 'bg-purple-600 text-white shadow-xs'
-                : 'text-slate-400 hover:text-slate-200'
+                ? 'bg-purple-600 text-primary-strong shadow-xs'
+                : 'text-subtle hover:text-secondary'
             }`}
           >
             <Calendar className="w-3.5 h-3.5" />
@@ -145,8 +145,8 @@ export const AdminLeaves: React.FC = () => {
             onClick={() => setActiveTab('table')}
             className={`px-3 py-1 rounded font-medium transition cursor-pointer flex items-center gap-1.5 ${
               activeTab === 'table'
-                ? 'bg-purple-600 text-white shadow-xs'
-                : 'text-slate-400 hover:text-slate-200'
+                ? 'bg-purple-600 text-primary-strong shadow-xs'
+                : 'text-subtle hover:text-secondary'
             }`}
           >
             <Clock className="w-3.5 h-3.5" />
@@ -161,11 +161,11 @@ export const AdminLeaves: React.FC = () => {
         <div className="text-[11px] leading-relaxed">
           {isAdmin ? (
             <span>
-              <strong className="text-white">Approval Jurisdiction:</strong> As System Admin, you approve or reject leaves for <strong>HR personnel only</strong>. Salary cut percentages and amounts are calculated in real-time based on employee CTC.
+              <strong className="text-primary-strong">Approval Jurisdiction:</strong> As System Admin, you approve or reject leaves for <strong>HR personnel only</strong>. Salary cut percentages and amounts are calculated in real-time based on employee CTC.
             </span>
           ) : (
             <span>
-              <strong className="text-white">Approval Jurisdiction:</strong> As HR Manager, you review and decide on leave requests for <strong>regular employees</strong>. Leave requests submitted by HR staff are routed to System Admin for executive sign-off.
+              <strong className="text-primary-strong">Approval Jurisdiction:</strong> As HR Manager, you review and decide on leave requests for <strong>regular employees</strong>. Leave requests submitted by HR staff are routed to System Admin for executive sign-off.
             </span>
           )}
         </div>
@@ -181,7 +181,7 @@ export const AdminLeaves: React.FC = () => {
           }`}
         >
           <span>{statusMsg.text}</span>
-          <button onClick={() => setStatusMsg(null)} className="text-slate-400 hover:text-white text-[10px]">
+          <button onClick={() => setStatusMsg(null)} className="text-subtle hover:text-primary-strong text-[10px]">
             Dismiss
           </button>
         </div>
@@ -239,7 +239,7 @@ export const AdminLeaves: React.FC = () => {
       ) : (
         <div className="space-y-4">
           {/* Filters Toolbar */}
-          <div className="p-3 bg-[#111726] border border-slate-800 rounded-lg grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div className="p-3 bg-[#111726] border border-divider rounded-lg grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
             <div className="relative">
               <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-2.5" />
               <input
@@ -247,7 +247,7 @@ export const AdminLeaves: React.FC = () => {
                 value={searchEmployee}
                 onChange={e => setSearchEmployee(e.target.value)}
                 placeholder="Search employee, ID, dept..."
-                className="w-full bg-[#0a0f1c] border border-slate-700/80 rounded px-2.5 py-1.5 pl-8 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-purple-500"
+                className="w-full bg-surface border border-divider-strong/80 rounded px-2.5 py-1.5 pl-8 text-xs text-primary placeholder-slate-500 focus:outline-none focus:border-purple-500"
               />
             </div>
 
@@ -255,7 +255,7 @@ export const AdminLeaves: React.FC = () => {
               <select
                 value={statusFilter}
                 onChange={e => setStatusFilter(e.target.value)}
-                className="w-full bg-[#0a0f1c] border border-slate-700/80 rounded px-2.5 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-purple-500"
+                className="w-full bg-surface border border-divider-strong/80 rounded px-2.5 py-1.5 text-xs text-primary focus:outline-none focus:border-purple-500"
               >
                 <option value="All">All Request Statuses</option>
                 <option value="Pending">Pending Review</option>
@@ -269,7 +269,7 @@ export const AdminLeaves: React.FC = () => {
               <select
                 value={typeFilter}
                 onChange={e => setTypeFilter(e.target.value)}
-                className="w-full bg-[#0a0f1c] border border-slate-700/80 rounded px-2.5 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-purple-500"
+                className="w-full bg-surface border border-divider-strong/80 rounded px-2.5 py-1.5 text-xs text-primary focus:outline-none focus:border-purple-500"
               >
                 <option value="All">All Leave Types</option>
                 <option value="Paid Leave">Paid Leave</option>
@@ -281,16 +281,16 @@ export const AdminLeaves: React.FC = () => {
           </div>
 
           {/* Leave Requests Table */}
-          <div className="bg-[#111726] border border-slate-800 rounded-lg overflow-hidden">
-            <div className="px-4 py-3 bg-[#0d1322] border-b border-slate-800 flex items-center justify-between">
-              <span className="text-xs font-bold text-slate-200 uppercase tracking-wider">
+          <div className="bg-[#111726] border border-divider rounded-lg overflow-hidden">
+            <div className="px-4 py-3 bg-[#0d1322] border-b border-divider flex items-center justify-between">
+              <span className="text-xs font-bold text-secondary uppercase tracking-wider">
                 Leave Applications Pipeline ({filteredLeaves.length})
               </span>
             </div>
 
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="text-[10px] text-slate-400 uppercase bg-[#0a0f1c] border-b border-slate-800">
+                <thead className="text-[10px] text-subtle uppercase bg-surface border-b border-divider">
                   <tr>
                     <th className="py-2.5 px-3">Employee</th>
                     <th className="py-2.5 px-3">Leave Type</th>
@@ -322,24 +322,24 @@ export const AdminLeaves: React.FC = () => {
                       const cutAmt = leave.salaryCutAmount ?? Math.round(leave.days * (leave.dailyRate || 2500));
 
                       return (
-                        <tr key={leave.id} className="hover:bg-slate-800/30 transition">
+                        <tr key={leave.id} className="hover:bg-surface-raised/30 transition">
                           <td className="py-2.5 px-3">
                             <div>
-                              <span className="font-semibold text-slate-200 block">{leave.employeeName}</span>
+                              <span className="font-semibold text-secondary block">{leave.employeeName}</span>
                               <span className="text-[10px] font-mono text-purple-300">
                                 {leave.employeeId} &bull; {leave.department}
                               </span>
                             </div>
                           </td>
                           <td className="py-2.5 px-3">
-                            <span className="font-semibold text-slate-200 block">{leave.leaveType}</span>
+                            <span className="font-semibold text-secondary block">{leave.leaveType}</span>
                             {isHalf && (
                               <span className="text-[10px] text-sky-400 font-medium font-mono">
                                 {leave.halfDaySession || '0.5d Half Day'}
                               </span>
                             )}
                           </td>
-                          <td className="py-2.5 px-3 font-mono text-slate-400">
+                          <td className="py-2.5 px-3 font-mono text-subtle">
                             <div>{leave.startDate} {leave.startDate !== leave.endDate ? `→ ${leave.endDate}` : ''}</div>
                             <span className={`text-[10px] font-bold ${isHalf ? 'text-sky-300' : 'text-purple-300'}`}>
                               {isHalf ? '0.5d (Half Day)' : `${leave.days}d (Full Day)`}
@@ -348,16 +348,16 @@ export const AdminLeaves: React.FC = () => {
                           <td className="py-2.5 px-3">
                             <div className="flex flex-col font-mono text-[11px]">
                               <span className="text-rose-400 font-bold">-{cutPct}%</span>
-                              <span className="text-slate-400 text-[10px]">{formatINR(cutAmt)}</span>
+                              <span className="text-subtle text-[10px]">{formatINR(cutAmt)}</span>
                             </div>
                           </td>
-                          <td className="py-2.5 px-3 text-slate-300 max-w-xs truncate" title={leave.reason}>
+                          <td className="py-2.5 px-3 text-muted max-w-xs truncate" title={leave.reason}>
                             {leave.reason}
                           </td>
                           <td className="py-2.5 px-3">
                             <StatusBadge status={leave.status} size="sm" />
                           </td>
-                          <td className="py-2.5 px-3 text-[11px] text-slate-400">
+                          <td className="py-2.5 px-3 text-[11px] text-subtle">
                             {leave.adminComment ? (
                               <span>
                                 {leave.adminComment} {leave.approvedBy ? `(${leave.approvedBy})` : ''}
@@ -379,7 +379,7 @@ export const AdminLeaves: React.FC = () => {
                                 </button>
                                 <button
                                   onClick={() => openActionModal(leave, 'Full')}
-                                  className="px-2.5 py-1 text-[11px] font-medium text-white bg-emerald-600 hover:bg-emerald-500 border border-emerald-500 rounded inline-flex items-center gap-1 cursor-pointer transition shadow-xs"
+                                  className="px-2.5 py-1 text-[11px] font-medium text-primary-strong bg-emerald-600 hover:bg-emerald-500 border border-emerald-500 rounded inline-flex items-center gap-1 cursor-pointer transition shadow-xs"
                                   title="Approve 100% of requested days"
                                 >
                                   <CheckCircle className="w-3 h-3" />

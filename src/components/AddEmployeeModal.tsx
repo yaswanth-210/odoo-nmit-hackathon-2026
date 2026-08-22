@@ -205,19 +205,19 @@ Portal URL: http://localhost:3000
     >
       <div
         id="add-employee-modal-container"
-        className="w-full max-w-2xl bg-[#0f172a] border border-slate-700/80 rounded-lg shadow-2xl overflow-hidden my-6 text-xs text-slate-100"
+        className="w-full max-w-2xl bg-[#0f172a] border border-divider-strong/80 rounded-lg shadow-2xl overflow-hidden my-6 text-xs text-primary"
       >
         {/* Modal Top Header */}
-        <div className="flex items-center justify-between px-5 py-3.5 bg-[#141e33] border-b border-slate-800">
+        <div className="flex items-center justify-between px-5 py-3.5 bg-[#141e33] border-b border-divider">
           <div className="flex items-center gap-2">
             <div className="w-7 h-7 rounded bg-purple-600/30 border border-purple-500/50 flex items-center justify-center text-purple-300">
               <UserPlus className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="text-sm font-semibold text-slate-100">
+              <h3 className="text-sm font-semibold text-primary">
                 {activeStep === 'form' ? 'Add & Provision New Employee' : 'Employee Successfully Provisioned'}
               </h3>
-              <p className="text-[10px] text-slate-400">
+              <p className="text-[10px] text-subtle">
                 {activeStep === 'form'
                   ? 'HR & Admin Dashboard • Auto-generates corporate email & INR salary structure'
                   : 'Corporate workplace access granted • Share credentials with employee'}
@@ -226,7 +226,7 @@ Portal URL: http://localhost:3000
           </div>
           <button
             onClick={handleResetForm}
-            className="text-slate-400 hover:text-white p-1 rounded hover:bg-slate-800 transition cursor-pointer"
+            className="text-subtle hover:text-primary-strong p-1 rounded hover:bg-surface-raised transition cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -242,8 +242,8 @@ Portal URL: http://localhost:3000
             )}
 
             {/* SECTION 1: IDENTITY & AUTO-GENERATED CORPORATE EMAIL */}
-            <div className="bg-[#111827] border border-slate-800/80 rounded-lg p-3.5 space-y-3">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-2">
+            <div className="bg-[#111827] border border-slate-300/80 dark:border-divider/80 rounded-lg p-3.5 space-y-3">
+              <div className="flex items-center justify-between border-b border-divider pb-2">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-purple-300 flex items-center gap-1.5">
                   <User className="w-3.5 h-3.5" />
                   1. Identity & Corporate Login
@@ -255,7 +255,7 @@ Portal URL: http://localhost:3000
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-slate-300 font-medium mb-1">
+                  <label className="block text-muted font-medium mb-1">
                     Full Legal Name <span className="text-rose-400">*</span>
                   </label>
                   <input
@@ -264,13 +264,13 @@ Portal URL: http://localhost:3000
                     value={fullName}
                     onChange={e => setFullName(e.target.value)}
                     placeholder="e.g. Rohit Sharma"
-                    className="w-full bg-[#0a0f1c] border border-slate-700 rounded px-2.5 py-1.5 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-purple-500"
+                    className="w-full bg-surface border border-divider-strong rounded px-2.5 py-1.5 text-primary placeholder-slate-500 focus:outline-none focus:border-purple-500"
                   />
                 </div>
 
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <label className="block text-slate-300 font-medium">
+                    <label className="block text-muted font-medium">
                       Corporate Email (@dayflow.com) <span className="text-rose-400">*</span>
                     </label>
                     <button
@@ -292,7 +292,7 @@ Portal URL: http://localhost:3000
                         setIsCustomEmail(true);
                       }}
                       placeholder="rohit.sharma@dayflow.com"
-                      className="w-full bg-[#0a0f1c] border border-slate-700 rounded px-2.5 py-1.5 pl-8 font-mono text-purple-200 focus:outline-none focus:border-purple-500"
+                      className="w-full bg-surface border border-divider-strong rounded px-2.5 py-1.5 pl-8 font-mono text-purple-200 focus:outline-none focus:border-purple-500"
                     />
                   </div>
                 </div>
@@ -300,7 +300,7 @@ Portal URL: http://localhost:3000
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-slate-300 font-medium mb-1">
+                  <label className="block text-muted font-medium mb-1">
                     Employee ID <span className="text-rose-400">*</span>
                   </label>
                   <input
@@ -308,16 +308,16 @@ Portal URL: http://localhost:3000
                     required
                     value={employeeId}
                     onChange={e => setEmployeeId(e.target.value)}
-                    className="w-full bg-[#0a0f1c] border border-slate-700 rounded px-2.5 py-1.5 font-mono text-slate-100 focus:outline-none focus:border-purple-500"
+                    className="w-full bg-surface border border-divider-strong rounded px-2.5 py-1.5 font-mono text-primary focus:outline-none focus:border-purple-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-slate-300 font-medium mb-1">Account Role</label>
+                  <label className="block text-muted font-medium mb-1">Account Role</label>
                   <select
                     value={role}
                     onChange={e => setRole(e.target.value as UserRole)}
-                    className="w-full bg-[#0a0f1c] border border-slate-700 rounded px-2.5 py-1.5 text-slate-100 focus:outline-none focus:border-purple-500"
+                    className="w-full bg-surface border border-divider-strong rounded px-2.5 py-1.5 text-primary focus:outline-none focus:border-purple-500"
                   >
                     <option value="EMPLOYEE">Standard Employee</option>
                     <option value="MANAGER">Team Lead / Project Manager</option>
@@ -327,12 +327,12 @@ Portal URL: http://localhost:3000
                 </div>
 
                 <div>
-                  <label className="block text-slate-300 font-medium mb-1">Mobile Phone</label>
+                  <label className="block text-muted font-medium mb-1">Mobile Phone</label>
                   <input
                     type="text"
                     value={phone}
                     onChange={e => setPhone(e.target.value)}
-                    className="w-full bg-[#0a0f1c] border border-slate-700 rounded px-2.5 py-1.5 text-slate-100 focus:outline-none focus:border-purple-500"
+                    className="w-full bg-surface border border-divider-strong rounded px-2.5 py-1.5 text-primary focus:outline-none focus:border-purple-500"
                   />
                 </div>
               </div>
@@ -343,13 +343,13 @@ Portal URL: http://localhost:3000
                   <Lock className="w-3.5 h-3.5 text-purple-400" />
                   Login Requirement: Employees can sign in exclusively using this corporate email address.
                 </span>
-                <span className="font-mono font-bold text-slate-300">Default Pass: Dayflow@2026</span>
+                <span className="font-mono font-bold text-muted">Default Pass: Dayflow@2026</span>
               </div>
             </div>
 
             {/* SECTION 2: JOB & ORGANIZATION */}
-            <div className="bg-[#111827] border border-slate-800/80 rounded-lg p-3.5 space-y-3">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-2">
+            <div className="bg-[#111827] border border-slate-300/80 dark:border-divider/80 rounded-lg p-3.5 space-y-3">
+              <div className="flex items-center justify-between border-b border-divider pb-2">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-blue-300 flex items-center gap-1.5">
                   <Briefcase className="w-3.5 h-3.5" />
                   2. Job & Position Details
@@ -358,11 +358,11 @@ Portal URL: http://localhost:3000
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-slate-300 font-medium mb-1">Department</label>
+                  <label className="block text-muted font-medium mb-1">Department</label>
                   <select
                     value={department}
                     onChange={e => setDepartment(e.target.value)}
-                    className="w-full bg-[#0a0f1c] border border-slate-700 rounded px-2.5 py-1.5 text-slate-100 focus:outline-none focus:border-purple-500"
+                    className="w-full bg-surface border border-divider-strong rounded px-2.5 py-1.5 text-primary focus:outline-none focus:border-purple-500"
                   >
                     <option value="Engineering">Engineering</option>
                     <option value="Human Resources">Human Resources</option>
@@ -376,23 +376,23 @@ Portal URL: http://localhost:3000
                 </div>
 
                 <div>
-                  <label className="block text-slate-300 font-medium mb-1">Designation</label>
+                  <label className="block text-muted font-medium mb-1">Designation</label>
                   <input
                     type="text"
                     required
                     value={designation}
                     onChange={e => setDesignation(e.target.value)}
                     placeholder="e.g. Senior Frontend Engineer"
-                    className="w-full bg-[#0a0f1c] border border-slate-700 rounded px-2.5 py-1.5 text-slate-100 focus:outline-none focus:border-purple-500"
+                    className="w-full bg-surface border border-divider-strong rounded px-2.5 py-1.5 text-primary focus:outline-none focus:border-purple-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-slate-300 font-medium mb-1">Employment Type</label>
+                  <label className="block text-muted font-medium mb-1">Employment Type</label>
                   <select
                     value={employmentType}
                     onChange={e => setEmploymentType(e.target.value as EmploymentType)}
-                    className="w-full bg-[#0a0f1c] border border-slate-700 rounded px-2.5 py-1.5 text-slate-100 focus:outline-none focus:border-purple-500"
+                    className="w-full bg-surface border border-divider-strong rounded px-2.5 py-1.5 text-primary focus:outline-none focus:border-purple-500"
                   >
                     <option value="Full-time">Full-time</option>
                     <option value="Part-time">Part-time</option>
@@ -404,42 +404,42 @@ Portal URL: http://localhost:3000
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-slate-300 font-medium mb-1">Date of Joining</label>
+                  <label className="block text-muted font-medium mb-1">Date of Joining</label>
                   <input
                     type="date"
                     value={joiningDate}
                     onChange={e => setJoiningDate(e.target.value)}
-                    className="w-full bg-[#0a0f1c] border border-slate-700 rounded px-2.5 py-1.5 text-slate-100 focus:outline-none focus:border-purple-500"
+                    className="w-full bg-surface border border-divider-strong rounded px-2.5 py-1.5 text-primary focus:outline-none focus:border-purple-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-slate-300 font-medium mb-1">Work Location</label>
+                  <label className="block text-muted font-medium mb-1">Work Location</label>
                   <input
                     type="text"
                     value={workLocation}
                     onChange={e => setWorkLocation(e.target.value)}
                     placeholder="Bengaluru HQ / Hybrid / Remote"
-                    className="w-full bg-[#0a0f1c] border border-slate-700 rounded px-2.5 py-1.5 text-slate-100 focus:outline-none focus:border-purple-500"
+                    className="w-full bg-surface border border-divider-strong rounded px-2.5 py-1.5 text-primary focus:outline-none focus:border-purple-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-slate-300 font-medium mb-1">Reporting Manager</label>
+                  <label className="block text-muted font-medium mb-1">Reporting Manager</label>
                   <input
                     type="text"
                     value={reportingManager}
                     onChange={e => setReportingManager(e.target.value)}
                     placeholder="Sarah Jenkins"
-                    className="w-full bg-[#0a0f1c] border border-slate-700 rounded px-2.5 py-1.5 text-slate-100 focus:outline-none focus:border-purple-500"
+                    className="w-full bg-surface border border-divider-strong rounded px-2.5 py-1.5 text-primary focus:outline-none focus:border-purple-500"
                   />
                 </div>
               </div>
             </div>
 
             {/* SECTION 3: SALARY & COMPENSATION IN INDIAN RUPEES (INR ₹) */}
-            <div className="bg-[#111827] border border-slate-800/80 rounded-lg p-3.5 space-y-3">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-2">
+            <div className="bg-[#111827] border border-slate-300/80 dark:border-divider/80 rounded-lg p-3.5 space-y-3">
+              <div className="flex items-center justify-between border-b border-divider pb-2">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
                   <span className="font-serif font-bold text-sm leading-none">₹</span>
                   3. Compensation Structure (Indian Rupees - INR)
@@ -451,11 +451,11 @@ Portal URL: http://localhost:3000
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="sm:col-span-1">
-                  <label className="block text-slate-300 font-medium mb-1">
+                  <label className="block text-muted font-medium mb-1">
                     Annual Base Salary (₹/year) <span className="text-rose-400">*</span>
                   </label>
                   <div className="relative">
-                    <span className="absolute left-3 top-1.5 font-bold text-slate-400">₹</span>
+                    <span className="absolute left-3 top-1.5 font-bold text-subtle">₹</span>
                     <input
                       type="number"
                       required
@@ -463,44 +463,44 @@ Portal URL: http://localhost:3000
                       min="100000"
                       value={annualBasic}
                       onChange={e => setAnnualBasic(Number(e.target.value))}
-                      className="w-full bg-[#0a0f1c] border border-slate-700 rounded px-2.5 py-1.5 pl-7 font-mono font-semibold text-emerald-300 focus:outline-none focus:border-purple-500"
+                      className="w-full bg-surface border border-divider-strong rounded px-2.5 py-1.5 pl-7 font-mono font-semibold text-emerald-300 focus:outline-none focus:border-purple-500"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-slate-300 font-medium mb-1">Payment Method</label>
+                  <label className="block text-muted font-medium mb-1">Payment Method</label>
                   <input
                     type="text"
                     value={paymentMethod}
                     onChange={e => setPaymentMethod(e.target.value)}
-                    className="w-full bg-[#0a0f1c] border border-slate-700 rounded px-2.5 py-1.5 text-slate-100 focus:outline-none focus:border-purple-500"
+                    className="w-full bg-surface border border-divider-strong rounded px-2.5 py-1.5 text-primary focus:outline-none focus:border-purple-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-slate-300 font-medium mb-1">Bank Account Number</label>
+                  <label className="block text-muted font-medium mb-1">Bank Account Number</label>
                   <input
                     type="text"
                     value={bankAccountNumber}
                     onChange={e => setBankAccountNumber(e.target.value)}
-                    className="w-full bg-[#0a0f1c] border border-slate-700 rounded px-2.5 py-1.5 font-mono text-slate-100 focus:outline-none focus:border-purple-500"
+                    className="w-full bg-surface border border-divider-strong rounded px-2.5 py-1.5 font-mono text-primary focus:outline-none focus:border-purple-500"
                   />
                 </div>
               </div>
 
               {/* Real-time INR Breakdown Grid */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-slate-800/80 text-left">
-                <div className="p-2 bg-[#0a0f1c] rounded border border-slate-800">
-                  <span className="text-[10px] text-slate-400 block">House Rent (HRA 30%)</span>
-                  <span className="font-mono font-medium text-slate-200">{formatINR(hra)}/yr</span>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-slate-300/80 dark:border-divider/80 text-left">
+                <div className="p-2 bg-surface rounded border border-divider">
+                  <span className="text-[10px] text-subtle block">House Rent (HRA 30%)</span>
+                  <span className="font-mono font-medium text-secondary">{formatINR(hra)}/yr</span>
                 </div>
-                <div className="p-2 bg-[#0a0f1c] rounded border border-slate-800">
-                  <span className="text-[10px] text-slate-400 block">Allowances (15%)</span>
-                  <span className="font-mono font-medium text-slate-200">{formatINR(allowances)}/yr</span>
+                <div className="p-2 bg-surface rounded border border-divider">
+                  <span className="text-[10px] text-subtle block">Allowances (15%)</span>
+                  <span className="font-mono font-medium text-secondary">{formatINR(allowances)}/yr</span>
                 </div>
-                <div className="p-2 bg-[#0a0f1c] rounded border border-slate-800">
-                  <span className="text-[10px] text-slate-400 block">Deductions (PF/Tax 10%)</span>
+                <div className="p-2 bg-surface rounded border border-divider">
+                  <span className="text-[10px] text-subtle block">Deductions (PF/Tax 10%)</span>
                   <span className="font-mono font-medium text-amber-300">{formatINR(deductions)}/yr</span>
                 </div>
                 <div className="p-2 bg-emerald-950/40 rounded border border-emerald-800/80">
@@ -511,11 +511,11 @@ Portal URL: http://localhost:3000
             </div>
 
             {/* Modal Actions */}
-            <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-800">
+            <div className="flex items-center justify-end gap-2 pt-3 border-t border-divider">
               <button
                 type="button"
                 onClick={handleResetForm}
-                className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded border border-slate-700 cursor-pointer transition"
+                className="px-3 py-1.5 bg-surface-raised hover:bg-surface-elevated text-muted rounded border border-divider-strong cursor-pointer transition"
               >
                 Cancel
               </button>
@@ -523,7 +523,7 @@ Portal URL: http://localhost:3000
                 type="submit"
                 id="btn-submit-add-employee"
                 disabled={loading}
-                className="px-4 py-1.5 bg-purple-600 hover:bg-purple-500 text-white font-semibold rounded border border-purple-500 cursor-pointer transition flex items-center gap-1.5 shadow-md"
+                className="px-4 py-1.5 bg-purple-600 hover:bg-purple-500 text-primary-strong font-semibold rounded border border-purple-500 cursor-pointer transition flex items-center gap-1.5 shadow-md"
               >
                 {loading ? (
                   <span className="inline-block animate-spin mr-1">◌</span>
@@ -544,17 +544,17 @@ Portal URL: http://localhost:3000
             </div>
 
             <div>
-              <h4 className="text-base font-bold text-slate-100">
+              <h4 className="text-base font-bold text-primary">
                 {createdCredentials.name} Registered Successfully
               </h4>
-              <p className="text-xs text-slate-400 mt-1">
+              <p className="text-xs text-subtle mt-1">
                 Corporate employee workspace and credentials have been active in Dayflow HRMS.
               </p>
             </div>
 
             {/* Copyable Credentials Card */}
             <div className="max-w-md mx-auto p-4 bg-[#111827] border border-purple-800/80 rounded-lg text-left space-y-2.5 font-sans">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-2">
+              <div className="flex items-center justify-between border-b border-divider pb-2">
                 <span className="text-[11px] font-bold text-purple-300 uppercase tracking-wider flex items-center gap-1">
                   <ShieldCheck className="w-3.5 h-3.5 text-purple-400" />
                   Employee Login Credentials
@@ -566,28 +566,28 @@ Portal URL: http://localhost:3000
 
               <div className="space-y-1.5 text-xs">
                 <div className="flex justify-between py-0.5">
-                  <span className="text-slate-400">Employee ID:</span>
-                  <span className="font-mono font-bold text-slate-100">{createdCredentials.employeeId}</span>
+                  <span className="text-subtle">Employee ID:</span>
+                  <span className="font-mono font-bold text-primary">{createdCredentials.employeeId}</span>
                 </div>
                 <div className="flex justify-between py-0.5">
-                  <span className="text-slate-400">Official Login Email:</span>
+                  <span className="text-subtle">Official Login Email:</span>
                   <span className="font-mono font-bold text-purple-300">{createdCredentials.email}</span>
                 </div>
                 <div className="flex justify-between py-0.5">
-                  <span className="text-slate-400">Default Password:</span>
+                  <span className="text-subtle">Default Password:</span>
                   <span className="font-mono font-bold text-emerald-400">{createdCredentials.tempPassword}</span>
                 </div>
                 <div className="flex justify-between py-0.5">
-                  <span className="text-slate-400">Annual Gross CTC:</span>
-                  <span className="font-mono font-bold text-slate-100">{formatINR(createdCredentials.annualCTC)}/yr</span>
+                  <span className="text-subtle">Annual Gross CTC:</span>
+                  <span className="font-mono font-bold text-primary">{formatINR(createdCredentials.annualCTC)}/yr</span>
                 </div>
                 <div className="flex justify-between py-0.5">
-                  <span className="text-slate-400">Monthly Take-Home:</span>
+                  <span className="text-subtle">Monthly Take-Home:</span>
                   <span className="font-mono font-bold text-emerald-400">{formatINR(createdCredentials.monthlyNet)}/mo</span>
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-slate-800/80 text-[10px] text-slate-400 flex items-center gap-1">
+              <div className="pt-2 border-t border-slate-300/80 dark:border-divider/80 text-[10px] text-subtle flex items-center gap-1">
                 <span>🔐</span>
                 <span>Employee must sign in with this exact corporate email address.</span>
               </div>
@@ -597,14 +597,14 @@ Portal URL: http://localhost:3000
               <button
                 onClick={handleCopyCredentials}
                 id="btn-copy-credentials"
-                className="px-3.5 py-2 bg-purple-600 hover:bg-purple-500 text-white font-medium text-xs rounded border border-purple-500 transition flex items-center gap-1.5 cursor-pointer shadow-md"
+                className="px-3.5 py-2 bg-purple-600 hover:bg-purple-500 text-primary-strong font-medium text-xs rounded border border-purple-500 transition flex items-center gap-1.5 cursor-pointer shadow-md"
               >
                 <Copy className="w-3.5 h-3.5" />
                 {copied ? 'Credentials Copied to Clipboard!' : 'Copy Credentials to Clipboard'}
               </button>
               <button
                 onClick={handleResetForm}
-                className="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-xs rounded border border-slate-700 transition cursor-pointer"
+                className="px-3.5 py-2 bg-surface-raised hover:bg-surface-elevated text-secondary font-medium text-xs rounded border border-divider-strong transition cursor-pointer"
               >
                 Done
               </button>

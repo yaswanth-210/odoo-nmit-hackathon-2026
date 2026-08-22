@@ -87,7 +87,7 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
       case 'profile':
         return <User className="w-3.5 h-3.5 text-amber-400" />;
       default:
-        return <Shield className="w-3.5 h-3.5 text-slate-400" />;
+        return <Shield className="w-3.5 h-3.5 text-subtle" />;
     }
   };
 
@@ -224,18 +224,18 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
       >
         <div
           id="notification-drawer"
-          className="w-full max-w-md h-full bg-[#0d1322] border-l border-slate-800 shadow-2xl flex flex-col text-slate-100"
+          className="w-full max-w-md h-full bg-[#0d1322] border-l border-divider shadow-2xl flex flex-col text-primary"
           onClick={e => e.stopPropagation()}
         >
           {/* Header */}
-          <div className="flex items-center justify-between px-4 py-3.5 border-b border-slate-800 bg-[#111827]">
+          <div className="flex items-center justify-between px-4 py-3.5 border-b border-divider bg-[#111827]">
             <div className="flex items-center gap-2">
               <div className="w-7 h-7 rounded-md bg-purple-950/80 border border-purple-800 flex items-center justify-center text-purple-400">
                 <Bell className="w-4 h-4" />
               </div>
               <div>
-                <h3 className="text-sm font-semibold text-slate-200">Notifications & Approvals</h3>
-                <span className="text-[10px] text-slate-400">Real-time alerts & action hub</span>
+                <h3 className="text-sm font-semibold text-secondary">Notifications & Approvals</h3>
+                <span className="text-[10px] text-subtle">Real-time alerts & action hub</span>
               </div>
               {unreadCount > 0 && (
                 <span className="px-1.5 py-0.5 text-[10px] font-mono font-medium bg-purple-950/80 border border-purple-800 text-purple-300 rounded-full">
@@ -258,7 +258,7 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
                 id="btn-close-notifs"
                 type="button"
                 onClick={handleClose}
-                className="p-1 text-slate-400 hover:text-white rounded hover:bg-slate-800 cursor-pointer transition"
+                className="p-1 text-subtle hover:text-primary-strong rounded hover:bg-surface-raised cursor-pointer transition"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -271,14 +271,14 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                 {actionSuccessMsg}
               </span>
-              <button type="button" onClick={() => setActionSuccessMsg(null)} className="text-emerald-400 hover:text-white">
+              <button type="button" onClick={() => setActionSuccessMsg(null)} className="text-emerald-400 hover:text-primary-strong">
                 <X className="w-3 h-3" />
               </button>
             </div>
           )}
 
           {/* Filter chips */}
-          <div className="flex items-center gap-1.5 px-3 py-2 border-b border-slate-800/80 overflow-x-auto bg-[#0a0f1c]">
+          <div className="flex items-center gap-1.5 px-3 py-2 border-b border-slate-300/80 dark:border-divider/80 overflow-x-auto bg-surface">
             {(['all', 'unread', 'leave', 'payroll', 'attendance'] as const).map(tab => (
               <button
                 key={tab}
@@ -287,7 +287,7 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
                 className={`px-2.5 py-0.5 text-[11px] font-medium rounded transition capitalize whitespace-nowrap cursor-pointer ${
                   filter === tab
                     ? 'bg-purple-950/80 text-purple-300 border border-purple-800/80'
-                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
+                    : 'text-subtle hover:text-secondary hover:bg-surface-raised/60'
                 }`}
               >
                 {tab === 'leave' ? 'Leaves & Approvals' : tab}
@@ -300,7 +300,7 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
             {filtered.length === 0 ? (
               <div className="flex flex-col items-center justify-center h-48 text-center px-4">
                 <Bell className="w-8 h-8 text-slate-600 mb-2" />
-                <p className="text-xs text-slate-400 font-medium">No notifications</p>
+                <p className="text-xs text-subtle font-medium">No notifications</p>
                 <p className="text-[11px] text-slate-500 mt-1">You are all caught up!</p>
               </div>
             ) : (
@@ -316,12 +316,12 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
                     onClick={() => handleNotificationClick(notif)}
                     className={`p-3 rounded-lg transition cursor-pointer flex flex-col gap-2 border ${
                       notif.read
-                        ? 'bg-[#0f172a]/40 border-transparent hover:bg-slate-800/30'
-                        : 'bg-[#151d30] border-slate-700/70 hover:bg-[#1a233a]'
+                        ? 'bg-[#0f172a]/40 border-transparent hover:bg-surface-raised/30'
+                        : 'bg-[#151d30] border-divider-strong/70 hover:bg-[#1a233a]'
                     }`}
                   >
                     <div className="flex gap-2.5 items-start">
-                      <div className="p-1.5 rounded bg-slate-800/80 border border-slate-700/50 mt-0.5 shrink-0">
+                      <div className="p-1.5 rounded bg-surface-raised/80 border border-divider-strong/50 mt-0.5 shrink-0">
                         {getIcon(notif.type)}
                       </div>
 
@@ -329,7 +329,7 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
                         <div className="flex items-center justify-between gap-1">
                           <h4
                             className={`text-xs font-semibold truncate ${
-                              notif.read ? 'text-slate-300' : 'text-slate-100'
+                              notif.read ? 'text-muted' : 'text-primary'
                             }`}
                           >
                             {notif.title}
@@ -339,11 +339,11 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
                           )}
                         </div>
 
-                        <p className="text-[11px] text-slate-400 mt-0.5 leading-relaxed">
+                        <p className="text-[11px] text-subtle mt-0.5 leading-relaxed">
                           {notif.message}
                         </p>
 
-                        <div className="flex items-center justify-between mt-2 pt-1 text-[10px] text-slate-500 border-t border-slate-800/40">
+                        <div className="flex items-center justify-between mt-2 pt-1 text-[10px] text-slate-500 border-t border-divider/40">
                           <span className="font-mono">{formatTimestamp(notif.createdAt)}</span>
                           <div className="flex items-center gap-2">
                             {!notif.read && (
@@ -353,7 +353,7 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
                                   e.stopPropagation();
                                   markAsRead(notif.id);
                                 }}
-                                className="text-slate-400 hover:text-purple-400 inline-flex items-center gap-1 cursor-pointer"
+                                className="text-subtle hover:text-purple-400 inline-flex items-center gap-1 cursor-pointer"
                               >
                                 <Check className="w-3 h-3" /> Mark read
                               </button>
@@ -375,7 +375,7 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
                             Leave Approval Action
                           </span>
                           {notif.actionData?.days && (
-                            <span className="font-mono text-slate-400">
+                            <span className="font-mono text-subtle">
                               {notif.actionData.days} Day(s) requested
                             </span>
                           )}
@@ -396,7 +396,7 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({
                             type="button"
                             disabled={quickProcessingId === notif.id}
                             onClick={e => handleQuickApprove(notif, e)}
-                            className="px-2 py-1 bg-emerald-600 hover:bg-emerald-500 border border-emerald-500 text-white rounded text-[10px] font-semibold flex items-center justify-center gap-1 cursor-pointer transition shadow-xs"
+                            className="px-2 py-1 bg-emerald-600 hover:bg-emerald-500 border border-emerald-500 text-primary-strong rounded text-[10px] font-semibold flex items-center justify-center gap-1 cursor-pointer transition shadow-xs"
                             title="Approve all days as requested"
                           >
                             <CheckCircle2 className="w-2.5 h-2.5" />

@@ -148,13 +148,13 @@ export const AdminPayroll: React.FC = () => {
   return (
     <div className="space-y-5">
       {/* Header */}
-      <div className="bg-[#111726] border border-slate-800 rounded-lg p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <div className="bg-[#111726] border border-divider rounded-lg p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-sm font-bold text-slate-100 uppercase tracking-wider flex items-center gap-2">
+          <h1 className="text-sm font-bold text-primary uppercase tracking-wider flex items-center gap-2">
             <DollarSign className="w-4 h-4 text-purple-400" />
             Workforce Payroll & Compensation Control
           </h1>
-          <p className="text-[11px] text-slate-400 mt-0.5">
+          <p className="text-[11px] text-subtle mt-0.5">
             Configure employee compensation bands, generate slips, and monitor organizational expenditures.
           </p>
         </div>
@@ -170,7 +170,7 @@ export const AdminPayroll: React.FC = () => {
           }`}
         >
           <span>{statusMsg.text}</span>
-          <button onClick={() => setStatusMsg(null)} className="text-slate-400 hover:text-white text-[10px]">
+          <button onClick={() => setStatusMsg(null)} className="text-subtle hover:text-primary-strong text-[10px]">
             Dismiss
           </button>
         </div>
@@ -213,7 +213,7 @@ export const AdminPayroll: React.FC = () => {
       </div>
 
       {/* Filters Toolbar */}
-      <div className="p-3 bg-[#111726] border border-slate-800 rounded-lg grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+      <div className="p-3 bg-[#111726] border border-divider rounded-lg grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
         <div className="relative">
           <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-2.5" />
           <input
@@ -221,7 +221,7 @@ export const AdminPayroll: React.FC = () => {
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
             placeholder="Search employee name or ID..."
-            className="w-full bg-[#0a0f1c] border border-slate-700/80 rounded px-2.5 py-1.5 pl-8 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-purple-500"
+            className="w-full bg-surface border border-divider-strong/80 rounded px-2.5 py-1.5 pl-8 text-xs text-primary placeholder-slate-500 focus:outline-none focus:border-purple-500"
           />
         </div>
 
@@ -229,7 +229,7 @@ export const AdminPayroll: React.FC = () => {
           <select
             value={departmentFilter}
             onChange={e => setDepartmentFilter(e.target.value)}
-            className="w-full bg-[#0a0f1c] border border-slate-700/80 rounded px-2.5 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-purple-500"
+            className="w-full bg-surface border border-divider-strong/80 rounded px-2.5 py-1.5 text-xs text-primary focus:outline-none focus:border-purple-500"
           >
             {departments.map(d => (
               <option key={d} value={d}>
@@ -241,17 +241,17 @@ export const AdminPayroll: React.FC = () => {
       </div>
 
       {/* Payroll Table */}
-      <div className="bg-[#111726] border border-slate-800 rounded-lg overflow-hidden">
-        <div className="px-4 py-3 bg-[#0d1322] border-b border-slate-800 flex items-center justify-between">
-          <span className="text-xs font-bold text-slate-200 uppercase tracking-wider">
+      <div className="bg-[#111726] border border-divider rounded-lg overflow-hidden">
+        <div className="px-4 py-3 bg-[#0d1322] border-b border-divider flex items-center justify-between">
+          <span className="text-xs font-bold text-secondary uppercase tracking-wider">
             Employee Salary Master ({filteredEmployees.length})
           </span>
-          <span className="text-[11px] text-slate-400 font-mono">Currency: USD</span>
+          <span className="text-[11px] text-subtle font-mono">Currency: USD</span>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="text-[10px] text-slate-400 uppercase bg-[#0a0f1c] border-b border-slate-800">
+            <thead className="text-[10px] text-subtle uppercase bg-surface border-b border-divider">
               <tr>
                 <th className="py-2.5 px-3">Employee</th>
                 <th className="py-2.5 px-3">Department</th>
@@ -282,20 +282,20 @@ export const AdminPayroll: React.FC = () => {
                   const sal = emp.salaryDetails;
                   const monthlyTakeHome = (sal.netSalary / 12).toFixed(2);
                   return (
-                    <tr key={emp.id} className="hover:bg-slate-800/30 transition">
+                    <tr key={emp.id} className="hover:bg-surface-raised/30 transition">
                       <td className="py-2.5 px-3">
                         <div>
-                          <span className="font-semibold text-slate-200 block">{emp.personalDetails.fullName}</span>
+                          <span className="font-semibold text-secondary block">{emp.personalDetails.fullName}</span>
                           <span className="text-[10px] font-mono text-purple-300">{emp.employeeId}</span>
                         </div>
                       </td>
-                      <td className="py-2.5 px-3 text-slate-300">{emp.jobDetails.department}</td>
-                      <td className="py-2.5 px-3 font-mono text-slate-300">${sal.basicSalary.toLocaleString()}</td>
-                      <td className="py-2.5 px-3 font-mono text-slate-300">
+                      <td className="py-2.5 px-3 text-muted">{emp.jobDetails.department}</td>
+                      <td className="py-2.5 px-3 font-mono text-muted">${sal.basicSalary.toLocaleString()}</td>
+                      <td className="py-2.5 px-3 font-mono text-muted">
                         ${(sal.hra + sal.allowances).toLocaleString()}
                       </td>
                       <td className="py-2.5 px-3 font-mono text-amber-300">${sal.deductions.toLocaleString()}</td>
-                      <td className="py-2.5 px-3 font-mono text-slate-100 font-medium">
+                      <td className="py-2.5 px-3 font-mono text-primary font-medium">
                         ${sal.grossSalary.toLocaleString()}
                       </td>
                       <td className="py-2.5 px-3 font-mono font-bold text-emerald-400">
@@ -306,7 +306,7 @@ export const AdminPayroll: React.FC = () => {
                         <div className="flex items-center justify-end gap-1.5">
                           <button
                             onClick={() => openEditModal(emp)}
-                            className="px-2 py-1 text-[11px] font-medium text-slate-300 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded inline-flex items-center gap-1 cursor-pointer transition"
+                            className="px-2 py-1 text-[11px] font-medium text-muted bg-surface-raised hover:bg-surface-elevated border border-divider-strong rounded inline-flex items-center gap-1 cursor-pointer transition"
                             title="Edit Salary Structure"
                           >
                             <Edit2 className="w-3 h-3" />
@@ -334,15 +334,15 @@ export const AdminPayroll: React.FC = () => {
       {/* Edit Salary Modal */}
       {editingEmployee && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs">
-          <div className="w-full max-w-md bg-[#0f172a] border border-slate-700/80 rounded-lg shadow-2xl overflow-hidden">
-            <div className="flex items-center justify-between px-5 py-3.5 bg-[#141e33] border-b border-slate-800">
+          <div className="w-full max-w-md bg-[#0f172a] border border-divider-strong/80 rounded-lg shadow-2xl overflow-hidden">
+            <div className="flex items-center justify-between px-5 py-3.5 bg-[#141e33] border-b border-divider">
               <div className="flex items-center gap-2">
                 <DollarSign className="w-4 h-4 text-purple-400" />
-                <h3 className="text-sm font-semibold text-slate-200">
+                <h3 className="text-sm font-semibold text-secondary">
                   Edit Remuneration ({editingEmployee.personalDetails.fullName})
                 </h3>
               </div>
-              <button onClick={() => setEditingEmployee(null)} className="text-slate-400 hover:text-white p-1">
+              <button onClick={() => setEditingEmployee(null)} className="text-subtle hover:text-primary-strong p-1">
                 <X className="w-4 h-4" />
               </button>
             </div>
@@ -350,78 +350,78 @@ export const AdminPayroll: React.FC = () => {
             <form onSubmit={handleSaveSalary} className="p-5 space-y-4 text-xs">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-slate-300 font-medium mb-1">Basic Salary ($/yr)</label>
+                  <label className="block text-muted font-medium mb-1">Basic Salary ($/yr)</label>
                   <input
                     type="number"
                     required
                     value={editBasic}
                     onChange={e => setEditBasic(Number(e.target.value))}
-                    className="w-full bg-[#111827] border border-slate-700 rounded px-2.5 py-1.5 text-slate-100 font-mono focus:outline-none focus:border-purple-500"
+                    className="w-full bg-[#111827] border border-divider-strong rounded px-2.5 py-1.5 text-primary font-mono focus:outline-none focus:border-purple-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-300 font-medium mb-1">HRA ($/yr)</label>
+                  <label className="block text-muted font-medium mb-1">HRA ($/yr)</label>
                   <input
                     type="number"
                     required
                     value={editHra}
                     onChange={e => setEditHra(Number(e.target.value))}
-                    className="w-full bg-[#111827] border border-slate-700 rounded px-2.5 py-1.5 text-slate-100 font-mono focus:outline-none focus:border-purple-500"
+                    className="w-full bg-[#111827] border border-divider-strong rounded px-2.5 py-1.5 text-primary font-mono focus:outline-none focus:border-purple-500"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-slate-300 font-medium mb-1">Allowances ($/yr)</label>
+                  <label className="block text-muted font-medium mb-1">Allowances ($/yr)</label>
                   <input
                     type="number"
                     required
                     value={editAllowances}
                     onChange={e => setEditAllowances(Number(e.target.value))}
-                    className="w-full bg-[#111827] border border-slate-700 rounded px-2.5 py-1.5 text-slate-100 font-mono focus:outline-none focus:border-purple-500"
+                    className="w-full bg-[#111827] border border-divider-strong rounded px-2.5 py-1.5 text-primary font-mono focus:outline-none focus:border-purple-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-300 font-medium mb-1">Deductions ($/yr)</label>
+                  <label className="block text-muted font-medium mb-1">Deductions ($/yr)</label>
                   <input
                     type="number"
                     required
                     value={editDeductions}
                     onChange={e => setEditDeductions(Number(e.target.value))}
-                    className="w-full bg-[#111827] border border-slate-700 rounded px-2.5 py-1.5 text-slate-100 font-mono focus:outline-none focus:border-purple-500"
+                    className="w-full bg-[#111827] border border-divider-strong rounded px-2.5 py-1.5 text-primary font-mono focus:outline-none focus:border-purple-500"
                   />
                 </div>
               </div>
 
               {/* Live dynamic recalculation view */}
-              <div className="p-3 bg-[#0a0f1c] border border-slate-800 rounded space-y-1.5">
-                <div className="flex justify-between text-slate-400">
+              <div className="p-3 bg-surface border border-divider rounded space-y-1.5">
+                <div className="flex justify-between text-subtle">
                   <span>Gross Salary:</span>
                   <span className="font-mono text-purple-300 font-bold">${calcGross.toLocaleString()}</span>
                 </div>
-                <div className="flex justify-between text-slate-400">
+                <div className="flex justify-between text-subtle">
                   <span>Net Annual Salary:</span>
                   <span className="font-mono text-emerald-400 font-bold">${calcNet.toLocaleString()}</span>
                 </div>
-                <div className="flex justify-between text-slate-400">
+                <div className="flex justify-between text-subtle">
                   <span>Monthly Take-Home:</span>
-                  <span className="font-mono text-slate-100 font-bold">${(calcNet / 12).toFixed(2)}</span>
+                  <span className="font-mono text-primary font-bold">${(calcNet / 12).toFixed(2)}</span>
                 </div>
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-800">
+              <div className="flex items-center justify-end gap-2 pt-2 border-t border-divider">
                 <button
                   type="button"
                   onClick={() => setEditingEmployee(null)}
-                  className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded border border-slate-700 cursor-pointer"
+                  className="px-3 py-1.5 bg-surface-raised hover:bg-surface-elevated text-muted rounded border border-divider-strong cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-4 py-1.5 bg-purple-600 hover:bg-purple-500 text-white font-semibold rounded border border-purple-500 flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-1.5 bg-purple-600 hover:bg-purple-500 text-primary-strong font-semibold rounded border border-purple-500 flex items-center gap-1.5 cursor-pointer"
                 >
                   <Save className="w-3.5 h-3.5" />
                   {saving ? 'Updating...' : 'Save & Dispatch'}

@@ -65,23 +65,23 @@ export const EmployeeAttendance: React.FC = () => {
   return (
     <div className="space-y-5">
       {/* Header with Month Navigator */}
-      <div className="bg-[#111726] border border-slate-800 rounded-lg p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <div className="bg-[#111726] border border-divider rounded-lg p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-sm font-bold text-slate-100 uppercase tracking-wider flex items-center gap-2">
+          <h1 className="text-sm font-bold text-primary uppercase tracking-wider flex items-center gap-2">
             <CalendarIcon className="w-4 h-4 text-purple-400" />
             My Attendance & Timesheet
           </h1>
-          <p className="text-[11px] text-slate-400 mt-0.5">
+          <p className="text-[11px] text-subtle mt-0.5">
             Personal attendance log, check-in timestamps, and monthly work statistics.
           </p>
         </div>
 
         {/* Month Picker Controls */}
-        <div className="flex items-center gap-2 bg-[#0a0f1c] border border-slate-800 rounded px-2 py-1">
+        <div className="flex items-center gap-2 bg-surface border border-divider rounded px-2 py-1">
           <button
             id="btn-prev-month"
             onClick={handlePrevMonth}
-            className="p-1 text-slate-400 hover:text-white rounded hover:bg-slate-800 transition cursor-pointer"
+            className="p-1 text-subtle hover:text-primary-strong rounded hover:bg-surface-raised transition cursor-pointer"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
@@ -93,7 +93,7 @@ export const EmployeeAttendance: React.FC = () => {
           <button
             id="btn-next-month"
             onClick={handleNextMonth}
-            className="p-1 text-slate-400 hover:text-white rounded hover:bg-slate-800 transition cursor-pointer"
+            className="p-1 text-subtle hover:text-primary-strong rounded hover:bg-surface-raised transition cursor-pointer"
           >
             <ChevronRight className="w-4 h-4" />
           </button>
@@ -107,7 +107,7 @@ export const EmployeeAttendance: React.FC = () => {
           value={totalDays}
           subtitle={`Month: ${selectedMonth}`}
           icon={CalendarDays}
-          iconColor="text-slate-400"
+          iconColor="text-subtle"
         />
         <StatCard
           title="Present"
@@ -144,15 +144,15 @@ export const EmployeeAttendance: React.FC = () => {
       </div>
 
       {/* Attendance Table */}
-      <div className="bg-[#111726] border border-slate-800 rounded-lg overflow-hidden">
-        <div className="px-4 py-3 bg-[#0d1322] border-b border-slate-800 flex items-center justify-between">
-          <span className="text-xs font-bold text-slate-200 uppercase tracking-wider">Daily Attendance Breakdown</span>
-          <span className="text-[11px] text-slate-400 font-mono">{records.length} records in period</span>
+      <div className="bg-[#111726] border border-divider rounded-lg overflow-hidden">
+        <div className="px-4 py-3 bg-[#0d1322] border-b border-divider flex items-center justify-between">
+          <span className="text-xs font-bold text-secondary uppercase tracking-wider">Daily Attendance Breakdown</span>
+          <span className="text-[11px] text-subtle font-mono">{records.length} records in period</span>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="text-[10px] text-slate-400 uppercase bg-[#0a0f1c] border-b border-slate-800">
+            <thead className="text-[10px] text-subtle uppercase bg-surface border-b border-divider">
               <tr>
                 <th className="py-2.5 px-3">Date</th>
                 <th className="py-2.5 px-3">Day</th>
@@ -180,18 +180,18 @@ export const EmployeeAttendance: React.FC = () => {
                 records.map(rec => {
                   const dayName = new Date(rec.date).toLocaleDateString('en-US', { weekday: 'short' });
                   return (
-                    <tr key={rec.id} className="hover:bg-slate-800/30 transition">
-                      <td className="py-2.5 px-3 font-mono font-medium text-slate-200">{rec.date}</td>
-                      <td className="py-2.5 px-3 text-slate-400">{dayName}</td>
-                      <td className="py-2.5 px-3 font-mono text-slate-300">{rec.checkIn || '--:--'}</td>
-                      <td className="py-2.5 px-3 font-mono text-slate-300">{rec.checkOut || '--:--'}</td>
+                    <tr key={rec.id} className="hover:bg-surface-raised/30 transition">
+                      <td className="py-2.5 px-3 font-mono font-medium text-secondary">{rec.date}</td>
+                      <td className="py-2.5 px-3 text-subtle">{dayName}</td>
+                      <td className="py-2.5 px-3 font-mono text-muted">{rec.checkIn || '--:--'}</td>
+                      <td className="py-2.5 px-3 font-mono text-muted">{rec.checkOut || '--:--'}</td>
                       <td className="py-2.5 px-3 font-mono font-semibold text-purple-300">
                         {rec.workHours ? `${rec.workHours} hrs` : '--'}
                       </td>
                       <td className="py-2.5 px-3">
                         <StatusBadge status={rec.status} size="sm" />
                       </td>
-                      <td className="py-2.5 px-3 text-[11px] text-slate-400">
+                      <td className="py-2.5 px-3 text-[11px] text-subtle">
                         {rec.notes || rec.modifiedBy ? (
                           <span>
                             {rec.notes} {rec.modifiedBy ? `(by ${rec.modifiedBy})` : ''}

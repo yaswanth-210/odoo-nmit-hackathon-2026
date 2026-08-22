@@ -112,23 +112,23 @@ export const EmailVerificationModal: React.FC<EmailVerificationModalProps> = ({
     >
       <div
         id="email-verification-modal"
-        className="w-full max-w-md bg-[#0f172a] border border-slate-700/80 rounded-xl shadow-2xl overflow-hidden flex flex-col text-slate-100"
+        className="w-full max-w-md bg-[#0f172a] border border-divider-strong/80 rounded-xl shadow-2xl overflow-hidden flex flex-col text-primary"
         onClick={e => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 bg-[#141e33] border-b border-slate-800">
+        <div className="flex items-center justify-between px-5 py-4 bg-[#141e33] border-b border-divider">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-lg bg-purple-950/80 border border-purple-800 flex items-center justify-center text-purple-400">
               <ShieldCheck className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="text-sm font-semibold text-slate-200">Firebase Email Verification</h3>
-              <p className="text-[10px] text-slate-400">Database Collection: email_verifications</p>
+              <h3 className="text-sm font-semibold text-secondary">Firebase Email Verification</h3>
+              <p className="text-[10px] text-subtle">Database Collection: email_verifications</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1 text-slate-400 hover:text-white rounded hover:bg-slate-800 transition cursor-pointer"
+            className="p-1 text-subtle hover:text-primary-strong rounded hover:bg-surface-raised transition cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -153,24 +153,24 @@ export const EmailVerificationModal: React.FC<EmailVerificationModalProps> = ({
           {/* Step 1: Request OTP */}
           {step === 'request' && (
             <div className="space-y-4">
-              <div className="p-3.5 bg-[#0a0f1c] border border-slate-800 rounded-lg space-y-2">
-                <div className="flex items-center gap-2 text-slate-300 font-medium">
+              <div className="p-3.5 bg-surface border border-divider rounded-lg space-y-2">
+                <div className="flex items-center gap-2 text-muted font-medium">
                   <Mail className="w-4 h-4 text-purple-400" />
                   <span>Target Corporate Email</span>
                 </div>
-                <div className="px-3 py-2 bg-[#111827] border border-slate-700/80 rounded font-mono text-slate-100 text-xs">
+                <div className="px-3 py-2 bg-[#111827] border border-divider-strong/80 rounded font-mono text-primary text-xs">
                   {emailToVerify}
                 </div>
-                <p className="text-[11px] text-slate-400 leading-relaxed">
+                <p className="text-[11px] text-subtle leading-relaxed">
                   A secure 6-digit OTP token will be generated and stored in the Firebase <code className="text-purple-300 font-mono">email_verifications</code> collection with a 15-minute expiration timestamp.
                 </p>
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-800">
+              <div className="flex items-center justify-end gap-2 pt-2 border-t border-divider">
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded border border-slate-700 cursor-pointer"
+                  className="px-3 py-2 bg-surface-raised hover:bg-surface-elevated text-muted rounded border border-divider-strong cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -178,7 +178,7 @@ export const EmailVerificationModal: React.FC<EmailVerificationModalProps> = ({
                   type="button"
                   disabled={loading}
                   onClick={() => handleSendOtp()}
-                  className="px-4 py-2 bg-purple-600 hover:bg-purple-500 text-white font-semibold rounded border border-purple-500 flex items-center gap-1.5 cursor-pointer transition shadow-xs disabled:opacity-50"
+                  className="px-4 py-2 bg-purple-600 hover:bg-purple-500 text-primary-strong font-semibold rounded border border-purple-500 flex items-center gap-1.5 cursor-pointer transition shadow-xs disabled:opacity-50"
                 >
                   {loading ? (
                     <RefreshCw className="w-3.5 h-3.5 animate-spin" />
@@ -194,13 +194,13 @@ export const EmailVerificationModal: React.FC<EmailVerificationModalProps> = ({
           {/* Step 2: Enter & Verify OTP */}
           {step === 'verify' && (
             <form onSubmit={handleVerifyOtp} className="space-y-4">
-              <div className="p-3 bg-[#0a0f1c] border border-purple-900/50 rounded-lg space-y-2">
+              <div className="p-3 bg-surface border border-purple-900/50 rounded-lg space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-purple-300 font-semibold flex items-center gap-1.5">
                     <KeyRound className="w-3.5 h-3.5" />
                     Enter 6-Digit Verification Code
                   </span>
-                  <span className="text-[10px] font-mono text-slate-400">15m Expiry</span>
+                  <span className="text-[10px] font-mono text-subtle">15m Expiry</span>
                 </div>
                 <input
                   type="text"
@@ -208,17 +208,17 @@ export const EmailVerificationModal: React.FC<EmailVerificationModalProps> = ({
                   value={otpCode}
                   onChange={e => setOtpCode(e.target.value.replace(/\D/g, ''))}
                   placeholder="Enter 6 digits"
-                  className="w-full bg-[#111827] border border-slate-700 rounded px-3 py-2 text-center text-lg font-mono tracking-widest text-slate-100 focus:outline-none focus:border-purple-500"
+                  className="w-full bg-[#111827] border border-divider-strong rounded px-3 py-2 text-center text-lg font-mono tracking-widest text-primary focus:outline-none focus:border-purple-500"
                 />
                 {dispatchedInfo?.previewOtp && (
                   <div className="text-[10px] text-purple-400 bg-purple-950/60 p-1.5 rounded border border-purple-800/60 flex items-center justify-between">
                     <span>Simulated Dispatch Token:</span>
-                    <span className="font-mono font-bold text-white tracking-wider">{dispatchedInfo.previewOtp}</span>
+                    <span className="font-mono font-bold text-primary-strong tracking-wider">{dispatchedInfo.previewOtp}</span>
                   </div>
                 )}
               </div>
 
-              <div className="flex items-center justify-between pt-2 border-t border-slate-800">
+              <div className="flex items-center justify-between pt-2 border-t border-divider">
                 <button
                   type="button"
                   onClick={() => handleSendOtp()}
@@ -231,14 +231,14 @@ export const EmailVerificationModal: React.FC<EmailVerificationModalProps> = ({
                   <button
                     type="button"
                     onClick={onClose}
-                    className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded border border-slate-700 cursor-pointer"
+                    className="px-3 py-1.5 bg-surface-raised hover:bg-surface-elevated text-muted rounded border border-divider-strong cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={loading || otpCode.length < 4}
-                    className="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded border border-emerald-500 flex items-center gap-1.5 cursor-pointer transition shadow-xs disabled:opacity-50"
+                    className="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-primary-strong font-semibold rounded border border-emerald-500 flex items-center gap-1.5 cursor-pointer transition shadow-xs disabled:opacity-50"
                   >
                     {loading ? (
                       <RefreshCw className="w-3.5 h-3.5 animate-spin" />
@@ -260,14 +260,14 @@ export const EmailVerificationModal: React.FC<EmailVerificationModalProps> = ({
               </div>
               <div>
                 <h4 className="text-sm font-bold text-emerald-300">Email Verified in Firebase!</h4>
-                <p className="text-[11px] text-slate-400 mt-1">
+                <p className="text-[11px] text-subtle mt-1">
                   Status updated to <span className="text-emerald-400 font-semibold">Verified</span> in <code className="font-mono text-purple-300">email_verifications</code> and <code className="font-mono text-purple-300">user_credentials</code> databases.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={onClose}
-                className="w-full mt-3 py-2 bg-purple-600 hover:bg-purple-500 text-white font-semibold rounded border border-purple-500 cursor-pointer transition"
+                className="w-full mt-3 py-2 bg-purple-600 hover:bg-purple-500 text-primary-strong font-semibold rounded border border-purple-500 cursor-pointer transition"
               >
                 Done
               </button>
