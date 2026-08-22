@@ -91,13 +91,13 @@ export const EmployeePayroll: React.FC = () => {
   return (
     <div className="space-y-5">
       {/* Header */}
-      <div className="bg-[#111726] border border-slate-800 rounded-lg p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <div className="bg-[#111726] border border-divider rounded-lg p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-sm font-bold text-slate-100 uppercase tracking-wider flex items-center gap-2">
+          <h1 className="text-sm font-bold text-primary uppercase tracking-wider flex items-center gap-2">
             <CreditCard className="w-4 h-4 text-purple-400" />
             My Compensation, Salary Structure & Leave Deductions
           </h1>
-          <p className="text-[11px] text-slate-400 mt-0.5">
+          <p className="text-[11px] text-subtle mt-0.5">
             Real-time monthly remuneration breakdown, leave-based salary cut deductions, and expected take-home pay.
           </p>
         </div>
@@ -149,14 +149,14 @@ export const EmployeePayroll: React.FC = () => {
       </div>
 
       {/* Dynamic Leave-Based Salary Adjustments Box */}
-      <div className="bg-[#111726] border border-slate-800 rounded-lg p-5 space-y-4">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-3 border-b border-slate-800 gap-2">
+      <div className="bg-[#111726] border border-divider rounded-lg p-5 space-y-4">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-3 border-b border-divider gap-2">
           <div>
-            <h3 className="text-xs font-bold text-slate-100 uppercase tracking-wider flex items-center gap-2">
+            <h3 className="text-xs font-bold text-primary uppercase tracking-wider flex items-center gap-2">
               <Calculator className="w-4 h-4 text-purple-400" />
               Approved Leave Salary Deductions & Expected Net Disbursal ({currentPayMonth})
             </h3>
-            <p className="text-[11px] text-slate-400 mt-0.5">
+            <p className="text-[11px] text-subtle mt-0.5">
               Specific dates of approved paid leaves, half days, salary cut percentage, and cut amount.
             </p>
           </div>
@@ -169,15 +169,15 @@ export const EmployeePayroll: React.FC = () => {
         </div>
 
         {approvedLeaves.length === 0 ? (
-          <div className="p-4 bg-[#0a0f1c] border border-slate-800/80 rounded text-center text-xs text-slate-400">
+          <div className="p-4 bg-surface border border-slate-300/80 dark:border-divider/80 rounded text-center text-xs text-subtle">
             <p>No approved leaves or salary deductions recorded for the current pay period ({currentPayMonth}).</p>
             <p className="text-slate-500 text-[11px] mt-0.5">Your expected take-home salary will be the full standard net amount of {formatINR(monthlyNet)}.</p>
           </div>
         ) : (
           <div className="space-y-3">
-            <div className="overflow-x-auto border border-slate-800 rounded-lg">
+            <div className="overflow-x-auto border border-divider rounded-lg">
               <table className="w-full text-left text-xs">
-                <thead className="text-[10px] text-slate-400 uppercase bg-[#0a0f1c] border-b border-slate-800">
+                <thead className="text-[10px] text-subtle uppercase bg-surface border-b border-divider">
                   <tr>
                     <th className="py-2.5 px-3">Date(s) of Leave</th>
                     <th className="py-2.5 px-3">Leave Type & Details</th>
@@ -195,12 +195,12 @@ export const EmployeePayroll: React.FC = () => {
                     const cutAmt = leave.salaryCutAmount ?? Math.round(leave.days * dailyRate);
 
                     return (
-                      <tr key={leave.id} className="hover:bg-slate-800/30 transition">
+                      <tr key={leave.id} className="hover:bg-surface-raised/30 transition">
                         <td className="py-2.5 px-3 font-mono font-semibold text-purple-300">
                           {leave.startDate} {leave.startDate !== leave.endDate ? `→ ${leave.endDate}` : ''}
                         </td>
                         <td className="py-2.5 px-3">
-                          <span className="font-semibold text-slate-200 block">{leave.leaveType}</span>
+                          <span className="font-semibold text-secondary block">{leave.leaveType}</span>
                           {isHalf && (
                             <span className="text-[10px] text-sky-400 font-medium font-mono">
                               {leave.halfDaySession || '0.5 Day (Half Day)'}
@@ -212,7 +212,7 @@ export const EmployeePayroll: React.FC = () => {
                             {isHalf ? '0.5 Day' : `${leave.days} Day(s)`}
                           </span>
                         </td>
-                        <td className="py-2.5 px-3 font-mono text-slate-400">
+                        <td className="py-2.5 px-3 font-mono text-subtle">
                           {formatINR(leave.dailyRate || dailyRate)}/day
                         </td>
                         <td className="py-2.5 px-3 font-mono font-bold text-rose-400">
@@ -221,7 +221,7 @@ export const EmployeePayroll: React.FC = () => {
                         <td className="py-2.5 px-3 font-mono font-bold text-amber-300">
                           {formatINR(cutAmt)}
                         </td>
-                        <td className="py-2.5 px-3 text-[11px] text-slate-400">
+                        <td className="py-2.5 px-3 text-[11px] text-subtle">
                           {leave.approvedBy || 'HR Admin'}
                         </td>
                       </tr>
@@ -238,19 +238,19 @@ export const EmployeePayroll: React.FC = () => {
                   <Sparkles className="w-3.5 h-3.5" />
                   Monthly Disbursal Calculation Summary ({currentPayMonth})
                 </span>
-                <div className="flex items-center gap-2 text-xs text-slate-300 flex-wrap">
-                  <span>Standard Net: <strong className="text-white font-mono">{formatINR(monthlyNet)}</strong></span>
+                <div className="flex items-center gap-2 text-xs text-muted flex-wrap">
+                  <span>Standard Net: <strong className="text-primary-strong font-mono">{formatINR(monthlyNet)}</strong></span>
                   <span>&minus;</span>
                   <span>Leave Deductions: <strong className="text-rose-400 font-mono">-{formatINR(totalLeaveDeductionsAmount)} ({totalLeaveCutPercent}%)</strong></span>
                 </div>
               </div>
 
               <div className="text-right bg-[#090d18] px-4 py-2 rounded-lg border border-purple-900/60">
-                <span className="text-[10px] text-slate-400 uppercase tracking-wider block">Total Monthly Salary Expected</span>
+                <span className="text-[10px] text-subtle uppercase tracking-wider block">Total Monthly Salary Expected</span>
                 <span className="text-xl font-bold font-mono text-emerald-300 tracking-tight">
                   {formatINR(expectedMonthlyNet)}
                 </span>
-                <span className="text-[10px] text-slate-400 block">INR Net Take-Home Disbursal</span>
+                <span className="text-[10px] text-subtle block">INR Net Take-Home Disbursal</span>
               </div>
             </div>
           </div>
@@ -258,32 +258,32 @@ export const EmployeePayroll: React.FC = () => {
       </div>
 
       {/* Detailed Current Salary Structure Table */}
-      <div className="bg-[#111726] border border-slate-800 rounded-lg p-5">
-        <h3 className="text-xs font-bold text-slate-200 uppercase tracking-wider mb-4 pb-2 border-b border-slate-800">
+      <div className="bg-[#111726] border border-divider rounded-lg p-5">
+        <h3 className="text-xs font-bold text-secondary uppercase tracking-wider mb-4 pb-2 border-b border-divider">
           Base Remuneration Structure (FY 2026 – INR)
         </h3>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
           {/* Earnings Breakdown */}
-          <div className="border border-slate-800 rounded overflow-hidden">
-            <div className="px-3 py-2 bg-slate-900 font-semibold text-purple-300 border-b border-slate-800 flex justify-between">
+          <div className="border border-divider rounded overflow-hidden">
+            <div className="px-3 py-2 bg-background font-semibold text-purple-300 border-b border-divider flex justify-between">
               <span>Earnings Component</span>
               <span>Annual Amount (INR)</span>
             </div>
             <div className="divide-y divide-slate-800/60 p-3 space-y-1.5">
               <div className="flex justify-between py-1">
-                <span className="text-slate-300">Basic Salary</span>
-                <span className="font-mono text-slate-100 font-medium">{formatINR(currentSal.basicSalary)}</span>
+                <span className="text-muted">Basic Salary</span>
+                <span className="font-mono text-primary font-medium">{formatINR(currentSal.basicSalary)}</span>
               </div>
               <div className="flex justify-between py-1">
-                <span className="text-slate-300">House Rent Allowance (HRA)</span>
-                <span className="font-mono text-slate-100 font-medium">{formatINR(currentSal.hra)}</span>
+                <span className="text-muted">House Rent Allowance (HRA)</span>
+                <span className="font-mono text-primary font-medium">{formatINR(currentSal.hra)}</span>
               </div>
               <div className="flex justify-between py-1">
-                <span className="text-slate-300">Special & Transport Allowances</span>
-                <span className="font-mono text-slate-100 font-medium">{formatINR(currentSal.allowances)}</span>
+                <span className="text-muted">Special & Transport Allowances</span>
+                <span className="font-mono text-primary font-medium">{formatINR(currentSal.allowances)}</span>
               </div>
-              <div className="pt-2 border-t border-slate-800 flex justify-between font-bold text-slate-100">
+              <div className="pt-2 border-t border-divider flex justify-between font-bold text-primary">
                 <span className="text-purple-300">Total Annual Gross</span>
                 <span className="font-mono text-purple-300">{formatINR(currentSal.grossSalary)}</span>
               </div>
@@ -291,25 +291,25 @@ export const EmployeePayroll: React.FC = () => {
           </div>
 
           {/* Deductions Breakdown */}
-          <div className="border border-slate-800 rounded overflow-hidden">
-            <div className="px-3 py-2 bg-slate-900 font-semibold text-amber-300 border-b border-slate-800 flex justify-between">
+          <div className="border border-divider rounded overflow-hidden">
+            <div className="px-3 py-2 bg-background font-semibold text-amber-300 border-b border-divider flex justify-between">
               <span>Standard Statutory Deductions</span>
               <span>Annual Amount (INR)</span>
             </div>
             <div className="divide-y divide-slate-800/60 p-3 space-y-1.5">
               <div className="flex justify-between py-1">
-                <span className="text-slate-300">Statutory Income Tax (TDS)</span>
-                <span className="font-mono text-slate-100 font-medium">{formatINR(Math.round(currentSal.deductions * 0.6))}</span>
+                <span className="text-muted">Statutory Income Tax (TDS)</span>
+                <span className="font-mono text-primary font-medium">{formatINR(Math.round(currentSal.deductions * 0.6))}</span>
               </div>
               <div className="flex justify-between py-1">
-                <span className="text-slate-300">Employee Provident Fund (EPF)</span>
-                <span className="font-mono text-slate-100 font-medium">{formatINR(Math.round(currentSal.deductions * 0.3))}</span>
+                <span className="text-muted">Employee Provident Fund (EPF)</span>
+                <span className="font-mono text-primary font-medium">{formatINR(Math.round(currentSal.deductions * 0.3))}</span>
               </div>
               <div className="flex justify-between py-1">
-                <span className="text-slate-300">Medical Group Insurance (ESI)</span>
-                <span className="font-mono text-slate-100 font-medium">{formatINR(Math.round(currentSal.deductions * 0.1))}</span>
+                <span className="text-muted">Medical Group Insurance (ESI)</span>
+                <span className="font-mono text-primary font-medium">{formatINR(Math.round(currentSal.deductions * 0.1))}</span>
               </div>
-              <div className="pt-2 border-t border-slate-800 flex justify-between font-bold text-slate-100">
+              <div className="pt-2 border-t border-divider flex justify-between font-bold text-primary">
                 <span className="text-amber-300">Total Annual Deductions</span>
                 <span className="font-mono text-amber-300">{formatINR(currentSal.deductions)}</span>
               </div>
@@ -319,15 +319,15 @@ export const EmployeePayroll: React.FC = () => {
       </div>
 
       {/* Disbursed Salary Slips History */}
-      <div className="bg-[#111726] border border-slate-800 rounded-lg overflow-hidden">
-        <div className="px-4 py-3 bg-[#0d1322] border-b border-slate-800 flex items-center justify-between">
-          <span className="text-xs font-bold text-slate-200 uppercase tracking-wider">Historical Salary Slips (INR)</span>
-          <span className="text-[11px] text-slate-400 font-mono">{payrollRecords.length} slips on file</span>
+      <div className="bg-[#111726] border border-divider rounded-lg overflow-hidden">
+        <div className="px-4 py-3 bg-[#0d1322] border-b border-divider flex items-center justify-between">
+          <span className="text-xs font-bold text-secondary uppercase tracking-wider">Historical Salary Slips (INR)</span>
+          <span className="text-[11px] text-subtle font-mono">{payrollRecords.length} slips on file</span>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="text-[10px] text-slate-400 uppercase bg-[#0a0f1c] border-b border-slate-800">
+            <thead className="text-[10px] text-subtle uppercase bg-surface border-b border-divider">
               <tr>
                 <th className="py-2.5 px-3">Pay Period</th>
                 <th className="py-2.5 px-3">Gross Amount</th>
@@ -353,19 +353,19 @@ export const EmployeePayroll: React.FC = () => {
                 </tr>
               ) : (
                 payrollRecords.map(rec => (
-                  <tr key={rec.id} className="hover:bg-slate-800/30 transition">
+                  <tr key={rec.id} className="hover:bg-surface-raised/30 transition">
                     <td className="py-2.5 px-3 font-mono font-semibold text-purple-300">{rec.payPeriod}</td>
-                    <td className="py-2.5 px-3 font-mono text-slate-300">{formatINR(Math.round(rec.grossSalary / 12))}</td>
-                    <td className="py-2.5 px-3 font-mono text-slate-300">{formatINR(Math.round(rec.deductions / 12))}</td>
+                    <td className="py-2.5 px-3 font-mono text-muted">{formatINR(Math.round(rec.grossSalary / 12))}</td>
+                    <td className="py-2.5 px-3 font-mono text-muted">{formatINR(Math.round(rec.deductions / 12))}</td>
                     <td className="py-2.5 px-3 font-mono font-bold text-emerald-400">{formatINR(Math.round(rec.netSalary / 12))}</td>
-                    <td className="py-2.5 px-3 font-mono text-slate-400">{rec.paymentDate || 'End of Month'}</td>
+                    <td className="py-2.5 px-3 font-mono text-subtle">{rec.paymentDate || 'End of Month'}</td>
                     <td className="py-2.5 px-3">
                       <StatusBadge status={rec.status} size="sm" />
                     </td>
                     <td className="py-2.5 px-3 text-right">
                       <button
                         onClick={() => handleOpenSlip(rec)}
-                        className="px-2.5 py-1 text-[11px] font-medium text-white bg-purple-600 hover:bg-purple-500 border border-purple-500 rounded inline-flex items-center gap-1.5 cursor-pointer shadow-xs transition"
+                        className="px-2.5 py-1 text-[11px] font-medium text-primary-strong bg-purple-600 hover:bg-purple-500 border border-purple-500 rounded inline-flex items-center gap-1.5 cursor-pointer shadow-xs transition"
                       >
                         <FileText className="w-3 h-3" />
                         View Salary Slip

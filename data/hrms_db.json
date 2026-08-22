@@ -687,6 +687,30 @@
       "isEmailVerified": true,
       "createdAt": "2026-08-22T08:13:58.317Z",
       "updatedAt": "2026-08-22T08:25:29.396Z"
+    },
+    {
+      "id": "cred_usr_1787388922527",
+      "userId": "usr_1787388922527",
+      "employeeId": "EMP-1909",
+      "name": "vikki",
+      "email": "vikki@dayflow.com",
+      "role": "HR",
+      "status": "Active",
+      "isEmailVerified": true,
+      "createdAt": "2026-08-22T08:55:22.527Z",
+      "updatedAt": "2026-08-22T09:22:11.933Z"
+    },
+    {
+      "id": "cred_usr_1787389019726",
+      "userId": "usr_1787389019726",
+      "employeeId": "EMP-7196",
+      "name": "harthik",
+      "email": "harthik@dayflow.com",
+      "role": "EMPLOYEE",
+      "status": "Active",
+      "isEmailVerified": true,
+      "createdAt": "2026-08-22T08:56:59.726Z",
+      "updatedAt": "2026-08-22T09:22:11.934Z"
     }
   ],
   "emailVerifications": []

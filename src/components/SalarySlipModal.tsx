@@ -245,13 +245,13 @@ export const SalarySlipModal: React.FC<SalarySlipModalProps> = ({
     >
       <div
         id="salary-slip-modal-content"
-        className="w-full max-w-2xl bg-[#0f172a] border border-slate-700/80 rounded-lg shadow-2xl text-slate-100 overflow-hidden my-8"
+        className="w-full max-w-2xl bg-[#0f172a] border border-divider-strong/80 rounded-lg shadow-2xl text-primary overflow-hidden my-8"
       >
         {/* Header toolbar */}
-        <div className="flex items-center justify-between px-5 py-3.5 bg-[#141e33] border-b border-slate-800">
+        <div className="flex items-center justify-between px-5 py-3.5 bg-[#141e33] border-b border-divider">
           <div className="flex items-center gap-2">
             <FileText className="w-4 h-4 text-purple-400" />
-            <h3 className="text-sm font-semibold tracking-wide text-slate-200">
+            <h3 className="text-sm font-semibold tracking-wide text-secondary">
               Official Salary Slip – <span className="font-mono text-purple-300">{record.payPeriod}</span>
             </h3>
           </div>
@@ -259,7 +259,7 @@ export const SalarySlipModal: React.FC<SalarySlipModalProps> = ({
             <button
               id="btn-print-slip"
               onClick={handlePrint}
-              className="px-2.5 py-1 text-xs font-medium text-slate-300 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded inline-flex items-center gap-1.5 transition cursor-pointer"
+              className="px-2.5 py-1 text-xs font-medium text-muted bg-surface-raised hover:bg-surface-elevated border border-divider-strong rounded inline-flex items-center gap-1.5 transition cursor-pointer"
             >
               <Printer className="w-3.5 h-3.5" />
               Print
@@ -268,7 +268,7 @@ export const SalarySlipModal: React.FC<SalarySlipModalProps> = ({
               id="btn-download-pdf-slip"
               onClick={handleDownloadPDF}
               disabled={downloading}
-              className="px-3 py-1 text-xs font-medium text-white bg-purple-600 hover:bg-purple-500 border border-purple-500 rounded inline-flex items-center gap-1.5 transition shadow-xs cursor-pointer"
+              className="px-3 py-1 text-xs font-medium text-primary-strong bg-purple-600 hover:bg-purple-500 border border-purple-500 rounded inline-flex items-center gap-1.5 transition shadow-xs cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
               {downloading ? 'Generating...' : 'Download PDF'}
@@ -276,7 +276,7 @@ export const SalarySlipModal: React.FC<SalarySlipModalProps> = ({
             <button
               id="btn-close-slip-modal"
               onClick={onClose}
-              className="p-1 text-slate-400 hover:text-white rounded hover:bg-slate-800 transition ml-1 cursor-pointer"
+              className="p-1 text-subtle hover:text-primary-strong rounded hover:bg-surface-raised transition ml-1 cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -286,15 +286,15 @@ export const SalarySlipModal: React.FC<SalarySlipModalProps> = ({
         {/* Printable slip canvas */}
         <div className="p-6 space-y-5 text-xs print:p-0 print:bg-white print:text-black">
           {/* Company branding */}
-          <div className="flex justify-between items-start pb-4 border-b border-slate-800">
+          <div className="flex justify-between items-start pb-4 border-b border-divider">
             <div>
               <div className="flex items-center gap-2">
-                <div className="w-6 h-6 rounded bg-purple-600 flex items-center justify-center font-bold text-white text-xs">
+                <div className="w-6 h-6 rounded bg-purple-600 flex items-center justify-center font-bold text-primary-strong text-xs">
                   D
                 </div>
-                <span className="text-base font-bold tracking-tight text-white">DAYFLOW HRMS</span>
+                <span className="text-base font-bold tracking-tight text-primary-strong">DAYFLOW HRMS</span>
               </div>
-              <p className="text-[11px] text-slate-400 mt-1">Corporate Human Resources & Payroll Services</p>
+              <p className="text-[11px] text-subtle mt-1">Corporate Human Resources & Payroll Services</p>
               <p className="text-[10px] text-slate-500">Corporate HQ: Bengaluru Tech Park, India &bull; Currency: INR (₹)</p>
             </div>
             <div className="text-right">
@@ -302,77 +302,77 @@ export const SalarySlipModal: React.FC<SalarySlipModalProps> = ({
                 <CheckCircle2 className="w-3 h-3" />
                 {record.status}
               </span>
-              <p className="text-[11px] text-slate-400 mt-1 font-mono">Ref: {record.id}</p>
+              <p className="text-[11px] text-subtle mt-1 font-mono">Ref: {record.id}</p>
               <p className="text-[10px] text-slate-500">Pay Period: {record.payPeriod}</p>
             </div>
           </div>
 
           {/* Employee metadata table */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-3 bg-slate-900/80 border border-slate-800/80 rounded">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-3 bg-background/80 border border-slate-300/80 dark:border-divider/80 rounded">
             <div>
-              <span className="text-[10px] text-slate-400 block uppercase">Employee Name</span>
-              <span className="text-xs font-semibold text-slate-200">{record.employeeName}</span>
+              <span className="text-[10px] text-subtle block uppercase">Employee Name</span>
+              <span className="text-xs font-semibold text-secondary">{record.employeeName}</span>
             </div>
             <div>
-              <span className="text-[10px] text-slate-400 block uppercase">Employee ID</span>
-              <span className="text-xs font-mono font-medium text-slate-200">{record.employeeId}</span>
+              <span className="text-[10px] text-subtle block uppercase">Employee ID</span>
+              <span className="text-xs font-mono font-medium text-secondary">{record.employeeId}</span>
             </div>
             <div>
-              <span className="text-[10px] text-slate-400 block uppercase">Department</span>
-              <span className="text-xs font-medium text-slate-200">{record.department}</span>
+              <span className="text-[10px] text-subtle block uppercase">Department</span>
+              <span className="text-xs font-medium text-secondary">{record.department}</span>
             </div>
             <div>
-              <span className="text-[10px] text-slate-400 block uppercase">Designation</span>
-              <span className="text-xs font-medium text-slate-200">{record.designation}</span>
+              <span className="text-[10px] text-subtle block uppercase">Designation</span>
+              <span className="text-xs font-medium text-secondary">{record.designation}</span>
             </div>
           </div>
 
           {/* Earnings vs Deductions Split Table */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Earnings */}
-            <div className="border border-slate-800 rounded overflow-hidden">
-              <div className="px-3 py-1.5 bg-slate-800/60 font-semibold text-purple-300 border-b border-slate-800 flex justify-between">
+            <div className="border border-divider rounded overflow-hidden">
+              <div className="px-3 py-1.5 bg-surface-raised/60 font-semibold text-purple-300 border-b border-divider flex justify-between">
                 <span>EARNINGS (MONTHLY)</span>
                 <span>AMOUNT (INR)</span>
               </div>
               <div className="divide-y divide-slate-800/50 p-2 space-y-1">
                 <div className="flex justify-between py-1 px-1">
-                  <span className="text-slate-300">Basic Salary</span>
-                  <span className="font-mono text-slate-200">{formatINR(monthlyBasic)}</span>
+                  <span className="text-muted">Basic Salary</span>
+                  <span className="font-mono text-secondary">{formatINR(monthlyBasic)}</span>
                 </div>
                 <div className="flex justify-between py-1 px-1">
-                  <span className="text-slate-300">House Rent Allowance (HRA)</span>
-                  <span className="font-mono text-slate-200">{formatINR(monthlyHra)}</span>
+                  <span className="text-muted">House Rent Allowance (HRA)</span>
+                  <span className="font-mono text-secondary">{formatINR(monthlyHra)}</span>
                 </div>
                 <div className="flex justify-between py-1 px-1">
-                  <span className="text-slate-300">Special & Flex Allowances</span>
-                  <span className="font-mono text-slate-200">{formatINR(monthlyAllowances)}</span>
+                  <span className="text-muted">Special & Flex Allowances</span>
+                  <span className="font-mono text-secondary">{formatINR(monthlyAllowances)}</span>
                 </div>
               </div>
-              <div className="px-3 py-2 bg-slate-900/60 border-t border-slate-800 flex justify-between font-semibold">
-                <span className="text-slate-300">Gross Earnings (Monthly)</span>
+              <div className="px-3 py-2 bg-background/60 border-t border-divider flex justify-between font-semibold">
+                <span className="text-muted">Gross Earnings (Monthly)</span>
                 <span className="font-mono text-purple-300">{formatINR(monthlyGross)}</span>
               </div>
             </div>
 
             {/* Deductions */}
-            <div className="border border-slate-800 rounded overflow-hidden">
-              <div className="px-3 py-1.5 bg-slate-800/60 font-semibold text-amber-300 border-b border-slate-800 flex justify-between">
+            <div className="border border-divider rounded overflow-hidden">
+              <div className="px-3 py-1.5 bg-surface-raised/60 font-semibold text-amber-300 border-b border-divider flex justify-between">
                 <span>DEDUCTIONS (MONTHLY)</span>
                 <span>AMOUNT (INR)</span>
               </div>
               <div className="divide-y divide-slate-800/50 p-2 space-y-1">
                 <div className="flex justify-between py-1 px-1">
-                  <span className="text-slate-300">Income Tax (TDS)</span>
-                  <span className="font-mono text-slate-200">{formatINR(Math.round((deductions * 0.6) / 12))}</span>
+                  <span className="text-muted">Income Tax (TDS)</span>
+                  <span className="font-mono text-secondary">{formatINR(Math.round((deductions * 0.6) / 12))}</span>
                 </div>
                 <div className="flex justify-between py-1 px-1">
-                  <span className="text-slate-300">Provident Fund (EPF)</span>
-                  <span className="font-mono text-slate-200">{formatINR(Math.round((deductions * 0.3) / 12))}</span>
+                  <span className="text-muted">Provident Fund (EPF)</span>
+                  <span className="font-mono text-secondary">{formatINR(Math.round((deductions * 0.3) / 12))}</span>
                 </div>
                 <div className="flex justify-between py-1 px-1">
-                  <span className="text-slate-300">Health Insurance (ESI)</span>
-                  <span className="font-mono text-slate-200">{formatINR(Math.round((deductions * 0.1) / 12))}</span>
+                  <span className="text-muted">Health Insurance (ESI)</span>
+                  <span className="font-mono text-secondary">{formatINR(Math.round((deductions * 0.1) / 12))}</span>
                 </div>
                 {leaveDeductions > 0 && (
                   <div className="flex justify-between py-1 px-1 bg-rose-950/30 rounded">
@@ -381,8 +381,8 @@ export const SalarySlipModal: React.FC<SalarySlipModalProps> = ({
                   </div>
                 )}
               </div>
-              <div className="px-3 py-2 bg-slate-900/60 border-t border-slate-800 flex justify-between font-semibold">
-                <span className="text-slate-300">Total Deductions (Monthly)</span>
+              <div className="px-3 py-2 bg-background/60 border-t border-divider flex justify-between font-semibold">
+                <span className="text-muted">Total Deductions (Monthly)</span>
                 <span className="font-mono text-amber-300">{formatINR(monthlyDeductions + leaveDeductions)}</span>
               </div>
             </div>
@@ -392,19 +392,19 @@ export const SalarySlipModal: React.FC<SalarySlipModalProps> = ({
           <div className="p-4 bg-gradient-to-r from-purple-950/40 via-indigo-950/40 to-slate-900 border border-purple-800/60 rounded flex flex-col sm:flex-row items-center justify-between gap-2">
             <div>
               <span className="text-[11px] text-purple-300 uppercase tracking-wider font-semibold">Net Disbursed Take-Home</span>
-              <p className="text-[11px] text-slate-400">Credited directly to employee bank account</p>
+              <p className="text-[11px] text-subtle">Credited directly to employee bank account</p>
             </div>
             <div className="text-right">
-              <span className="text-2xl font-bold font-mono text-white tracking-tight">{formatINR(monthlyNet)}</span>
+              <span className="text-2xl font-bold font-mono text-primary-strong tracking-tight">{formatINR(monthlyNet)}</span>
               <span className="text-xs text-purple-300 font-medium ml-1">INR / Month</span>
             </div>
           </div>
 
           {/* Annualized Summary */}
-          <div className="flex justify-between text-[11px] text-slate-400 pt-2 border-t border-slate-800">
-            <span>Annual CTC Gross: <strong className="text-slate-200 font-mono">{formatINR(gross)}</strong></span>
-            <span>Annual CTC Net: <strong className="text-slate-200 font-mono">{formatINR(net)}</strong></span>
-            <span>Authorized by: <strong className="text-slate-200">{record.updatedBy || 'HR & Admin Payroll System'}</strong></span>
+          <div className="flex justify-between text-[11px] text-subtle pt-2 border-t border-divider">
+            <span>Annual CTC Gross: <strong className="text-secondary font-mono">{formatINR(gross)}</strong></span>
+            <span>Annual CTC Net: <strong className="text-secondary font-mono">{formatINR(net)}</strong></span>
+            <span>Authorized by: <strong className="text-secondary">{record.updatedBy || 'HR & Admin Payroll System'}</strong></span>
           </div>
         </div>
       </div>

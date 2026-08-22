@@ -145,26 +145,26 @@ export const EmployeeLeave: React.FC = () => {
   return (
     <div className="space-y-5">
       {/* Header */}
-      <div className="bg-[#111726] border border-slate-800 rounded-lg p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <div className="bg-[#111726] border border-divider rounded-lg p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-sm font-bold text-slate-100 uppercase tracking-wider flex items-center gap-2">
+          <h1 className="text-sm font-bold text-primary uppercase tracking-wider flex items-center gap-2">
             <Calendar className="w-4 h-4 text-purple-400" />
             Time Off & Leave Management
           </h1>
-          <p className="text-[11px] text-slate-400 mt-0.5">
+          <p className="text-[11px] text-subtle mt-0.5">
             Interactive schedule calendar, half-day/full-day leave applications, and live salary cut calculations.
           </p>
         </div>
 
         <div className="flex items-center gap-2">
           {/* Tab Selector */}
-          <div className="flex bg-[#0a0f1c] p-0.5 rounded border border-slate-800 text-xs">
+          <div className="flex bg-surface p-0.5 rounded border border-divider text-xs">
             <button
               onClick={() => setActiveTab('calendar')}
               className={`px-3 py-1 rounded font-medium transition cursor-pointer flex items-center gap-1.5 ${
                 activeTab === 'calendar'
-                  ? 'bg-purple-600 text-white shadow-xs'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'bg-purple-600 text-primary-strong shadow-xs'
+                  : 'text-subtle hover:text-secondary'
               }`}
             >
               <Calendar className="w-3.5 h-3.5" />
@@ -174,8 +174,8 @@ export const EmployeeLeave: React.FC = () => {
               onClick={() => setActiveTab('history')}
               className={`px-3 py-1 rounded font-medium transition cursor-pointer flex items-center gap-1.5 ${
                 activeTab === 'history'
-                  ? 'bg-purple-600 text-white shadow-xs'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'bg-purple-600 text-primary-strong shadow-xs'
+                  : 'text-subtle hover:text-secondary'
               }`}
             >
               <Clock className="w-3.5 h-3.5" />
@@ -186,7 +186,7 @@ export const EmployeeLeave: React.FC = () => {
           <button
             id="btn-open-apply-leave"
             onClick={() => setIsModalOpen(true)}
-            className="px-3.5 py-1.5 bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold rounded border border-purple-500 transition flex items-center gap-1.5 cursor-pointer shadow-xs"
+            className="px-3.5 py-1.5 bg-purple-600 hover:bg-purple-500 text-primary-strong text-xs font-semibold rounded border border-purple-500 transition flex items-center gap-1.5 cursor-pointer shadow-xs"
           >
             <Plus className="w-4 h-4" />
             Apply For Leave
@@ -211,7 +211,7 @@ export const EmployeeLeave: React.FC = () => {
             )}
             <span>{statusMessage.text}</span>
           </div>
-          <button onClick={() => setStatusMessage(null)} className="text-slate-400 hover:text-white text-[11px]">
+          <button onClick={() => setStatusMessage(null)} className="text-subtle hover:text-primary-strong text-[11px]">
             Dismiss
           </button>
         </div>
@@ -264,15 +264,15 @@ export const EmployeeLeave: React.FC = () => {
         />
       ) : (
         /* Leave History Table */
-        <div className="bg-[#111726] border border-slate-800 rounded-lg overflow-hidden">
-          <div className="px-4 py-3 bg-[#0d1322] border-b border-slate-800 flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-200 uppercase tracking-wider">Leave Applications History</span>
-            <span className="text-[11px] text-slate-400 font-mono">{leaves.length} requests total</span>
+        <div className="bg-[#111726] border border-divider rounded-lg overflow-hidden">
+          <div className="px-4 py-3 bg-[#0d1322] border-b border-divider flex items-center justify-between">
+            <span className="text-xs font-bold text-secondary uppercase tracking-wider">Leave Applications History</span>
+            <span className="text-[11px] text-subtle font-mono">{leaves.length} requests total</span>
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="text-[10px] text-slate-400 uppercase bg-[#0a0f1c] border-b border-slate-800">
+              <thead className="text-[10px] text-subtle uppercase bg-surface border-b border-divider">
                 <tr>
                   <th className="py-2.5 px-3">Leave Category</th>
                   <th className="py-2.5 px-3">Dates</th>
@@ -304,16 +304,16 @@ export const EmployeeLeave: React.FC = () => {
                     const cutAmt = l.salaryCutAmount ?? Math.round(l.days * dailyRate);
 
                     return (
-                      <tr key={l.id} className="hover:bg-slate-800/30 transition">
+                      <tr key={l.id} className="hover:bg-surface-raised/30 transition">
                         <td className="py-2.5 px-3">
-                          <span className="font-semibold text-slate-200 block">{l.leaveType}</span>
+                          <span className="font-semibold text-secondary block">{l.leaveType}</span>
                           {isHalf && (
                             <span className="text-[10px] text-sky-400 font-medium font-mono">
                               {l.halfDaySession || 'Half Day (0.5d)'}
                             </span>
                           )}
                         </td>
-                        <td className="py-2.5 px-3 font-mono text-slate-300">
+                        <td className="py-2.5 px-3 font-mono text-muted">
                           {l.startDate} {l.startDate !== l.endDate ? `→ ${l.endDate}` : ''}
                         </td>
                         <td className="py-2.5 px-3 font-mono font-semibold">
@@ -324,16 +324,16 @@ export const EmployeeLeave: React.FC = () => {
                         <td className="py-2.5 px-3">
                           <div className="flex items-center gap-1.5 font-mono text-[11px]">
                             <span className="text-rose-400 font-bold">-{cutPct}%</span>
-                            <span className="text-slate-400">({formatINR(cutAmt)})</span>
+                            <span className="text-subtle">({formatINR(cutAmt)})</span>
                           </div>
                         </td>
-                        <td className="py-2.5 px-3 text-slate-300 max-w-xs truncate" title={l.reason}>
+                        <td className="py-2.5 px-3 text-muted max-w-xs truncate" title={l.reason}>
                           {l.reason}
                         </td>
                         <td className="py-2.5 px-3">
                           <StatusBadge status={l.status} size="sm" />
                         </td>
-                        <td className="py-2.5 px-3 text-[11px] text-slate-400">
+                        <td className="py-2.5 px-3 text-[11px] text-subtle">
                           {l.adminComment ? (
                             <span>
                               {l.adminComment} {l.approvedBy ? `(by ${l.approvedBy})` : ''}
@@ -368,15 +368,15 @@ export const EmployeeLeave: React.FC = () => {
       {/* Apply Leave Modal with Half Day & Live Salary Cut Breakdown */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs">
-          <div className="w-full max-w-lg bg-[#0f172a] border border-slate-700/80 rounded-lg shadow-2xl overflow-hidden">
-            <div className="flex items-center justify-between px-5 py-3.5 bg-[#141e33] border-b border-slate-800">
+          <div className="w-full max-w-lg bg-[#0f172a] border border-divider-strong/80 rounded-lg shadow-2xl overflow-hidden">
+            <div className="flex items-center justify-between px-5 py-3.5 bg-[#141e33] border-b border-divider">
               <div className="flex items-center gap-2">
                 <Calendar className="w-4 h-4 text-purple-400" />
-                <h3 className="text-sm font-semibold text-slate-200">Apply For Time Off / Leave</h3>
+                <h3 className="text-sm font-semibold text-secondary">Apply For Time Off / Leave</h3>
               </div>
               <button
                 onClick={() => setIsModalOpen(false)}
-                className="text-slate-400 hover:text-white rounded p-1"
+                className="text-subtle hover:text-primary-strong rounded p-1"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -385,11 +385,11 @@ export const EmployeeLeave: React.FC = () => {
             <form onSubmit={handleApplyLeave} className="p-5 space-y-4 text-xs">
               {/* Category */}
               <div>
-                <label className="block text-slate-300 font-medium mb-1">Leave Category</label>
+                <label className="block text-muted font-medium mb-1">Leave Category</label>
                 <select
                   value={leaveType}
                   onChange={e => setLeaveType(e.target.value as LeaveType)}
-                  className="w-full bg-[#111827] border border-slate-700 rounded px-3 py-2 text-slate-100 focus:outline-none focus:border-purple-500"
+                  className="w-full bg-[#111827] border border-divider-strong rounded px-3 py-2 text-primary focus:outline-none focus:border-purple-500"
                 >
                   <option value="Paid Leave">Paid Leave (Available: {balance.paid} days)</option>
                   <option value="Sick Leave">Sick Leave (Available: {balance.sick} days)</option>
@@ -399,7 +399,7 @@ export const EmployeeLeave: React.FC = () => {
 
               {/* Duration Type: Full Day vs Half Day */}
               <div>
-                <label className="block text-slate-300 font-medium mb-1">Leave Duration Type</label>
+                <label className="block text-muted font-medium mb-1">Leave Duration Type</label>
                 <div className="grid grid-cols-3 gap-2">
                   {(['Full Day', 'Half Day (Morning)', 'Half Day (Afternoon)'] as const).map(mode => (
                     <button
@@ -409,7 +409,7 @@ export const EmployeeLeave: React.FC = () => {
                       className={`p-2 rounded border text-center transition cursor-pointer text-[11px] font-medium ${
                         durationMode === mode
                           ? 'bg-purple-950/80 border-purple-500 text-purple-300 font-semibold'
-                          : 'bg-[#111827] border-slate-700 text-slate-400 hover:text-slate-200'
+                          : 'bg-[#111827] border-divider-strong text-subtle hover:text-secondary'
                       }`}
                     >
                       {mode === 'Full Day' ? '1.0 Full Day(s)' : mode === 'Half Day (Morning)' ? '0.5d First Half (AM)' : '0.5d Second Half (PM)'}
@@ -421,7 +421,7 @@ export const EmployeeLeave: React.FC = () => {
               {/* Dates */}
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-slate-300 font-medium mb-1">
+                  <label className="block text-muted font-medium mb-1">
                     {durationMode === 'Full Day' ? 'Start Date' : 'Date of Half Day'}
                   </label>
                   <input
@@ -429,28 +429,28 @@ export const EmployeeLeave: React.FC = () => {
                     required
                     value={startDate}
                     onChange={e => setStartDate(e.target.value)}
-                    className="w-full bg-[#111827] border border-slate-700 rounded px-2.5 py-1.5 text-slate-100 font-mono focus:outline-none focus:border-purple-500"
+                    className="w-full bg-[#111827] border border-divider-strong rounded px-2.5 py-1.5 text-primary font-mono focus:outline-none focus:border-purple-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-300 font-medium mb-1">End Date</label>
+                  <label className="block text-muted font-medium mb-1">End Date</label>
                   <input
                     type="date"
                     required
                     disabled={durationMode !== 'Full Day'}
                     value={durationMode !== 'Full Day' ? startDate : endDate}
                     onChange={e => setEndDate(e.target.value)}
-                    className={`w-full bg-[#111827] border border-slate-700 rounded px-2.5 py-1.5 text-slate-100 font-mono focus:outline-none focus:border-purple-500 ${
-                      durationMode !== 'Full Day' ? 'opacity-60 cursor-not-allowed bg-slate-900' : ''
+                    className={`w-full bg-[#111827] border border-divider-strong rounded px-2.5 py-1.5 text-primary font-mono focus:outline-none focus:border-purple-500 ${
+                      durationMode !== 'Full Day' ? 'opacity-60 cursor-not-allowed bg-background' : ''
                     }`}
                   />
                 </div>
               </div>
 
               {/* Total Leave Days & Live Salary Cut Display */}
-              <div className="p-3 bg-[#0a0f1c] border border-purple-900/40 rounded-lg space-y-2">
-                <div className="flex items-center justify-between text-xs pb-2 border-b border-slate-800">
-                  <div className="flex items-center gap-1.5 text-slate-300 font-medium">
+              <div className="p-3 bg-surface border border-purple-900/40 rounded-lg space-y-2">
+                <div className="flex items-center justify-between text-xs pb-2 border-b border-divider">
+                  <div className="flex items-center gap-1.5 text-muted font-medium">
                     <Calculator className="w-3.5 h-3.5 text-purple-400" />
                     <span>Applied Duration:</span>
                   </div>
@@ -460,43 +460,43 @@ export const EmployeeLeave: React.FC = () => {
                 </div>
 
                 <div className="grid grid-cols-2 gap-2 text-[11px] pt-1">
-                  <div className="p-2 bg-[#0d1322] rounded border border-slate-800/80">
-                    <span className="text-slate-400 block text-[10px]">Salary Cut Percentage</span>
+                  <div className="p-2 bg-[#0d1322] rounded border border-slate-300/80 dark:border-divider/80">
+                    <span className="text-subtle block text-[10px]">Salary Cut Percentage</span>
                     <span className="text-xs font-mono font-bold text-rose-400 mt-0.5 block">
                       {calculatedCutPercent}% of monthly pay
                     </span>
                   </div>
-                  <div className="p-2 bg-[#0d1322] rounded border border-slate-800/80">
-                    <span className="text-slate-400 block text-[10px]">Calculated Cut Amount</span>
+                  <div className="p-2 bg-[#0d1322] rounded border border-slate-300/80 dark:border-divider/80">
+                    <span className="text-subtle block text-[10px]">Calculated Cut Amount</span>
                     <span className="text-xs font-mono font-bold text-amber-300 mt-0.5 block">
                       {formatINR(calculatedCutAmount)}
                     </span>
                   </div>
                 </div>
 
-                <div className="text-[10px] text-slate-400 flex items-center gap-1">
+                <div className="text-[10px] text-subtle flex items-center gap-1">
                   <Info className="w-3 h-3 text-purple-400 shrink-0" />
                   <span>Daily Rate: {formatINR(dailyRate)}/day (based on {formatINR(monthlyGross)}/mo gross salary).</span>
                 </div>
               </div>
 
               <div>
-                <label className="block text-slate-300 font-medium mb-1">Reason for Leave</label>
+                <label className="block text-muted font-medium mb-1">Reason for Leave</label>
                 <textarea
                   required
                   rows={3}
                   value={reason}
                   onChange={e => setReason(e.target.value)}
                   placeholder="State the reason or justification for your time off..."
-                  className="w-full bg-[#111827] border border-slate-700 rounded px-3 py-2 text-slate-100 focus:outline-none focus:border-purple-500 resize-none"
+                  className="w-full bg-[#111827] border border-divider-strong rounded px-3 py-2 text-primary focus:outline-none focus:border-purple-500 resize-none"
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-800">
+              <div className="flex items-center justify-end gap-2 pt-2 border-t border-divider">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium rounded border border-slate-700 cursor-pointer"
+                  className="px-3 py-1.5 bg-surface-raised hover:bg-surface-elevated text-muted font-medium rounded border border-divider-strong cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -504,7 +504,7 @@ export const EmployeeLeave: React.FC = () => {
                   type="submit"
                   id="btn-submit-apply-leave"
                   disabled={submitting}
-                  className="px-4 py-1.5 bg-purple-600 hover:bg-purple-500 text-white font-semibold rounded border border-purple-500 flex items-center gap-1.5 cursor-pointer shadow-xs"
+                  className="px-4 py-1.5 bg-purple-600 hover:bg-purple-500 text-primary-strong font-semibold rounded border border-purple-500 flex items-center gap-1.5 cursor-pointer shadow-xs"
                 >
                   <Send className="w-3.5 h-3.5" />
                   {submitting ? 'Submitting...' : 'Submit Leave Request'}

@@ -36,9 +36,9 @@ const AppContent: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#0a0a0c] flex flex-col items-center justify-center text-slate-400 text-xs gap-3">
+      <div className="min-h-screen bg-background flex flex-col items-center justify-center text-subtle text-xs gap-3">
         <div className="w-8 h-8 rounded-full border-2 border-purple-500 border-t-transparent animate-spin" />
-        <span className="font-mono text-slate-300">Initializing Dayflow HRMS...</span>
+        <span className="font-mono text-muted">Initializing Dayflow HRMS...</span>
       </div>
     );
   }
@@ -78,7 +78,7 @@ const AppContent: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0a0c] text-slate-100 flex flex-col selection:bg-purple-900 selection:text-purple-200">
+    <div className="min-h-screen bg-background text-primary flex flex-col selection:bg-purple-900 selection:text-purple-200">
       {/* Top Navigation */}
       <Navbar
         activeTab={activeTab}
@@ -138,10 +138,10 @@ const AppContent: React.FC = () => {
       />
 
       {/* Footer */}
-      <footer className="border-t border-slate-800/80 py-4 px-6 text-center text-[11px] text-slate-500 bg-[#0a0f1c]">
+      <footer className="border-t border-slate-300/80 dark:border-divider/80 py-4 px-6 text-center text-[11px] text-slate-500 bg-surface">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
           <span>Dayflow HRMS &bull; Enterprise Human Resource Management</span>
-          <span className="font-mono text-slate-400">
+          <span className="font-mono text-subtle">
             Instance: FY 2026 &bull; Logged in as: <strong className="text-purple-300">{user.name} ({user.role})</strong>
           </span>
         </div>

@@ -161,24 +161,24 @@ export const DatabaseManagementModal: React.FC<DatabaseManagementModalProps> = (
     >
       <div
         id="database-management-modal"
-        className="w-full max-w-5xl max-h-[90vh] bg-[#0c1220] border border-slate-700/90 rounded-xl shadow-2xl overflow-hidden flex flex-col text-slate-100"
+        className="w-full max-w-5xl max-h-[90vh] bg-[#0c1220] border border-divider-strong/90 rounded-xl shadow-2xl overflow-hidden flex flex-col text-primary"
         onClick={e => e.stopPropagation()}
       >
         {/* Top Header */}
-        <div className="flex items-center justify-between px-6 py-4 bg-[#111827] border-b border-slate-800">
+        <div className="flex items-center justify-between px-6 py-4 bg-[#111827] border-b border-divider">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-lg bg-purple-950/80 border border-purple-800 flex items-center justify-center text-purple-400">
               <Database className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-base font-bold text-slate-100">Firebase Firestore Dual-Database Architecture</h3>
+                <h3 className="text-base font-bold text-primary">Firebase Firestore Dual-Database Architecture</h3>
                 <span className="flex items-center gap-1 text-[10px] font-semibold bg-emerald-950/90 text-emerald-300 px-2 py-0.5 rounded border border-emerald-700">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                   Live Connected
                 </span>
               </div>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="text-xs text-subtle mt-0.5">
                 Project: <code className="text-purple-300 font-mono">{status?.projectId || 'named-tube-470205-s4'}</code> • DB: <code className="text-purple-300 font-mono">{status?.databaseId || 'Firestore Primary'}</code>
               </p>
             </div>
@@ -188,7 +188,7 @@ export const DatabaseManagementModal: React.FC<DatabaseManagementModalProps> = (
             <button
               onClick={handleSyncToFirestore}
               disabled={syncingFirestore}
-              className="px-3 py-1.5 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white text-xs font-semibold rounded border border-purple-500/50 flex items-center gap-1.5 cursor-pointer transition disabled:opacity-50 shadow-sm"
+              className="px-3 py-1.5 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-primary-strong text-xs font-semibold rounded border border-purple-500/50 flex items-center gap-1.5 cursor-pointer transition disabled:opacity-50 shadow-sm"
               title="Push all initial collections and documents directly to Firebase Firestore"
             >
               <CloudUpload className={`w-3.5 h-3.5 ${syncingFirestore ? 'animate-bounce' : ''}`} />
@@ -197,14 +197,14 @@ export const DatabaseManagementModal: React.FC<DatabaseManagementModalProps> = (
             <button
               onClick={fetchData}
               disabled={loading}
-              className="px-3 py-1.5 bg-[#1e293b] hover:bg-slate-700 text-slate-300 text-xs font-semibold rounded border border-slate-700 flex items-center gap-1.5 cursor-pointer transition disabled:opacity-50"
+              className="px-3 py-1.5 bg-[#1e293b] hover:bg-surface-elevated text-muted text-xs font-semibold rounded border border-divider-strong flex items-center gap-1.5 cursor-pointer transition disabled:opacity-50"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
               Refresh
             </button>
             <button
               onClick={onClose}
-              className="p-1.5 text-slate-400 hover:text-white rounded hover:bg-slate-800 transition cursor-pointer"
+              className="p-1.5 text-subtle hover:text-primary-strong rounded hover:bg-surface-raised transition cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -220,7 +220,7 @@ export const DatabaseManagementModal: React.FC<DatabaseManagementModalProps> = (
             </div>
             <button
               onClick={() => setSyncMessage(null)}
-              className="text-purple-300 hover:text-white font-semibold cursor-pointer text-xs"
+              className="text-purple-300 hover:text-primary-strong font-semibold cursor-pointer text-xs"
             >
               Dismiss
             </button>
@@ -228,14 +228,14 @@ export const DatabaseManagementModal: React.FC<DatabaseManagementModalProps> = (
         )}
 
         {/* Database Overview Cards */}
-        <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-4 bg-[#0a0f1d] border-b border-slate-800">
+        <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-4 bg-[#0a0f1d] border-b border-divider">
           {/* Card 1: User Credentials Database */}
           <div
             onClick={() => setActiveTab('credentials')}
             className={`p-4 rounded-xl border transition cursor-pointer flex flex-col justify-between ${
               activeTab === 'credentials'
                 ? 'bg-purple-950/40 border-purple-600/80 shadow-md ring-1 ring-purple-500/50'
-                : 'bg-[#111726] border-slate-800 hover:border-slate-700'
+                : 'bg-[#111726] border-divider hover:border-divider-strong'
             }`}
           >
             <div>
@@ -248,13 +248,13 @@ export const DatabaseManagementModal: React.FC<DatabaseManagementModalProps> = (
                   user_credentials
                 </span>
               </div>
-              <p className="text-xs text-slate-400 mt-1">
+              <p className="text-xs text-subtle mt-1">
                 Stores authentication profiles, hashed passwords, roles, status, and linked employee IDs.
               </p>
             </div>
-            <div className="mt-3 pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs">
-              <span className="text-slate-400">Total Auth Records:</span>
-              <span className="font-bold text-slate-100 font-mono text-sm">{credentials.length}</span>
+            <div className="mt-3 pt-2 border-t border-slate-300/80 dark:border-divider/80 flex items-center justify-between text-xs">
+              <span className="text-subtle">Total Auth Records:</span>
+              <span className="font-bold text-primary font-mono text-sm">{credentials.length}</span>
             </div>
           </div>
 
@@ -264,7 +264,7 @@ export const DatabaseManagementModal: React.FC<DatabaseManagementModalProps> = (
             className={`p-4 rounded-xl border transition cursor-pointer flex flex-col justify-between ${
               activeTab === 'verifications'
                 ? 'bg-blue-950/40 border-blue-600/80 shadow-md ring-1 ring-blue-500/50'
-                : 'bg-[#111726] border-slate-800 hover:border-slate-700'
+                : 'bg-[#111726] border-divider hover:border-divider-strong'
             }`}
           >
             <div>
@@ -277,12 +277,12 @@ export const DatabaseManagementModal: React.FC<DatabaseManagementModalProps> = (
                   email_verifications
                 </span>
               </div>
-              <p className="text-xs text-slate-400 mt-1">
+              <p className="text-xs text-subtle mt-1">
                 Stores OTP tokens, 15m expiration lifecycles, verification attempts, and audit trails.
               </p>
             </div>
-            <div className="mt-3 pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs">
-              <span className="text-slate-400">Total OTP Verifications:</span>
+            <div className="mt-3 pt-2 border-t border-slate-300/80 dark:border-divider/80 flex items-center justify-between text-xs">
+              <span className="text-subtle">Total OTP Verifications:</span>
               <div className="flex items-center gap-2 font-mono text-xs">
                 <span className="text-amber-400 font-semibold">
                   {verifications.filter(v => v.status === 'Pending').length} Pending
@@ -297,14 +297,14 @@ export const DatabaseManagementModal: React.FC<DatabaseManagementModalProps> = (
         </div>
 
         {/* Tab Selection & Filter */}
-        <div className="px-6 py-3 bg-[#0d1424] border-b border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div className="px-6 py-3 bg-[#0d1424] border-b border-divider flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <button
               onClick={() => setActiveTab('credentials')}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer flex items-center gap-1.5 ${
                 activeTab === 'credentials'
-                  ? 'bg-purple-600 text-white shadow-xs'
-                  : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800'
+                  ? 'bg-purple-600 text-primary-strong shadow-xs'
+                  : 'text-subtle hover:text-secondary hover:bg-surface-raised'
               }`}
             >
               <KeyRound className="w-3.5 h-3.5" />
@@ -314,8 +314,8 @@ export const DatabaseManagementModal: React.FC<DatabaseManagementModalProps> = (
               onClick={() => setActiveTab('verifications')}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer flex items-center gap-1.5 ${
                 activeTab === 'verifications'
-                  ? 'bg-blue-600 text-white shadow-xs'
-                  : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800'
+                  ? 'bg-blue-600 text-primary-strong shadow-xs'
+                  : 'text-subtle hover:text-secondary hover:bg-surface-raised'
               }`}
             >
               <Mail className="w-3.5 h-3.5" />
@@ -325,8 +325,8 @@ export const DatabaseManagementModal: React.FC<DatabaseManagementModalProps> = (
               onClick={() => setActiveTab('tester')}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer flex items-center gap-1.5 ${
                 activeTab === 'tester'
-                  ? 'bg-emerald-600 text-white shadow-xs'
-                  : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800'
+                  ? 'bg-emerald-600 text-primary-strong shadow-xs'
+                  : 'text-subtle hover:text-secondary hover:bg-surface-raised'
               }`}
             >
               <Sparkles className="w-3.5 h-3.5" />
@@ -336,13 +336,13 @@ export const DatabaseManagementModal: React.FC<DatabaseManagementModalProps> = (
 
           {activeTab !== 'tester' && (
             <div className="relative w-full sm:w-64">
-              <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 text-slate-400" />
+              <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 text-subtle" />
               <input
                 type="text"
                 placeholder="Search database..."
                 value={searchTerm}
                 onChange={e => setSearchTerm(e.target.value)}
-                className="w-full bg-[#111827] border border-slate-700/80 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-purple-500"
+                className="w-full bg-[#111827] border border-divider-strong/80 rounded-lg pl-8 pr-3 py-1.5 text-xs text-secondary focus:outline-none focus:border-purple-500"
               />
             </div>
           )}
@@ -353,14 +353,14 @@ export const DatabaseManagementModal: React.FC<DatabaseManagementModalProps> = (
           {/* TAB 1: USER CREDENTIALS DATABASE TABLE */}
           {activeTab === 'credentials' && (
             <div className="space-y-3">
-              <div className="flex items-center justify-between text-slate-400">
+              <div className="flex items-center justify-between text-subtle">
                 <span>Displaying records in <code className="font-mono text-purple-300">/user_credentials</code></span>
                 <span>{filteredCredentials.length} item(s)</span>
               </div>
 
-              <div className="border border-slate-800 rounded-lg overflow-hidden bg-[#0d1424]">
+              <div className="border border-divider rounded-lg overflow-hidden bg-[#0d1424]">
                 <table className="w-full text-left">
-                  <thead className="bg-[#111827] text-slate-400 border-b border-slate-800 uppercase tracking-wider text-[10px]">
+                  <thead className="bg-[#111827] text-subtle border-b border-divider uppercase tracking-wider text-[10px]">
                     <tr>
                       <th className="py-2.5 px-4">User / Employee</th>
                       <th className="py-2.5 px-4">Corporate Email</th>
@@ -379,12 +379,12 @@ export const DatabaseManagementModal: React.FC<DatabaseManagementModalProps> = (
                       </tr>
                     ) : (
                       filteredCredentials.map(cred => (
-                        <tr key={cred.id} className="hover:bg-slate-800/40 transition">
+                        <tr key={cred.id} className="hover:bg-surface-raised/40 transition">
                           <td className="py-3 px-4">
-                            <span className="font-semibold text-slate-200 block">{cred.name}</span>
-                            <span className="text-[10px] font-mono text-slate-400">{cred.employeeId}</span>
+                            <span className="font-semibold text-secondary block">{cred.name}</span>
+                            <span className="text-[10px] font-mono text-subtle">{cred.employeeId}</span>
                           </td>
-                          <td className="py-3 px-4 font-mono text-slate-300">{cred.email}</td>
+                          <td className="py-3 px-4 font-mono text-muted">{cred.email}</td>
                           <td className="py-3 px-4">
                             <span
                               className={`px-2 py-0.5 rounded text-[10px] font-semibold font-mono ${
@@ -392,7 +392,7 @@ export const DatabaseManagementModal: React.FC<DatabaseManagementModalProps> = (
                                   ? 'bg-rose-950 text-rose-300 border border-rose-800'
                                   : cred.role === 'HR'
                                   ? 'bg-purple-950 text-purple-300 border border-purple-800'
-                                  : 'bg-slate-800 text-slate-300 border border-slate-700'
+                                  : 'bg-surface-raised text-muted border border-divider-strong'
                               }`}
                             >
                               {cred.role}
@@ -420,7 +420,7 @@ export const DatabaseManagementModal: React.FC<DatabaseManagementModalProps> = (
                               </span>
                             )}
                           </td>
-                          <td className="py-3 px-4 text-slate-400 font-mono text-[11px]">
+                          <td className="py-3 px-4 text-subtle font-mono text-[11px]">
                             {new Date(cred.createdAt).toLocaleDateString()}
                           </td>
                         </tr>
@@ -435,14 +435,14 @@ export const DatabaseManagementModal: React.FC<DatabaseManagementModalProps> = (
           {/* TAB 2: EMAIL VERIFICATIONS & OTP DATABASE TABLE */}
           {activeTab === 'verifications' && (
             <div className="space-y-3">
-              <div className="flex items-center justify-between text-slate-400">
+              <div className="flex items-center justify-between text-subtle">
                 <span>Displaying records in <code className="font-mono text-blue-300">/email_verifications</code></span>
                 <span>{filteredVerifications.length} token(s)</span>
               </div>
 
-              <div className="border border-slate-800 rounded-lg overflow-hidden bg-[#0d1424]">
+              <div className="border border-divider rounded-lg overflow-hidden bg-[#0d1424]">
                 <table className="w-full text-left">
-                  <thead className="bg-[#111827] text-slate-400 border-b border-slate-800 uppercase tracking-wider text-[10px]">
+                  <thead className="bg-[#111827] text-subtle border-b border-divider uppercase tracking-wider text-[10px]">
                     <tr>
                       <th className="py-2.5 px-4">Email Target</th>
                       <th className="py-2.5 px-4">OTP Token</th>
@@ -462,8 +462,8 @@ export const DatabaseManagementModal: React.FC<DatabaseManagementModalProps> = (
                       </tr>
                     ) : (
                       filteredVerifications.map(verif => (
-                        <tr key={verif.id} className="hover:bg-slate-800/40 transition">
-                          <td className="py-3 px-4 font-mono text-slate-200">{verif.email}</td>
+                        <tr key={verif.id} className="hover:bg-surface-raised/40 transition">
+                          <td className="py-3 px-4 font-mono text-secondary">{verif.email}</td>
                           <td className="py-3 px-4">
                             <span className="font-mono font-bold text-amber-300 bg-amber-950/60 px-2 py-0.5 rounded border border-amber-800">
                               {verif.otpCode}
@@ -482,14 +482,14 @@ export const DatabaseManagementModal: React.FC<DatabaseManagementModalProps> = (
                               {verif.status}
                             </span>
                           </td>
-                          <td className="py-3 px-4 text-slate-300">{verif.purpose.replace(/_/g, ' ')}</td>
-                          <td className="py-3 px-4 font-mono text-slate-400">
+                          <td className="py-3 px-4 text-muted">{verif.purpose.replace(/_/g, ' ')}</td>
+                          <td className="py-3 px-4 font-mono text-subtle">
                             {verif.attempts} / {verif.maxAttempts}
                           </td>
-                          <td className="py-3 px-4 text-slate-400 font-mono text-[10px]">
+                          <td className="py-3 px-4 text-subtle font-mono text-[10px]">
                             {new Date(verif.expiresAt).toLocaleTimeString()}
                           </td>
-                          <td className="py-3 px-4 text-slate-400 font-mono text-[10px]">
+                          <td className="py-3 px-4 text-subtle font-mono text-[10px]">
                             {new Date(verif.dispatchedAt).toLocaleTimeString()}
                           </td>
                         </tr>
@@ -504,12 +504,12 @@ export const DatabaseManagementModal: React.FC<DatabaseManagementModalProps> = (
           {/* TAB 3: LIVE OTP & EMAIL VERIFICATION TESTER */}
           {activeTab === 'tester' && (
             <div className="max-w-2xl mx-auto space-y-5 py-2">
-              <div className="p-4 bg-[#111827] border border-slate-800 rounded-xl space-y-4">
+              <div className="p-4 bg-[#111827] border border-divider rounded-xl space-y-4">
                 <div className="flex items-center gap-2">
                   <Sparkles className="w-4 h-4 text-purple-400" />
-                  <h4 className="text-sm font-bold text-slate-100">Live Firebase Email OTP Simulator</h4>
+                  <h4 className="text-sm font-bold text-primary">Live Firebase Email OTP Simulator</h4>
                 </div>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-subtle">
                   Generate 6-digit OTP verification codes, test persistence in the <code className="text-blue-300 font-mono">email_verifications</code> collection, and verify them in real-time.
                 </p>
 
@@ -532,15 +532,15 @@ export const DatabaseManagementModal: React.FC<DatabaseManagementModalProps> = (
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {/* Action 1: Dispatch OTP */}
-                  <div className="p-4 bg-[#0a0f1c] border border-slate-800 rounded-lg space-y-3">
-                    <span className="text-xs font-semibold text-slate-200 block">Step 1: Generate & Dispatch OTP</span>
+                  <div className="p-4 bg-surface border border-divider rounded-lg space-y-3">
+                    <span className="text-xs font-semibold text-secondary block">Step 1: Generate & Dispatch OTP</span>
                     <div>
-                      <label className="text-[10px] uppercase text-slate-400 block mb-1">Corporate Email</label>
+                      <label className="text-[10px] uppercase text-subtle block mb-1">Corporate Email</label>
                       <input
                         type="email"
                         value={testEmail}
                         onChange={e => setTestEmail(e.target.value)}
-                        className="w-full bg-[#111827] border border-slate-700 rounded px-3 py-1.5 text-xs text-slate-100 font-mono focus:outline-none focus:border-purple-500"
+                        className="w-full bg-[#111827] border border-divider-strong rounded px-3 py-1.5 text-xs text-primary font-mono focus:outline-none focus:border-purple-500"
                         placeholder="user@dayflow.com"
                       />
                     </div>
@@ -548,7 +548,7 @@ export const DatabaseManagementModal: React.FC<DatabaseManagementModalProps> = (
                       type="button"
                       disabled={testLoading || !testEmail}
                       onClick={handleTestSendOtp}
-                      className="w-full py-2 bg-purple-600 hover:bg-purple-500 text-white font-semibold rounded text-xs flex items-center justify-center gap-1.5 cursor-pointer transition disabled:opacity-50"
+                      className="w-full py-2 bg-purple-600 hover:bg-purple-500 text-primary-strong font-semibold rounded text-xs flex items-center justify-center gap-1.5 cursor-pointer transition disabled:opacity-50"
                     >
                       {testLoading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5" />}
                       Dispatch Verification Code
@@ -556,16 +556,16 @@ export const DatabaseManagementModal: React.FC<DatabaseManagementModalProps> = (
                   </div>
 
                   {/* Action 2: Verify OTP */}
-                  <div className="p-4 bg-[#0a0f1c] border border-slate-800 rounded-lg space-y-3">
-                    <span className="text-xs font-semibold text-slate-200 block">Step 2: Verify 6-Digit Code</span>
+                  <div className="p-4 bg-surface border border-divider rounded-lg space-y-3">
+                    <span className="text-xs font-semibold text-secondary block">Step 2: Verify 6-Digit Code</span>
                     <div>
-                      <label className="text-[10px] uppercase text-slate-400 block mb-1">Enter OTP Code</label>
+                      <label className="text-[10px] uppercase text-subtle block mb-1">Enter OTP Code</label>
                       <input
                         type="text"
                         maxLength={6}
                         value={testOtp}
                         onChange={e => setTestOtp(e.target.value.replace(/\D/g, ''))}
-                        className="w-full bg-[#111827] border border-slate-700 rounded px-3 py-1.5 text-xs text-slate-100 font-mono tracking-widest text-center focus:outline-none focus:border-emerald-500"
+                        className="w-full bg-[#111827] border border-divider-strong rounded px-3 py-1.5 text-xs text-primary font-mono tracking-widest text-center focus:outline-none focus:border-emerald-500"
                         placeholder="6 digits"
                       />
                     </div>
@@ -573,7 +573,7 @@ export const DatabaseManagementModal: React.FC<DatabaseManagementModalProps> = (
                       type="button"
                       disabled={testLoading || testOtp.length < 4}
                       onClick={handleTestVerifyOtp}
-                      className="w-full py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded text-xs flex items-center justify-center gap-1.5 cursor-pointer transition disabled:opacity-50"
+                      className="w-full py-2 bg-emerald-600 hover:bg-emerald-500 text-primary-strong font-semibold rounded text-xs flex items-center justify-center gap-1.5 cursor-pointer transition disabled:opacity-50"
                     >
                       {testLoading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle2 className="w-3.5 h-3.5" />}
                       Verify & Activate Email

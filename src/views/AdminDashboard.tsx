@@ -115,10 +115,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigate }) =>
   return (
     <div className="space-y-5">
       {/* Header */}
-      <div className="bg-[#111726] border border-slate-800 rounded-lg p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <div className="bg-[#111726] border border-divider rounded-lg p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-sm font-bold text-slate-100 uppercase tracking-wider flex items-center gap-2">
+            <h1 className="text-sm font-bold text-primary uppercase tracking-wider flex items-center gap-2">
               <Shield className="w-4 h-4 text-purple-400" />
               {isAdmin ? 'System Admin Operations Dashboard' : 'HR Management Operations Dashboard'}
             </h1>
@@ -128,7 +128,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigate }) =>
               {isAdmin ? 'Executive Scope: HR Management' : 'Operations Scope: Workforce Management'}
             </span>
           </div>
-          <p className="text-[11px] text-slate-400 mt-0.5">
+          <p className="text-[11px] text-subtle mt-0.5">
             {isAdmin
               ? 'Unified Operations Console: Manage HR leadership team, process HR leaves, and audit management payroll.'
               : 'Unified Operations Console: Manage workforce roster, approve employee leaves, and track department attendance.'}
@@ -138,7 +138,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigate }) =>
         <div className="flex items-center gap-2">
           <button
             onClick={() => onNavigate('employees')}
-            className="px-3 py-1.5 bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold rounded border border-purple-500 transition cursor-pointer"
+            className="px-3 py-1.5 bg-purple-600 hover:bg-purple-500 text-primary-strong text-xs font-semibold rounded border border-purple-500 transition cursor-pointer"
           >
             {isAdmin ? 'Manage HR Staff' : 'Manage Workforce'}
           </button>
@@ -212,12 +212,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigate }) =>
       {/* Main Grid: Pending Approvals & Quick Today's Snapshot */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         {/* Pending Leave Requests Widget (2 Cols) */}
-        <div className="lg:col-span-2 bg-[#111726] border border-slate-800 rounded-lg p-5 flex flex-col justify-between">
+        <div className="lg:col-span-2 bg-[#111726] border border-divider rounded-lg p-5 flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+            <div className="flex items-center justify-between pb-3 border-b border-divider">
               <div className="flex items-center gap-2">
                 <FileCheck2 className="w-4 h-4 text-amber-400" />
-                <h3 className="text-xs font-bold text-slate-200 uppercase tracking-wider">
+                <h3 className="text-xs font-bold text-secondary uppercase tracking-wider">
                   {isAdmin ? 'Pending HR Leave Requests' : 'Pending Employee Leave Requests'} ({roleScopedPendingLeaves.length})
                 </h3>
               </div>
@@ -239,14 +239,14 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigate }) =>
                   <div key={leave.id} className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="font-semibold text-slate-200">{leave.employeeName}</span>
-                        <span className="text-[10px] font-mono text-slate-400">({leave.employeeId})</span>
+                        <span className="font-semibold text-secondary">{leave.employeeName}</span>
+                        <span className="text-[10px] font-mono text-subtle">({leave.employeeId})</span>
                         <StatusBadge status={leave.leaveType} size="sm" />
                       </div>
-                      <p className="text-[11px] text-slate-400 mt-1">
+                      <p className="text-[11px] text-subtle mt-1">
                         <span className="font-mono text-purple-300">{leave.startDate}</span> to{' '}
                         <span className="font-mono text-purple-300">{leave.endDate}</span> &bull;{' '}
-                        <strong className="text-slate-300 font-mono">{leave.days} day(s)</strong>
+                        <strong className="text-muted font-mono">{leave.days} day(s)</strong>
                       </p>
                       <p className="text-[11px] text-slate-500 mt-0.5 line-clamp-1 italic">
                         "{leave.reason}"
@@ -264,7 +264,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigate }) =>
                       </button>
                       <button
                         onClick={() => openLeaveModal(leave, 'Full')}
-                        className="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-500 text-white font-medium rounded text-[11px] border border-emerald-500 inline-flex items-center gap-1 cursor-pointer transition shadow-xs"
+                        className="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-500 text-primary-strong font-medium rounded text-[11px] border border-emerald-500 inline-flex items-center gap-1 cursor-pointer transition shadow-xs"
                         title="Full approval"
                       >
                         <CheckCircle className="w-3.5 h-3.5" />
@@ -286,12 +286,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigate }) =>
         </div>
 
         {/* Today's Attendance Snapshot */}
-        <div className="bg-[#111726] border border-slate-800 rounded-lg p-5 flex flex-col justify-between">
+        <div className="bg-[#111726] border border-divider rounded-lg p-5 flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+            <div className="flex items-center justify-between pb-3 border-b border-divider">
               <div className="flex items-center gap-2">
                 <CalendarCheck className="w-4 h-4 text-emerald-400" />
-                <h3 className="text-xs font-bold text-slate-200 uppercase tracking-wider">Today's Check-Ins</h3>
+                <h3 className="text-xs font-bold text-secondary uppercase tracking-wider">Today's Check-Ins</h3>
               </div>
               <button
                 onClick={() => onNavigate('attendance')}
@@ -308,11 +308,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigate }) =>
                 todayAttendance.slice(0, 5).map(att => (
                   <div
                     key={att.id}
-                    className="p-2.5 bg-[#0a0f1c] border border-slate-800/80 rounded flex items-center justify-between gap-2 text-xs"
+                    className="p-2.5 bg-surface border border-slate-300/80 dark:border-divider/80 rounded flex items-center justify-between gap-2 text-xs"
                   >
                     <div>
-                      <span className="font-semibold text-slate-200 block">{att.employeeName}</span>
-                      <span className="text-[10px] text-slate-400 font-mono">
+                      <span className="font-semibold text-secondary block">{att.employeeName}</span>
+                      <span className="text-[10px] text-subtle font-mono">
                         {att.checkIn ? `In: ${att.checkIn}` : 'No Check-In'} &bull; {att.department}
                       </span>
                     </div>
@@ -326,13 +326,13 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigate }) =>
       </div>
 
       {/* Workforce Directory Table */}
-      <div className="bg-[#111726] border border-slate-800 rounded-lg overflow-hidden">
-        <div className="p-4 bg-[#0d1322] border-b border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <div className="bg-[#111726] border border-divider rounded-lg overflow-hidden">
+        <div className="p-4 bg-[#0d1322] border-b border-divider flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div>
-            <h3 className="text-xs font-bold text-slate-200 uppercase tracking-wider">
+            <h3 className="text-xs font-bold text-secondary uppercase tracking-wider">
               {isAdmin ? 'Human Resources Team Directory' : 'Workforce Employee Directory'}
             </h3>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[11px] text-subtle">
               {isAdmin
                 ? 'Search and monitor Human Resources personnel and executive accounts.'
                 : 'Search and manage employee profiles, compensation in INR, and department assignments.'}
@@ -346,14 +346,14 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigate }) =>
               value={searchTerm}
               onChange={e => setSearchTerm(e.target.value)}
               placeholder="Search by name, ID, dept..."
-              className="w-full bg-[#111827] border border-slate-700/80 rounded px-2.5 py-1.5 pl-8 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-purple-500"
+              className="w-full bg-[#111827] border border-divider-strong/80 rounded px-2.5 py-1.5 pl-8 text-xs text-primary placeholder-slate-500 focus:outline-none focus:border-purple-500"
             />
           </div>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="text-[10px] text-slate-400 uppercase bg-[#0a0f1c] border-b border-slate-800">
+            <thead className="text-[10px] text-subtle uppercase bg-surface border-b border-divider">
               <tr>
                 <th className="py-2.5 px-3">Employee ID</th>
                 <th className="py-2.5 px-3">Name</th>
@@ -373,23 +373,23 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigate }) =>
                 </tr>
               ) : (
                 filteredEmployees.map(emp => (
-                  <tr key={emp.id} className="hover:bg-slate-800/30 transition">
+                  <tr key={emp.id} className="hover:bg-surface-raised/30 transition">
                     <td className="py-2.5 px-3 font-mono font-medium text-purple-300">{emp.employeeId}</td>
                     <td className="py-2.5 px-3">
                       <div className="flex items-center gap-2">
                         <img
                           src={emp.profilePicture || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100'}
                           alt={emp.personalDetails.fullName}
-                          className="w-6 h-6 rounded-full object-cover border border-slate-700"
+                          className="w-6 h-6 rounded-full object-cover border border-divider-strong"
                         />
                         <div>
-                          <span className="font-semibold text-slate-200 block">{emp.personalDetails.fullName}</span>
-                          <span className="text-[10px] text-slate-400 font-mono">{emp.personalDetails.email}</span>
+                          <span className="font-semibold text-secondary block">{emp.personalDetails.fullName}</span>
+                          <span className="text-[10px] text-subtle font-mono">{emp.personalDetails.email}</span>
                         </div>
                       </div>
                     </td>
-                    <td className="py-2.5 px-3 text-slate-300">{emp.jobDetails.department}</td>
-                    <td className="py-2.5 px-3 text-slate-400">{emp.jobDetails.designation}</td>
+                    <td className="py-2.5 px-3 text-muted">{emp.jobDetails.department}</td>
+                    <td className="py-2.5 px-3 text-subtle">{emp.jobDetails.designation}</td>
                     <td className="py-2.5 px-3">
                       <StatusBadge status={emp.active ? 'Active' : 'Inactive'} size="sm" />
                     </td>

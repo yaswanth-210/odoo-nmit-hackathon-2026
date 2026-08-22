@@ -257,34 +257,34 @@ export const LeaveCalendar: React.FC<LeaveCalendarProps> = ({
   };
 
   return (
-    <div className="bg-[#111726] border border-slate-800 rounded-lg p-5 space-y-4">
+    <div className="bg-[#111726] border border-divider rounded-lg p-5 space-y-4">
       {/* Calendar Header & Toolbar */}
-      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-4 border-b border-divider">
         <div>
           <div className="flex items-center gap-2">
             <CalendarIcon className="w-4 h-4 text-purple-400" />
-            <h2 className="text-sm font-bold text-slate-100 uppercase tracking-wider">{title}</h2>
+            <h2 className="text-sm font-bold text-primary uppercase tracking-wider">{title}</h2>
           </div>
-          <p className="text-[11px] text-slate-400 mt-0.5">{subtitle}</p>
+          <p className="text-[11px] text-subtle mt-0.5">{subtitle}</p>
         </div>
 
         {/* Month Navigation & Controls */}
         <div className="flex flex-wrap items-center gap-2.5">
-          <div className="flex items-center bg-[#0a0f1c] border border-slate-700/80 rounded p-1">
+          <div className="flex items-center bg-surface border border-divider-strong/80 rounded p-1">
             <button
               onClick={handlePrevMonth}
               title="Previous Month"
-              className="p-1 text-slate-400 hover:text-white rounded hover:bg-slate-800 transition cursor-pointer"
+              className="p-1 text-subtle hover:text-primary-strong rounded hover:bg-surface-raised transition cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
-            <span className="px-3 text-xs font-bold text-slate-200 font-mono select-none min-w-[140px] text-center">
+            <span className="px-3 text-xs font-bold text-secondary font-mono select-none min-w-[140px] text-center">
               {monthNames[month]} {year}
             </span>
             <button
               onClick={handleNextMonth}
               title="Next Month"
-              className="p-1 text-slate-400 hover:text-white rounded hover:bg-slate-800 transition cursor-pointer"
+              className="p-1 text-subtle hover:text-primary-strong rounded hover:bg-surface-raised transition cursor-pointer"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -292,7 +292,7 @@ export const LeaveCalendar: React.FC<LeaveCalendarProps> = ({
 
           <button
             onClick={handleToday}
-            className="px-2.5 py-1 text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 rounded border border-slate-700 font-medium cursor-pointer transition"
+            className="px-2.5 py-1 text-xs bg-surface-raised hover:bg-surface-elevated text-secondary rounded border border-divider-strong font-medium cursor-pointer transition"
           >
             Today
           </button>
@@ -300,7 +300,7 @@ export const LeaveCalendar: React.FC<LeaveCalendarProps> = ({
           {onRequestLeaveClick && (
             <button
               onClick={onRequestLeaveClick}
-              className="px-3 py-1 text-xs bg-purple-600 hover:bg-purple-500 text-white rounded border border-purple-500 font-semibold cursor-pointer transition flex items-center gap-1"
+              className="px-3 py-1 text-xs bg-purple-600 hover:bg-purple-500 text-primary-strong rounded border border-purple-500 font-semibold cursor-pointer transition flex items-center gap-1"
             >
               <CalendarDays className="w-3.5 h-3.5" />
               Apply Leave
@@ -312,15 +312,15 @@ export const LeaveCalendar: React.FC<LeaveCalendarProps> = ({
       {/* Filter Chips Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
         <div className="flex items-center gap-1.5 flex-wrap">
-          <span className="text-[11px] text-slate-400 mr-1 font-medium">Status:</span>
+          <span className="text-[11px] text-subtle mr-1 font-medium">Status:</span>
           {(['All', 'Approved', 'Pending', 'Rejected'] as const).map(st => (
             <button
               key={st}
               onClick={() => setStatusFilter(st)}
               className={`px-2.5 py-0.5 rounded text-[11px] font-medium transition cursor-pointer border ${
                 statusFilter === st
-                  ? 'bg-purple-600 text-white border-purple-500 shadow-xs'
-                  : 'bg-[#0a0f1c] text-slate-400 border-slate-800 hover:text-slate-200 hover:border-slate-700'
+                  ? 'bg-purple-600 text-primary-strong border-purple-500 shadow-xs'
+                  : 'bg-surface text-subtle border-divider hover:text-secondary hover:border-divider-strong'
               }`}
             >
               {st}
@@ -329,15 +329,15 @@ export const LeaveCalendar: React.FC<LeaveCalendarProps> = ({
         </div>
 
         <div className="flex items-center gap-1.5 flex-wrap">
-          <span className="text-[11px] text-slate-400 mr-1 font-medium">Category:</span>
+          <span className="text-[11px] text-subtle mr-1 font-medium">Category:</span>
           {(['All', 'Paid Leave', 'Sick Leave', 'Unpaid Leave', 'Half Day'] as const).map(tp => (
             <button
               key={tp}
               onClick={() => setTypeFilter(tp)}
               className={`px-2 py-0.5 rounded text-[10px] font-medium transition cursor-pointer border ${
                 typeFilter === tp
-                  ? 'bg-purple-600 text-white border-purple-500'
-                  : 'bg-[#0a0f1c] text-slate-400 border-slate-800 hover:text-slate-200'
+                  ? 'bg-purple-600 text-primary-strong border-purple-500'
+                  : 'bg-surface text-subtle border-divider hover:text-secondary'
               }`}
             >
               {tp}
@@ -347,7 +347,7 @@ export const LeaveCalendar: React.FC<LeaveCalendarProps> = ({
       </div>
 
       {/* Interactive Color Legend */}
-      <div className="p-2.5 bg-[#0a0f1c] border border-slate-800/80 rounded-lg flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-slate-300">
+      <div className="p-2.5 bg-surface border border-slate-300/80 dark:border-divider/80 rounded-lg flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-muted">
         <div className="flex items-center gap-1.5 font-medium">
           <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block shadow-xs shadow-emerald-500/50"></span>
           <span>Paid Leave (Approved)</span>
@@ -375,9 +375,9 @@ export const LeaveCalendar: React.FC<LeaveCalendarProps> = ({
       </div>
 
       {/* Main Calendar Grid */}
-      <div className="border border-slate-800 rounded-lg overflow-hidden bg-[#090d18]">
+      <div className="border border-divider rounded-lg overflow-hidden bg-[#090d18]">
         {/* Days of Week Header */}
-        <div className="grid grid-cols-7 bg-[#0d1322] border-b border-slate-800 text-center text-[11px] font-semibold text-slate-400 uppercase py-2">
+        <div className="grid grid-cols-7 bg-[#0d1322] border-b border-divider text-center text-[11px] font-semibold text-subtle uppercase py-2">
           <div>Mon</div>
           <div>Tue</div>
           <div>Wed</div>
@@ -400,7 +400,7 @@ export const LeaveCalendar: React.FC<LeaveCalendarProps> = ({
                 className={`min-h-[92px] p-1.5 flex flex-col justify-between transition cursor-pointer relative ${
                   !cell.isCurrentMonth
                     ? 'bg-[#070a12]/70 text-slate-600'
-                    : 'bg-[#0d1322]/40 hover:bg-slate-800/40 text-slate-200'
+                    : 'bg-[#0d1322]/40 hover:bg-surface-raised/40 text-secondary'
                 } ${isSelected ? 'ring-2 ring-purple-500 bg-purple-950/20 z-10' : ''}`}
               >
                 {/* Day Number Header */}
@@ -408,11 +408,11 @@ export const LeaveCalendar: React.FC<LeaveCalendarProps> = ({
                   <span
                     className={`text-xs font-mono font-medium px-1.5 py-0.5 rounded ${
                       cell.isToday
-                        ? 'bg-purple-600 text-white font-bold'
+                        ? 'bg-purple-600 text-primary-strong font-bold'
                         : isSelected
                         ? 'text-purple-300 font-bold'
                         : cell.isCurrentMonth
-                        ? 'text-slate-300'
+                        ? 'text-muted'
                         : 'text-slate-600'
                     }`}
                   >
@@ -471,15 +471,15 @@ export const LeaveCalendar: React.FC<LeaveCalendarProps> = ({
       </div>
 
       {/* Selected Date Details Panel / Drawer */}
-      <div className="p-4 bg-[#0a0f1c] border border-slate-800 rounded-lg space-y-3">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-2.5 border-b border-slate-800 gap-2">
+      <div className="p-4 bg-surface border border-divider rounded-lg space-y-3">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-2.5 border-b border-divider gap-2">
           <div className="flex items-center gap-2">
             <CalendarDays className="w-4 h-4 text-purple-400" />
-            <h3 className="text-xs font-bold text-slate-200">
+            <h3 className="text-xs font-bold text-secondary">
               Scheduled Leaves on <span className="text-purple-300 font-mono">{selectedDateFormatted}</span>
             </h3>
           </div>
-          <span className="text-[11px] text-slate-400 font-mono">
+          <span className="text-[11px] text-subtle font-mono">
             {selectedDateLeaves.length} {selectedDateLeaves.length === 1 ? 'leave recorded' : 'leaves recorded'}
           </span>
         </div>
@@ -505,23 +505,23 @@ export const LeaveCalendar: React.FC<LeaveCalendarProps> = ({
               return (
                 <div
                   key={leave.id}
-                  className={`p-3 rounded-lg border flex flex-col justify-between gap-2.5 bg-[#111726] border-slate-800 hover:border-slate-700 transition`}
+                  className={`p-3 rounded-lg border flex flex-col justify-between gap-2.5 bg-[#111726] border-divider hover:border-divider-strong transition`}
                 >
                   {/* Top: Employee & Status */}
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-xs font-bold text-slate-100">{leave.employeeName}</span>
+                        <span className="text-xs font-bold text-primary">{leave.employeeName}</span>
                         <span className="text-[10px] font-mono text-purple-300 bg-purple-950/80 px-1.5 py-0.2 rounded border border-purple-800">
                           {leave.employeeId}
                         </span>
-                        <span className="text-[10px] text-slate-400">({leave.department})</span>
+                        <span className="text-[10px] text-subtle">({leave.department})</span>
                       </div>
                       <div className="flex items-center gap-2 mt-1 text-[11px]">
                         <span className={`px-2 py-0.5 rounded font-semibold border ${style.bg}`}>
                           {leave.leaveType}
                         </span>
-                        <span className="font-mono text-slate-300 font-bold">
+                        <span className="font-mono text-muted font-bold">
                           {isHalf ? `0.5 Day (Half Day)` : `${leave.days} Day(s)`}
                         </span>
                         {leave.halfDaySession && (
@@ -536,17 +536,17 @@ export const LeaveCalendar: React.FC<LeaveCalendarProps> = ({
                   </div>
 
                   {/* Date range & reason */}
-                  <div className="text-[11px] text-slate-300 bg-[#0a0f1c] p-2 rounded border border-slate-800/80">
-                    <div className="flex items-center justify-between text-slate-400 mb-1">
-                      <span>Period: <strong className="text-slate-200 font-mono">{leave.startDate}</strong> to <strong className="text-slate-200 font-mono">{leave.endDate}</strong></span>
+                  <div className="text-[11px] text-muted bg-surface p-2 rounded border border-slate-300/80 dark:border-divider/80">
+                    <div className="flex items-center justify-between text-subtle mb-1">
+                      <span>Period: <strong className="text-secondary font-mono">{leave.startDate}</strong> to <strong className="text-secondary font-mono">{leave.endDate}</strong></span>
                     </div>
-                    <p className="italic text-slate-300 line-clamp-2">"{leave.reason}"</p>
+                    <p className="italic text-muted line-clamp-2">"{leave.reason}"</p>
                   </div>
 
                   {/* Financial & Salary Deduction Metrics */}
-                  <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-800/80 text-[11px]">
-                    <div className="p-2 bg-[#090d18] rounded border border-slate-800">
-                      <span className="text-[10px] text-slate-400 flex items-center gap-1">
+                  <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-300/80 dark:border-divider/80 text-[11px]">
+                    <div className="p-2 bg-[#090d18] rounded border border-divider">
+                      <span className="text-[10px] text-subtle flex items-center gap-1">
                         <Percent className="w-3 h-3 text-purple-400" />
                         Salary Cut %
                       </span>
@@ -555,8 +555,8 @@ export const LeaveCalendar: React.FC<LeaveCalendarProps> = ({
                       </span>
                     </div>
 
-                    <div className="p-2 bg-[#090d18] rounded border border-slate-800">
-                      <span className="text-[10px] text-slate-400 flex items-center gap-1">
+                    <div className="p-2 bg-[#090d18] rounded border border-divider">
+                      <span className="text-[10px] text-subtle flex items-center gap-1">
                         <IndianRupee className="w-3 h-3 text-emerald-400" />
                         Deduction Amount
                       </span>
@@ -570,7 +570,7 @@ export const LeaveCalendar: React.FC<LeaveCalendarProps> = ({
 
                   {/* Approver comments */}
                   {leave.adminComment && (
-                    <div className="text-[10px] text-slate-400 flex items-center gap-1.5">
+                    <div className="text-[10px] text-subtle flex items-center gap-1.5">
                       <Info className="w-3 h-3 text-purple-400 shrink-0" />
                       <span>Note: {leave.adminComment} {leave.approvedBy ? `(by ${leave.approvedBy})` : ''}</span>
                     </div>

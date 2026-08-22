@@ -57,20 +57,20 @@ export const LoginView: React.FC<LoginViewProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0a0c] flex flex-col justify-center items-center p-4 selection:bg-purple-900 selection:text-purple-200">
+    <div className="min-h-screen bg-background flex flex-col justify-center items-center p-4 selection:bg-purple-900 selection:text-purple-200">
       {/* Background subtle grid styling */}
       <div className="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:24px_24px] opacity-20 pointer-events-none" />
 
-      <div className="relative w-full max-w-md bg-[#0f172a] border border-slate-800 rounded-lg shadow-2xl p-6 sm:p-8 z-10">
+      <div className="relative w-full max-w-md bg-[#0f172a] border border-divider rounded-lg shadow-2xl p-6 sm:p-8 z-10">
         {/* Brand header */}
         <div className="flex flex-col items-center text-center mb-6">
-          <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-purple-700 to-indigo-600 flex items-center justify-center text-white mb-3 shadow-lg shadow-purple-900/30">
+          <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-purple-700 to-indigo-600 flex items-center justify-center text-primary-strong mb-3 shadow-lg shadow-purple-900/30">
             <Layers className="w-6 h-6" />
           </div>
-          <h1 className="text-xl font-bold tracking-tight text-white flex items-center gap-1.5">
+          <h1 className="text-xl font-bold tracking-tight text-primary-strong flex items-center gap-1.5">
             DAYFLOW <span className="text-xs px-2 py-0.5 rounded bg-purple-950/80 border border-purple-800 text-purple-300 font-mono">HRMS</span>
           </h1>
-          <p className="text-xs text-slate-400 mt-1">Enterprise Workforce & Payroll Management Portal</p>
+          <p className="text-xs text-subtle mt-1">Enterprise Workforce & Payroll Management Portal</p>
         </div>
 
         {/* Master Admin Credentials Information Card */}
@@ -79,13 +79,13 @@ export const LoginView: React.FC<LoginViewProps> = ({
             <KeyRound className="w-3.5 h-3.5 text-purple-400 shrink-0" />
             <span>Master Administrator Credentials</span>
           </div>
-          <div className="space-y-1.5 font-mono text-[11px] bg-black/40 p-2.5 rounded border border-slate-800">
-            <div className="flex justify-between items-center text-slate-300">
-              <span className="text-slate-400">Email:</span>
+          <div className="space-y-1.5 font-mono text-[11px] bg-black/40 p-2.5 rounded border border-divider">
+            <div className="flex justify-between items-center text-muted">
+              <span className="text-subtle">Email:</span>
               <span className="text-purple-300 font-semibold selection:bg-purple-700">admin@dayflow.com</span>
             </div>
-            <div className="flex justify-between items-center text-slate-300">
-              <span className="text-slate-400">Password:</span>
+            <div className="flex justify-between items-center text-muted">
+              <span className="text-subtle">Password:</span>
               <span className="text-purple-300 font-semibold selection:bg-purple-700">Admin@Dayflow2026</span>
             </div>
           </div>
@@ -122,7 +122,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <div className="flex items-center justify-between mb-1">
-              <label className="block text-xs font-medium text-slate-300" htmlFor="login-email">
+              <label className="block text-xs font-medium text-muted" htmlFor="login-email">
                 Corporate Email Address
               </label>
               <span className="text-[10px] text-purple-400 font-mono">@dayflow.com</span>
@@ -136,14 +136,14 @@ export const LoginView: React.FC<LoginViewProps> = ({
                 value={email}
                 onChange={e => setEmail(e.target.value)}
                 placeholder="e.g. admin@dayflow.com or your company email"
-                className="w-full bg-[#111827] border border-slate-700/80 rounded px-3 py-2 pl-9 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-purple-500 transition font-mono"
+                className="w-full bg-[#111827] border border-divider-strong/80 rounded px-3 py-2 pl-9 text-xs text-primary placeholder-slate-500 focus:outline-none focus:border-purple-500 transition font-mono"
               />
             </div>
           </div>
 
           <div>
             <div className="flex items-center justify-between mb-1">
-              <label className="text-xs font-medium text-slate-300" htmlFor="login-password">
+              <label className="text-xs font-medium text-muted" htmlFor="login-password">
                 Password
               </label>
             </div>
@@ -156,12 +156,12 @@ export const LoginView: React.FC<LoginViewProps> = ({
                 value={password}
                 onChange={e => setPassword(e.target.value)}
                 placeholder="••••••••••••"
-                className="w-full bg-[#111827] border border-slate-700/80 rounded px-3 py-2 pl-9 pr-9 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-purple-500 transition"
+                className="w-full bg-[#111827] border border-divider-strong/80 rounded px-3 py-2 pl-9 pr-9 text-xs text-primary placeholder-slate-500 focus:outline-none focus:border-purple-500 transition"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-2.5 text-slate-500 hover:text-slate-300 cursor-pointer"
+                className="absolute right-3 top-2.5 text-slate-500 hover:text-muted cursor-pointer"
                 title={showPassword ? 'Hide password' : 'Show password'}
               >
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -173,7 +173,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
             type="submit"
             id="btn-submit-login"
             disabled={loading}
-            className="w-full py-2.5 px-4 bg-purple-600 hover:bg-purple-500 active:bg-purple-700 text-white font-semibold text-xs rounded border border-purple-500/80 shadow-md transition flex items-center justify-center gap-1.5 cursor-pointer mt-2"
+            className="w-full py-2.5 px-4 bg-purple-600 hover:bg-purple-500 active:bg-purple-700 text-primary-strong font-semibold text-xs rounded border border-purple-500/80 shadow-md transition flex items-center justify-center gap-1.5 cursor-pointer mt-2"
           >
             {loading ? (
               <span className="inline-block animate-spin mr-1">◌</span>
@@ -185,14 +185,14 @@ export const LoginView: React.FC<LoginViewProps> = ({
         </form>
 
         {/* First-time Onboarding Callout */}
-        <div className="mt-5 pt-3.5 border-t border-slate-800 space-y-3">
+        <div className="mt-5 pt-3.5 border-t border-divider space-y-3">
           <div className="p-3 bg-purple-950/20 border border-purple-900/40 rounded-lg flex items-center justify-between gap-3">
             <div className="text-left">
               <div className="text-[11px] font-semibold text-purple-300 flex items-center gap-1">
                 <UserPlus className="w-3.5 h-3.5 text-purple-400" />
                 <span>New HR or Employee?</span>
               </div>
-              <p className="text-[10px] text-slate-400 mt-0.5">
+              <p className="text-[10px] text-subtle mt-0.5">
                 Set up your password with your company email
               </p>
             </div>

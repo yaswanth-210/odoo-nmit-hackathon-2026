@@ -51,7 +51,7 @@ export const AdminReports: React.FC = () => {
 
   if (loading || !analytics) {
     return (
-      <div className="p-8 text-center text-slate-400 text-xs">
+      <div className="p-8 text-center text-subtle text-xs">
         Generating HR analytics and workforce reports...
       </div>
     );
@@ -84,20 +84,20 @@ export const AdminReports: React.FC = () => {
   return (
     <div className="space-y-5">
       {/* Header */}
-      <div className="bg-[#111726] border border-slate-800 rounded-lg p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <div className="bg-[#111726] border border-divider rounded-lg p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-sm font-bold text-slate-100 uppercase tracking-wider flex items-center gap-2">
+          <h1 className="text-sm font-bold text-primary uppercase tracking-wider flex items-center gap-2">
             <TrendingUp className="w-4 h-4 text-purple-400" />
             Executive HR Intelligence & Reports (INR)
           </h1>
-          <p className="text-[11px] text-slate-400 mt-0.5">
+          <p className="text-[11px] text-subtle mt-0.5">
             Statistical breakdown of attendance compliance, time-off patterns, and department expenditures in Indian Rupees.
           </p>
         </div>
 
         <button
           onClick={handleExportCSV}
-          className="px-3 py-1.5 bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold rounded border border-purple-500 transition flex items-center gap-1.5 cursor-pointer shadow-xs"
+          className="px-3 py-1.5 bg-purple-600 hover:bg-purple-500 text-primary-strong text-xs font-semibold rounded border border-purple-500 transition flex items-center gap-1.5 cursor-pointer shadow-xs"
         >
           <Download className="w-3.5 h-3.5" />
           Export Executive CSV
@@ -143,11 +143,11 @@ export const AdminReports: React.FC = () => {
       {/* Row 1: Monthly Attendance Trends & Today's Breakdown */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         {/* Attendance Trend (2 Cols) */}
-        <div className="lg:col-span-2 bg-[#111726] border border-slate-800 rounded-lg p-5">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-800 mb-4">
+        <div className="lg:col-span-2 bg-[#111726] border border-divider rounded-lg p-5">
+          <div className="flex items-center justify-between pb-3 border-b border-divider mb-4">
             <div>
-              <h3 className="text-xs font-bold text-slate-200 uppercase tracking-wider">Attendance Compliance Trend</h3>
-              <p className="text-[11px] text-slate-400">Present vs. Absent & Leave days over the past 6 months.</p>
+              <h3 className="text-xs font-bold text-secondary uppercase tracking-wider">Attendance Compliance Trend</h3>
+              <p className="text-[11px] text-subtle">Present vs. Absent & Leave days over the past 6 months.</p>
             </div>
             <span className="text-[10px] font-mono text-purple-300 bg-purple-950/80 px-2 py-0.5 rounded border border-purple-800">
               6-Month Rolling
@@ -182,11 +182,11 @@ export const AdminReports: React.FC = () => {
         </div>
 
         {/* Today's Attendance Distribution Pie */}
-        <div className="bg-[#111726] border border-slate-800 rounded-lg p-5 flex flex-col justify-between">
+        <div className="bg-[#111726] border border-divider rounded-lg p-5 flex flex-col justify-between">
           <div>
-            <div className="pb-3 border-b border-slate-800 mb-2">
-              <h3 className="text-xs font-bold text-slate-200 uppercase tracking-wider">Attendance Distribution</h3>
-              <p className="text-[11px] text-slate-400">Real-time status breakdown.</p>
+            <div className="pb-3 border-b border-divider mb-2">
+              <h3 className="text-xs font-bold text-secondary uppercase tracking-wider">Attendance Distribution</h3>
+              <p className="text-[11px] text-subtle">Real-time status breakdown.</p>
             </div>
 
             <div className="h-52 w-full">
@@ -214,12 +214,12 @@ export const AdminReports: React.FC = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-2 text-[11px] pt-2 border-t border-slate-800">
+          <div className="grid grid-cols-2 gap-2 text-[11px] pt-2 border-t border-divider">
             {attendanceBreakdown.map((item: any, i: number) => (
               <div key={item.status} className="flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-xs shrink-0" style={{ backgroundColor: COLORS[i % COLORS.length] }} />
-                <span className="text-slate-300 truncate">{item.status}:</span>
-                <span className="font-mono font-bold text-slate-100">{item.count}</span>
+                <span className="text-muted truncate">{item.status}:</span>
+                <span className="font-mono font-bold text-primary">{item.count}</span>
               </div>
             ))}
           </div>
@@ -229,10 +229,10 @@ export const AdminReports: React.FC = () => {
       {/* Row 2: Department Headcount & Department Net Payroll */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         {/* Headcount by Department */}
-        <div className="bg-[#111726] border border-slate-800 rounded-lg p-5">
-          <div className="pb-3 border-b border-slate-800 mb-4">
-            <h3 className="text-xs font-bold text-slate-200 uppercase tracking-wider">Headcount by Department</h3>
-            <p className="text-[11px] text-slate-400">Distribution of workforce across business units.</p>
+        <div className="bg-[#111726] border border-divider rounded-lg p-5">
+          <div className="pb-3 border-b border-divider mb-4">
+            <h3 className="text-xs font-bold text-secondary uppercase tracking-wider">Headcount by Department</h3>
+            <p className="text-[11px] text-subtle">Distribution of workforce across business units.</p>
           </div>
 
           <div className="h-60 w-full">
@@ -251,10 +251,10 @@ export const AdminReports: React.FC = () => {
         </div>
 
         {/* Net Payroll Expenditure by Department */}
-        <div className="bg-[#111726] border border-slate-800 rounded-lg p-5">
-          <div className="pb-3 border-b border-slate-800 mb-4">
-            <h3 className="text-xs font-bold text-slate-200 uppercase tracking-wider">Department Net Payroll (Annual INR)</h3>
-            <p className="text-[11px] text-slate-400">Net salary investment per business department in Indian Rupees.</p>
+        <div className="bg-[#111726] border border-divider rounded-lg p-5">
+          <div className="pb-3 border-b border-divider mb-4">
+            <h3 className="text-xs font-bold text-secondary uppercase tracking-wider">Department Net Payroll (Annual INR)</h3>
+            <p className="text-[11px] text-subtle">Net salary investment per business department in Indian Rupees.</p>
           </div>
 
           <div className="h-60 w-full">

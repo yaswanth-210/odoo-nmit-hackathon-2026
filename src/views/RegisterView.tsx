@@ -109,29 +109,29 @@ export const RegisterView: React.FC<RegisterViewProps> = ({ onSwitchToLogin }) =
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0a0c] flex flex-col justify-center items-center p-4 selection:bg-purple-900 selection:text-purple-200">
+    <div className="min-h-screen bg-background flex flex-col justify-center items-center p-4 selection:bg-purple-900 selection:text-purple-200">
       {/* Subtle background decoration */}
       <div className="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:24px_24px] opacity-20 pointer-events-none" />
 
-      <div className="relative w-full max-w-lg bg-[#0f172a] border border-slate-800 rounded-lg shadow-2xl p-6 sm:p-8 z-10">
+      <div className="relative w-full max-w-lg bg-[#0f172a] border border-divider rounded-lg shadow-2xl p-6 sm:p-8 z-10">
         {/* Header */}
         <div className="flex items-center gap-3 mb-6">
           <button
             id="btn-back-to-login"
             onClick={() => onSwitchToLogin()}
-            className="p-1.5 rounded border border-slate-800 text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer"
+            className="p-1.5 rounded border border-divider text-subtle hover:text-primary-strong hover:bg-surface-raised transition cursor-pointer"
             title="Return to Login"
           >
             <ArrowLeft className="w-4 h-4" />
           </button>
           <div>
-            <h1 className="text-lg font-bold tracking-tight text-white flex items-center gap-2">
+            <h1 className="text-lg font-bold tracking-tight text-primary-strong flex items-center gap-2">
               <span>Employee & HR Onboarding</span>
               <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-950/80 border border-purple-800 text-purple-300">
                 Setup Credentials
               </span>
             </h1>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-subtle">
               Set your corporate password using the email provided by your Administrator or HR
             </p>
           </div>
@@ -164,9 +164,9 @@ export const RegisterView: React.FC<RegisterViewProps> = ({ onSwitchToLogin }) =
 
         {/* STEP 1: Enter & Verify Company Email */}
         <div className="space-y-4">
-          <div className="p-3.5 bg-slate-900/60 border border-slate-800 rounded-lg">
+          <div className="p-3.5 bg-background/60 border border-divider rounded-lg">
             <div className="flex items-center justify-between mb-2">
-              <label className="text-xs font-semibold text-slate-200 flex items-center gap-1.5" htmlFor="onboard-email">
+              <label className="text-xs font-semibold text-secondary flex items-center gap-1.5" htmlFor="onboard-email">
                 <Mail className="w-3.5 h-3.5 text-purple-400" />
                 Step 1: Provided Corporate Email
               </label>
@@ -185,7 +185,7 @@ export const RegisterView: React.FC<RegisterViewProps> = ({ onSwitchToLogin }) =
                     if (verifiedUser) setVerifiedUser(null);
                   }}
                   placeholder="e.g. priya.sharma@dayflow.com"
-                  className="w-full bg-[#111827] border border-slate-700/80 rounded px-3 py-2 text-xs text-slate-100 placeholder-slate-500 font-mono focus:outline-none focus:border-purple-500 disabled:opacity-70"
+                  className="w-full bg-[#111827] border border-divider-strong/80 rounded px-3 py-2 text-xs text-primary placeholder-slate-500 font-mono focus:outline-none focus:border-purple-500 disabled:opacity-70"
                 />
               </div>
               {!verifiedUser ? (
@@ -194,7 +194,7 @@ export const RegisterView: React.FC<RegisterViewProps> = ({ onSwitchToLogin }) =
                   id="btn-verify-email"
                   onClick={() => handleVerifyEmail()}
                   disabled={isVerifying || !email.trim()}
-                  className="px-3.5 py-2 bg-purple-600 hover:bg-purple-500 disabled:bg-purple-900/50 disabled:text-slate-500 text-white font-medium text-xs rounded border border-purple-500/80 shadow transition cursor-pointer shrink-0"
+                  className="px-3.5 py-2 bg-purple-600 hover:bg-purple-500 disabled:bg-purple-900/50 disabled:text-slate-500 text-primary-strong font-medium text-xs rounded border border-purple-500/80 shadow transition cursor-pointer shrink-0"
                 >
                   {isVerifying ? 'Verifying...' : 'Verify Email'}
                 </button>
@@ -207,13 +207,13 @@ export const RegisterView: React.FC<RegisterViewProps> = ({ onSwitchToLogin }) =
                     setPassword('');
                     setConfirmPassword('');
                   }}
-                  className="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs rounded border border-slate-700 transition cursor-pointer shrink-0"
+                  className="px-3 py-2 bg-surface-raised hover:bg-surface-elevated text-muted text-xs rounded border border-divider-strong transition cursor-pointer shrink-0"
                 >
                   Change
                 </button>
               )}
             </div>
-            <p className="text-[11px] text-slate-400 mt-1.5">
+            <p className="text-[11px] text-subtle mt-1.5">
               Enter the exact company email assigned to you when your account was created by Admin or HR.
             </p>
           </div>
@@ -239,20 +239,20 @@ export const RegisterView: React.FC<RegisterViewProps> = ({ onSwitchToLogin }) =
 
               <div className="grid grid-cols-2 gap-2 text-xs">
                 <div>
-                  <span className="text-[10px] text-slate-400 block">Full Name:</span>
-                  <span className="text-slate-100 font-medium">{verifiedUser.name}</span>
+                  <span className="text-[10px] text-subtle block">Full Name:</span>
+                  <span className="text-primary font-medium">{verifiedUser.name}</span>
                 </div>
                 <div>
-                  <span className="text-[10px] text-slate-400 block">Employee ID:</span>
+                  <span className="text-[10px] text-subtle block">Employee ID:</span>
                   <span className="text-purple-300 font-mono font-medium">{verifiedUser.employeeId}</span>
                 </div>
                 <div>
-                  <span className="text-[10px] text-slate-400 block">Department:</span>
-                  <span className="text-slate-200">{verifiedUser.department}</span>
+                  <span className="text-[10px] text-subtle block">Department:</span>
+                  <span className="text-secondary">{verifiedUser.department}</span>
                 </div>
                 <div>
-                  <span className="text-[10px] text-slate-400 block">Designation:</span>
-                  <span className="text-slate-200">{verifiedUser.designation}</span>
+                  <span className="text-[10px] text-subtle block">Designation:</span>
+                  <span className="text-secondary">{verifiedUser.designation}</span>
                 </div>
               </div>
             </div>
@@ -260,14 +260,14 @@ export const RegisterView: React.FC<RegisterViewProps> = ({ onSwitchToLogin }) =
 
           {/* STEP 2: PASSWORD CREATION FORM */}
           {verifiedUser && (
-            <form onSubmit={handleSetPassword} className="space-y-3.5 pt-1 border-t border-slate-800">
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-200">
+            <form onSubmit={handleSetPassword} className="space-y-3.5 pt-1 border-t border-divider">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-secondary">
                 <KeyRound className="w-3.5 h-3.5 text-purple-400" />
                 <span>Step 2: Create Your New Password</span>
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1" htmlFor="new-onboard-password">
+                <label className="block text-xs font-medium text-muted mb-1" htmlFor="new-onboard-password">
                   New Password
                 </label>
                 <div className="relative">
@@ -279,12 +279,12 @@ export const RegisterView: React.FC<RegisterViewProps> = ({ onSwitchToLogin }) =
                     value={password}
                     onChange={e => setPassword(e.target.value)}
                     placeholder="Enter at least 5 characters"
-                    className="w-full bg-[#111827] border border-slate-700/80 rounded px-3 py-2 pl-8 pr-9 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-purple-500 transition"
+                    className="w-full bg-[#111827] border border-divider-strong/80 rounded px-3 py-2 pl-8 pr-9 text-xs text-primary placeholder-slate-500 focus:outline-none focus:border-purple-500 transition"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-2.5 text-slate-500 hover:text-slate-300 cursor-pointer"
+                    className="absolute right-3 top-2.5 text-slate-500 hover:text-muted cursor-pointer"
                   >
                     {showPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                   </button>
@@ -292,7 +292,7 @@ export const RegisterView: React.FC<RegisterViewProps> = ({ onSwitchToLogin }) =
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1" htmlFor="confirm-onboard-password">
+                <label className="block text-xs font-medium text-muted mb-1" htmlFor="confirm-onboard-password">
                   Confirm Password
                 </label>
                 <div className="relative">
@@ -304,19 +304,19 @@ export const RegisterView: React.FC<RegisterViewProps> = ({ onSwitchToLogin }) =
                     value={confirmPassword}
                     onChange={e => setConfirmPassword(e.target.value)}
                     placeholder="Re-type your password"
-                    className="w-full bg-[#111827] border border-slate-700/80 rounded px-3 py-2 pl-8 pr-9 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-purple-500 transition"
+                    className="w-full bg-[#111827] border border-divider-strong/80 rounded px-3 py-2 pl-8 pr-9 text-xs text-primary placeholder-slate-500 focus:outline-none focus:border-purple-500 transition"
                   />
                   <button
                     type="button"
                     onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                    className="absolute right-3 top-2.5 text-slate-500 hover:text-slate-300 cursor-pointer"
+                    className="absolute right-3 top-2.5 text-slate-500 hover:text-muted cursor-pointer"
                   >
                     {showConfirmPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                   </button>
                 </div>
               </div>
 
-              <div className="p-2.5 bg-slate-900/60 border border-slate-800 rounded text-[11px] text-slate-400">
+              <div className="p-2.5 bg-background/60 border border-divider rounded text-[11px] text-subtle">
                 <span className="text-purple-300 font-medium">Security Policy:</span> Once set, your password will be required alongside your company email to sign into Dayflow HRMS.
               </div>
 
@@ -324,7 +324,7 @@ export const RegisterView: React.FC<RegisterViewProps> = ({ onSwitchToLogin }) =
                 type="submit"
                 id="btn-submit-set-password"
                 disabled={loading || !!success}
-                className="w-full py-2.5 px-4 bg-purple-600 hover:bg-purple-500 active:bg-purple-700 text-white font-semibold text-xs rounded border border-purple-500/80 shadow-md transition flex items-center justify-center gap-1.5 cursor-pointer mt-2"
+                className="w-full py-2.5 px-4 bg-purple-600 hover:bg-purple-500 active:bg-purple-700 text-primary-strong font-semibold text-xs rounded border border-purple-500/80 shadow-md transition flex items-center justify-center gap-1.5 cursor-pointer mt-2"
               >
                 {loading ? (
                   <span className="inline-block animate-spin mr-1">◌</span>
@@ -338,7 +338,7 @@ export const RegisterView: React.FC<RegisterViewProps> = ({ onSwitchToLogin }) =
         </div>
 
         {/* Footer */}
-        <div className="mt-5 pt-3.5 border-t border-slate-800 text-center text-xs text-slate-400 flex items-center justify-between">
+        <div className="mt-5 pt-3.5 border-t border-divider text-center text-xs text-subtle flex items-center justify-between">
           <span className="text-[11px] text-slate-500">Already configured your password?</span>
           <button
             id="btn-switch-login-footer"

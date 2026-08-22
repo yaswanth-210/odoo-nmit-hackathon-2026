@@ -1,1 +1,126 @@
 @import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+    --color-background: var(--bg-background);
+    --color-surface: var(--bg-surface);
+    --color-surface-raised: var(--bg-surface-raised);
+    --color-surface-elevated: var(--bg-surface-elevated);
+
+    --color-primary: var(--text-primary);
+    --color-primary-strong: var(--text-primary-strong);
+    --color-secondary: var(--text-secondary);
+    --color-muted: var(--text-muted);
+    --color-subtle: var(--text-subtle);
+
+    --color-divider: var(--border-divider);
+    --color-divider-strong: var(--border-divider-strong);
+
+    /* Modern typography */
+    --font-sans: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+/* 
+ * AESTHETIC THEME VARIABLES 
+ * ----------------------------
+ * Light Theme (Default)
+ */
+:root {
+    --bg-background: #f8fafc;
+    --bg-surface: #ffffff;
+    --bg-surface-raised: #f1f5f9;
+    --bg-surface-elevated: #e2e8f0;
+
+    --text-primary-strong: #020617;
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #475569;
+    --text-subtle: #64748b;
+
+    --border-divider: #e2e8f0;
+    --border-divider-strong: #cbd5e1;
+}
+
+/* 
+ * Dark Theme
+ * Incorporates a premium, deep "midnight" palette
+ */
+:root.dark {
+    --bg-background: #040406;
+    --bg-surface: #0a0a0c;
+    --bg-surface-raised: #0f0f13;
+    --bg-surface-elevated: #16161a;
+
+    --text-primary-strong: #ffffff;
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --text-subtle: #64748b;
+
+    --border-divider: rgba(255, 255, 255, 0.05);
+    --border-divider-strong: rgba(255, 255, 255, 0.1);
+}
+
+/* 
+ * GLOBAL BASE & AESTHETIC TWEAKS
+ */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--color-background);
+    color: var(--color-primary);
+    transition: background-color 0.4s ease, color 0.4s ease;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Glassmorphism Classes for use in UI */
+.glass {
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.dark .glass {
+    background: rgba(20, 20, 25, 0.4);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Universal Button / Card Micro-interactions */
+button,
+a {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+button:hover {
+    transform: translateY(-1px);
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+/* Scrollbar beautification */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-divider-strong);
+    border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+}

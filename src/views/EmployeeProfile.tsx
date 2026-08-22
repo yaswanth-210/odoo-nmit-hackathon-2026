@@ -111,7 +111,7 @@ export const EmployeeProfile: React.FC = () => {
   return (
     <div className="space-y-5">
       {/* Top Banner with Profile Card */}
-      <div className="bg-[#111726] border border-slate-800 rounded-lg p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="bg-[#111726] border border-divider rounded-lg p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="flex items-center gap-4">
           <div className="relative">
             <img
@@ -122,15 +122,15 @@ export const EmployeeProfile: React.FC = () => {
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-lg font-bold text-slate-100">{employee.personalDetails.fullName}</h1>
+              <h1 className="text-lg font-bold text-primary">{employee.personalDetails.fullName}</h1>
               <span className="px-2 py-0.5 text-xs font-mono font-medium bg-purple-950/80 border border-purple-800 text-purple-300 rounded">
                 {employee.employeeId}
               </span>
             </div>
-            <p className="text-xs text-slate-300 font-medium mt-0.5">
+            <p className="text-xs text-muted font-medium mt-0.5">
               {employee.jobDetails.designation} &bull; {employee.jobDetails.department}
             </p>
-            <p className="text-[11px] text-slate-400 mt-1 flex items-center gap-2">
+            <p className="text-[11px] text-subtle mt-1 flex items-center gap-2">
               <Mail className="w-3 h-3 text-slate-500" /> {employee.personalDetails.email}
               <span>&bull;</span>
               <Phone className="w-3 h-3 text-slate-500" /> {employee.personalDetails.phone}
@@ -144,13 +144,13 @@ export const EmployeeProfile: React.FC = () => {
       </div>
 
       {/* Tabs */}
-      <div className="border-b border-slate-800 flex items-center gap-2 bg-[#0c1220] p-1.5 rounded-t-lg">
+      <div className="border-b border-divider flex items-center gap-2 bg-[#0c1220] p-1.5 rounded-t-lg">
         <button
           onClick={() => setActiveTab('personal')}
           className={`px-3 py-1.5 text-xs font-medium rounded transition flex items-center gap-1.5 cursor-pointer ${
             activeTab === 'personal'
               ? 'bg-purple-950/80 text-purple-300 border border-purple-800'
-              : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
+              : 'text-subtle hover:text-secondary hover:bg-surface-raised/60'
           }`}
         >
           <User className="w-3.5 h-3.5" />
@@ -162,7 +162,7 @@ export const EmployeeProfile: React.FC = () => {
           className={`px-3 py-1.5 text-xs font-medium rounded transition flex items-center gap-1.5 cursor-pointer ${
             activeTab === 'job'
               ? 'bg-purple-950/80 text-purple-300 border border-purple-800'
-              : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
+              : 'text-subtle hover:text-secondary hover:bg-surface-raised/60'
           }`}
         >
           <Briefcase className="w-3.5 h-3.5" />
@@ -174,7 +174,7 @@ export const EmployeeProfile: React.FC = () => {
           className={`px-3 py-1.5 text-xs font-medium rounded transition flex items-center gap-1.5 cursor-pointer ${
             activeTab === 'salary'
               ? 'bg-purple-950/80 text-purple-300 border border-purple-800'
-              : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
+              : 'text-subtle hover:text-secondary hover:bg-surface-raised/60'
           }`}
         >
           <CreditCard className="w-3.5 h-3.5" />
@@ -186,7 +186,7 @@ export const EmployeeProfile: React.FC = () => {
           className={`px-3 py-1.5 text-xs font-medium rounded transition flex items-center gap-1.5 cursor-pointer ${
             activeTab === 'documents'
               ? 'bg-purple-950/80 text-purple-300 border border-purple-800'
-              : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
+              : 'text-subtle hover:text-secondary hover:bg-surface-raised/60'
           }`}
         >
           <FileText className="w-3.5 h-3.5" />
@@ -209,20 +209,20 @@ export const EmployeeProfile: React.FC = () => {
       )}
 
       {/* Tab Content */}
-      <div className="bg-[#111726] border border-slate-800 rounded-b-lg p-5">
+      <div className="bg-[#111726] border border-divider rounded-b-lg p-5">
         {/* PERSONAL DETAILS TAB */}
         {activeTab === 'personal' && (
           <form onSubmit={handleSavePersonal} className="space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+            <div className="flex items-center justify-between pb-3 border-b border-divider">
               <div>
-                <h3 className="text-xs font-bold text-slate-200 uppercase tracking-wider">Personal Information</h3>
-                <p className="text-[11px] text-slate-400">Employees can update contact phone, address, and profile photo.</p>
+                <h3 className="text-xs font-bold text-secondary uppercase tracking-wider">Personal Information</h3>
+                <p className="text-[11px] text-subtle">Employees can update contact phone, address, and profile photo.</p>
               </div>
               <button
                 type="submit"
                 id="btn-save-personal-profile"
                 disabled={saving}
-                className="px-3.5 py-1.5 bg-purple-600 hover:bg-purple-500 text-white text-xs font-medium rounded border border-purple-500 transition flex items-center gap-1.5 cursor-pointer"
+                className="px-3.5 py-1.5 bg-purple-600 hover:bg-purple-500 text-primary-strong text-xs font-medium rounded border border-purple-500 transition flex items-center gap-1.5 cursor-pointer"
               >
                 <Save className="w-3.5 h-3.5" />
                 {saving ? 'Saving...' : 'Save Changes'}
@@ -231,19 +231,19 @@ export const EmployeeProfile: React.FC = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
               <div>
-                <label className="block text-slate-400 mb-1">Full Legal Name</label>
+                <label className="block text-subtle mb-1">Full Legal Name</label>
                 <input
                   type="text"
                   disabled
                   value={employee.personalDetails.fullName}
-                  className="w-full bg-[#0a0f1c] border border-slate-800 rounded px-3 py-2 text-slate-300 cursor-not-allowed opacity-80"
+                  className="w-full bg-surface border border-divider rounded px-3 py-2 text-muted cursor-not-allowed opacity-80"
                 />
                 <span className="text-[10px] text-slate-500">Legal name modifications must be requested through HR.</span>
               </div>
 
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="block text-slate-400">Corporate Email (Firebase Synced)</label>
+                  <label className="block text-subtle">Corporate Email (Firebase Synced)</label>
                   {user?.emailVerified ? (
                     <span className="flex items-center gap-1 text-[10px] font-semibold text-emerald-400 bg-emerald-950/80 px-1.5 py-0.5 rounded border border-emerald-800">
                       <CheckCircle2 className="w-3 h-3" />
@@ -264,59 +264,59 @@ export const EmployeeProfile: React.FC = () => {
                   type="email"
                   disabled
                   value={employee.personalDetails.email}
-                  className="w-full bg-[#0a0f1c] border border-slate-800 rounded px-3 py-2 text-slate-300 cursor-not-allowed opacity-80"
+                  className="w-full bg-surface border border-divider rounded px-3 py-2 text-muted cursor-not-allowed opacity-80"
                 />
               </div>
 
               <div>
-                <label className="block text-slate-300 font-medium mb-1">Phone Number (Editable)</label>
+                <label className="block text-muted font-medium mb-1">Phone Number (Editable)</label>
                 <input
                   type="text"
                   value={phone}
                   onChange={e => setPhone(e.target.value)}
-                  className="w-full bg-[#0d1322] border border-slate-700 rounded px-3 py-2 text-slate-100 focus:outline-none focus:border-purple-500"
+                  className="w-full bg-[#0d1322] border border-divider-strong rounded px-3 py-2 text-primary focus:outline-none focus:border-purple-500"
                 />
               </div>
 
               <div>
-                <label className="block text-slate-300 font-medium mb-1">Emergency Contact (Editable)</label>
+                <label className="block text-muted font-medium mb-1">Emergency Contact (Editable)</label>
                 <input
                   type="text"
                   value={emergencyContact}
                   onChange={e => setEmergencyContact(e.target.value)}
                   placeholder="Name (+91 98765 43210)"
-                  className="w-full bg-[#0d1322] border border-slate-700 rounded px-3 py-2 text-slate-100 focus:outline-none focus:border-purple-500"
+                  className="w-full bg-[#0d1322] border border-divider-strong rounded px-3 py-2 text-primary focus:outline-none focus:border-purple-500"
                 />
               </div>
 
               <div className="md:col-span-2">
-                <label className="block text-slate-300 font-medium mb-1">Residential Address (Editable)</label>
+                <label className="block text-muted font-medium mb-1">Residential Address (Editable)</label>
                 <input
                   type="text"
                   value={address}
                   onChange={e => setAddress(e.target.value)}
-                  className="w-full bg-[#0d1322] border border-slate-700 rounded px-3 py-2 text-slate-100 focus:outline-none focus:border-purple-500"
+                  className="w-full bg-[#0d1322] border border-divider-strong rounded px-3 py-2 text-primary focus:outline-none focus:border-purple-500"
                 />
               </div>
 
               <div>
-                <label className="block text-slate-400 mb-1">Date of Birth</label>
+                <label className="block text-subtle mb-1">Date of Birth</label>
                 <input
                   type="text"
                   disabled
                   value={employee.personalDetails.dateOfBirth}
-                  className="w-full bg-[#0a0f1c] border border-slate-800 rounded px-3 py-2 text-slate-300 cursor-not-allowed opacity-80"
+                  className="w-full bg-surface border border-divider rounded px-3 py-2 text-muted cursor-not-allowed opacity-80"
                 />
               </div>
 
               <div>
-                <label className="block text-slate-300 font-medium mb-1">Avatar Image URL (Editable)</label>
+                <label className="block text-muted font-medium mb-1">Avatar Image URL (Editable)</label>
                 <input
                   type="text"
                   value={profilePicture}
                   onChange={e => setProfilePicture(e.target.value)}
                   placeholder="https://..."
-                  className="w-full bg-[#0d1322] border border-slate-700 rounded px-3 py-2 text-slate-100 focus:outline-none focus:border-purple-500"
+                  className="w-full bg-[#0d1322] border border-divider-strong rounded px-3 py-2 text-primary focus:outline-none focus:border-purple-500"
                 />
               </div>
             </div>
@@ -326,54 +326,54 @@ export const EmployeeProfile: React.FC = () => {
         {/* JOB INFORMATION TAB */}
         {activeTab === 'job' && (
           <div className="space-y-4">
-            <div className="pb-3 border-b border-slate-800">
-              <h3 className="text-xs font-bold text-slate-200 uppercase tracking-wider">Job & Organization Profile</h3>
-              <p className="text-[11px] text-slate-400">Positioning, department assignments, and workplace policy data.</p>
+            <div className="pb-3 border-b border-divider">
+              <h3 className="text-xs font-bold text-secondary uppercase tracking-wider">Job & Organization Profile</h3>
+              <p className="text-[11px] text-subtle">Positioning, department assignments, and workplace policy data.</p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-              <div className="p-3 bg-[#0a0f1c] border border-slate-800 rounded">
+              <div className="p-3 bg-surface border border-divider rounded">
                 <span className="text-[10px] text-slate-500 uppercase tracking-wider block">Department</span>
-                <span className="text-sm font-semibold text-slate-200 mt-1 block">{employee.jobDetails.department}</span>
+                <span className="text-sm font-semibold text-secondary mt-1 block">{employee.jobDetails.department}</span>
               </div>
 
-              <div className="p-3 bg-[#0a0f1c] border border-slate-800 rounded">
+              <div className="p-3 bg-surface border border-divider rounded">
                 <span className="text-[10px] text-slate-500 uppercase tracking-wider block">Designation</span>
-                <span className="text-sm font-semibold text-slate-200 mt-1 block">{employee.jobDetails.designation}</span>
+                <span className="text-sm font-semibold text-secondary mt-1 block">{employee.jobDetails.designation}</span>
               </div>
 
-              <div className="p-3 bg-[#0a0f1c] border border-slate-800 rounded">
+              <div className="p-3 bg-surface border border-divider rounded">
                 <span className="text-[10px] text-slate-500 uppercase tracking-wider block">Employment Type</span>
-                <span className="text-sm font-semibold text-slate-200 mt-1 block">{employee.jobDetails.employmentType}</span>
+                <span className="text-sm font-semibold text-secondary mt-1 block">{employee.jobDetails.employmentType}</span>
               </div>
 
-              <div className="p-3 bg-[#0a0f1c] border border-slate-800 rounded">
+              <div className="p-3 bg-surface border border-divider rounded">
                 <span className="text-[10px] text-slate-500 uppercase tracking-wider block">Reporting Manager</span>
-                <span className="text-sm font-semibold text-slate-200 mt-1 block">{employee.jobDetails.reportingManager}</span>
+                <span className="text-sm font-semibold text-secondary mt-1 block">{employee.jobDetails.reportingManager}</span>
               </div>
 
-              <div className="p-3 bg-[#0a0f1c] border border-slate-800 rounded">
+              <div className="p-3 bg-surface border border-divider rounded">
                 <span className="text-[10px] text-slate-500 uppercase tracking-wider block">Date of Joining</span>
-                <span className="text-sm font-semibold text-slate-200 mt-1 block">{employee.jobDetails.joiningDate}</span>
+                <span className="text-sm font-semibold text-secondary mt-1 block">{employee.jobDetails.joiningDate}</span>
               </div>
 
-              <div className="p-3 bg-[#0a0f1c] border border-slate-800 rounded">
+              <div className="p-3 bg-surface border border-divider rounded">
                 <span className="text-[10px] text-slate-500 uppercase tracking-wider block">Work Location</span>
-                <span className="text-sm font-semibold text-slate-200 mt-1 block">{employee.jobDetails.workLocation || 'Bengaluru HQ'}</span>
+                <span className="text-sm font-semibold text-secondary mt-1 block">{employee.jobDetails.workLocation || 'Bengaluru HQ'}</span>
               </div>
 
-              <div className="p-3 bg-[#0a0f1c] border border-slate-800 rounded md:col-span-3">
+              <div className="p-3 bg-surface border border-divider rounded md:col-span-3">
                 <span className="text-[10px] text-slate-500 uppercase tracking-wider block">Assigned Work Shift</span>
-                <span className="text-sm font-semibold text-slate-200 mt-1 block">{employee.jobDetails.shift || 'General Shift (09:00 - 18:00 IST)'}</span>
+                <span className="text-sm font-semibold text-secondary mt-1 block">{employee.jobDetails.shift || 'General Shift (09:00 - 18:00 IST)'}</span>
               </div>
             </div>
 
             {/* Management & Administration Hierarchy */}
-            <div className="mt-4 p-4 bg-[#0a0f1c] border border-purple-900/50 rounded-lg space-y-3">
-              <div className="flex items-center justify-between pb-2 border-b border-slate-800">
+            <div className="mt-4 p-4 bg-surface border border-purple-900/50 rounded-lg space-y-3">
+              <div className="flex items-center justify-between pb-2 border-b border-divider">
                 <div className="flex items-center gap-2">
                   <User className="w-4 h-4 text-purple-400" />
-                  <h4 className="text-xs font-bold text-slate-200 uppercase tracking-wider">
+                  <h4 className="text-xs font-bold text-secondary uppercase tracking-wider">
                     Supervisory Management & HR Authority
                   </h4>
                 </div>
@@ -384,15 +384,15 @@ export const EmployeeProfile: React.FC = () => {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                 {/* Managing HR specialist */}
-                <div className="p-3 bg-[#0d1322] border border-slate-800 rounded flex flex-col justify-between gap-1">
-                  <span className="text-[10px] text-slate-400 uppercase tracking-wider block">
+                <div className="p-3 bg-[#0d1322] border border-divider rounded flex flex-col justify-between gap-1">
+                  <span className="text-[10px] text-subtle uppercase tracking-wider block">
                     Managing Human Resources Personnel
                   </span>
                   <div className="mt-1">
                     <span className="text-sm font-bold text-purple-300 block">
                       {employee.managedBy?.name || 'HR Operations Manager (Sneha Patel)'}
                     </span>
-                    <span className="text-[11px] text-slate-400 font-mono">
+                    <span className="text-[11px] text-subtle font-mono">
                       {employee.managedBy?.email || 'hr@company.com'}
                     </span>
                   </div>
@@ -402,15 +402,15 @@ export const EmployeeProfile: React.FC = () => {
                 </div>
 
                 {/* Provisioned by / Administrator */}
-                <div className="p-3 bg-[#0d1322] border border-slate-800 rounded flex flex-col justify-between gap-1">
-                  <span className="text-[10px] text-slate-400 uppercase tracking-wider block">
+                <div className="p-3 bg-[#0d1322] border border-divider rounded flex flex-col justify-between gap-1">
+                  <span className="text-[10px] text-subtle uppercase tracking-wider block">
                     Onboarded & Authorized By
                   </span>
                   <div className="mt-1">
-                    <span className="text-sm font-bold text-slate-200 block">
+                    <span className="text-sm font-bold text-secondary block">
                       {employee.createdBy?.name || 'System Executive Administrator'}
                     </span>
-                    <span className="text-[11px] text-slate-400 font-mono">
+                    <span className="text-[11px] text-subtle font-mono">
                       {employee.createdBy?.email || 'admin@dayflow.internal'}
                     </span>
                   </div>
@@ -426,55 +426,55 @@ export const EmployeeProfile: React.FC = () => {
         {/* SALARY INFORMATION TAB (READ-ONLY FOR EMPLOYEE) */}
         {activeTab === 'salary' && (
           <div className="space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+            <div className="flex items-center justify-between pb-3 border-b border-divider">
               <div>
-                <h3 className="text-xs font-bold text-slate-200 uppercase tracking-wider flex items-center gap-1.5">
+                <h3 className="text-xs font-bold text-secondary uppercase tracking-wider flex items-center gap-1.5">
                   <Lock className="w-3.5 h-3.5 text-amber-400" />
                   Salary & Remuneration (Read-Only – INR)
                 </h3>
-                <p className="text-[11px] text-slate-400">Employees cannot modify compensation details. Maintained by HR / Finance.</p>
+                <p className="text-[11px] text-subtle">Employees cannot modify compensation details. Maintained by HR / Finance.</p>
               </div>
-              <span className="px-2 py-0.5 text-[10px] bg-slate-800 border border-slate-700 text-slate-400 rounded">
+              <span className="px-2 py-0.5 text-[10px] bg-surface-raised border border-divider-strong text-subtle rounded">
                 Currency: INR (₹)
               </span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-              <div className="p-4 bg-[#0a0f1c] border border-slate-800 rounded space-y-3">
-                <h4 className="text-xs font-semibold text-purple-300 border-b border-slate-800 pb-1">Earnings Component</h4>
-                <div className="flex justify-between text-slate-300">
+              <div className="p-4 bg-surface border border-divider rounded space-y-3">
+                <h4 className="text-xs font-semibold text-purple-300 border-b border-divider pb-1">Earnings Component</h4>
+                <div className="flex justify-between text-muted">
                   <span>Basic Annual Salary</span>
-                  <span className="font-mono text-slate-100 font-semibold">{formatINR(employee.salaryDetails.basicSalary)}</span>
+                  <span className="font-mono text-primary font-semibold">{formatINR(employee.salaryDetails.basicSalary)}</span>
                 </div>
-                <div className="flex justify-between text-slate-300">
+                <div className="flex justify-between text-muted">
                   <span>House Rent Allowance (HRA)</span>
-                  <span className="font-mono text-slate-100 font-semibold">{formatINR(employee.salaryDetails.hra)}</span>
+                  <span className="font-mono text-primary font-semibold">{formatINR(employee.salaryDetails.hra)}</span>
                 </div>
-                <div className="flex justify-between text-slate-300">
+                <div className="flex justify-between text-muted">
                   <span>Special & Flex Allowances</span>
-                  <span className="font-mono text-slate-100 font-semibold">{formatINR(employee.salaryDetails.allowances)}</span>
+                  <span className="font-mono text-primary font-semibold">{formatINR(employee.salaryDetails.allowances)}</span>
                 </div>
-                <div className="pt-2 border-t border-slate-800 flex justify-between font-bold text-slate-100">
+                <div className="pt-2 border-t border-divider flex justify-between font-bold text-primary">
                   <span>Annual Gross CTC</span>
                   <span className="font-mono text-purple-400">{formatINR(employee.salaryDetails.grossSalary)}</span>
                 </div>
               </div>
 
-              <div className="p-4 bg-[#0a0f1c] border border-slate-800 rounded space-y-3">
-                <h4 className="text-xs font-semibold text-amber-300 border-b border-slate-800 pb-1">Deductions & Net Pay</h4>
-                <div className="flex justify-between text-slate-300">
+              <div className="p-4 bg-surface border border-divider rounded space-y-3">
+                <h4 className="text-xs font-semibold text-amber-300 border-b border-divider pb-1">Deductions & Net Pay</h4>
+                <div className="flex justify-between text-muted">
                   <span>Statutory TDS & EPF Deductions</span>
-                  <span className="font-mono text-slate-100 font-semibold">{formatINR(employee.salaryDetails.deductions)}</span>
+                  <span className="font-mono text-primary font-semibold">{formatINR(employee.salaryDetails.deductions)}</span>
                 </div>
-                <div className="flex justify-between text-slate-300">
+                <div className="flex justify-between text-muted">
                   <span>Bank Account Number</span>
-                  <span className="font-mono text-slate-300">{employee.salaryDetails.bankAccountNumber || '•••• •••• •••• 1000'}</span>
+                  <span className="font-mono text-muted">{employee.salaryDetails.bankAccountNumber || '•••• •••• •••• 1000'}</span>
                 </div>
-                <div className="flex justify-between text-slate-300">
+                <div className="flex justify-between text-muted">
                   <span>Disbursement Mode</span>
-                  <span className="text-slate-300">{employee.salaryDetails.paymentMethod || 'Direct Bank Transfer (NEFT/RTGS)'}</span>
+                  <span className="text-muted">{employee.salaryDetails.paymentMethod || 'Direct Bank Transfer (NEFT/RTGS)'}</span>
                 </div>
-                <div className="pt-2 border-t border-slate-800 flex justify-between font-bold text-slate-100">
+                <div className="pt-2 border-t border-divider flex justify-between font-bold text-primary">
                   <span>Annual Net Disbursed</span>
                   <span className="font-mono text-emerald-400">{formatINR(employee.salaryDetails.netSalary)}</span>
                 </div>
@@ -486,33 +486,33 @@ export const EmployeeProfile: React.FC = () => {
         {/* DOCUMENTS TAB */}
         {activeTab === 'documents' && (
           <div className="space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+            <div className="flex items-center justify-between pb-3 border-b border-divider">
               <div>
-                <h3 className="text-xs font-bold text-slate-200 uppercase tracking-wider">Uploaded HR Documents</h3>
-                <p className="text-[11px] text-slate-400">Verified identification, contracts, certifications, and agreements.</p>
+                <h3 className="text-xs font-bold text-secondary uppercase tracking-wider">Uploaded HR Documents</h3>
+                <p className="text-[11px] text-subtle">Verified identification, contracts, certifications, and agreements.</p>
               </div>
             </div>
 
             {/* Document Upload Form */}
-            <form onSubmit={handleAddDocument} className="p-3.5 bg-[#0a0f1c] border border-slate-800 rounded flex flex-col sm:flex-row items-center gap-3">
+            <form onSubmit={handleAddDocument} className="p-3.5 bg-surface border border-divider rounded flex flex-col sm:flex-row items-center gap-3">
               <div className="w-full sm:w-1/2">
-                <label className="block text-[10px] text-slate-400 uppercase mb-1">Document Name / Title</label>
+                <label className="block text-[10px] text-subtle uppercase mb-1">Document Name / Title</label>
                 <input
                   type="text"
                   required
                   value={newDocName}
                   onChange={e => setNewDocName(e.target.value)}
                   placeholder="e.g. Identity_Proof_PAN_Aadhaar.pdf"
-                  className="w-full bg-[#111827] border border-slate-700 rounded px-2.5 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-purple-500"
+                  className="w-full bg-[#111827] border border-divider-strong rounded px-2.5 py-1.5 text-xs text-primary focus:outline-none focus:border-purple-500"
                 />
               </div>
 
               <div className="w-full sm:w-1/3">
-                <label className="block text-[10px] text-slate-400 uppercase mb-1">Document Category</label>
+                <label className="block text-[10px] text-subtle uppercase mb-1">Document Category</label>
                 <select
                   value={newDocType}
                   onChange={e => setNewDocType(e.target.value)}
-                  className="w-full bg-[#111827] border border-slate-700 rounded px-2.5 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-purple-500"
+                  className="w-full bg-[#111827] border border-divider-strong rounded px-2.5 py-1.5 text-xs text-primary focus:outline-none focus:border-purple-500"
                 >
                   <option value="Certification">Certification</option>
                   <option value="ID Proof">ID Proof</option>
@@ -525,7 +525,7 @@ export const EmployeeProfile: React.FC = () => {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="w-full px-3.5 py-1.5 bg-purple-600 hover:bg-purple-500 text-white text-xs font-medium rounded border border-purple-500 transition flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="w-full px-3.5 py-1.5 bg-purple-600 hover:bg-purple-500 text-primary-strong text-xs font-medium rounded border border-purple-500 transition flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <Upload className="w-3.5 h-3.5" />
                   {saving ? 'Uploading...' : 'Upload Doc'}
@@ -534,19 +534,19 @@ export const EmployeeProfile: React.FC = () => {
             </form>
 
             {/* Document list */}
-            <div className="divide-y divide-slate-800 border border-slate-800 rounded overflow-hidden">
+            <div className="divide-y divide-slate-800 border border-divider rounded overflow-hidden">
               {employee.documents?.length === 0 ? (
                 <p className="p-4 text-center text-slate-500 text-xs">No documents uploaded yet.</p>
               ) : (
                 employee.documents?.map(doc => (
-                  <div key={doc.id} className="p-3 flex items-center justify-between hover:bg-slate-800/30 text-xs">
+                  <div key={doc.id} className="p-3 flex items-center justify-between hover:bg-surface-raised/30 text-xs">
                     <div className="flex items-center gap-3">
-                      <div className="p-2 bg-slate-800/80 border border-slate-700 rounded text-purple-400">
+                      <div className="p-2 bg-surface-raised/80 border border-divider-strong rounded text-purple-400">
                         <FileText className="w-4 h-4" />
                       </div>
                       <div>
-                        <span className="font-semibold text-slate-200 block">{doc.name}</span>
-                        <span className="text-[10px] text-slate-400">
+                        <span className="font-semibold text-secondary block">{doc.name}</span>
+                        <span className="text-[10px] text-subtle">
                           {doc.type} &bull; Uploaded {doc.uploadDate} &bull; {doc.size}
                         </span>
                       </div>
