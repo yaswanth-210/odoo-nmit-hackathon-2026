@@ -1,0 +1,6 @@
+{
+  "name": "Dayflow - Human Resource Management System",
+  "description": "A comprehensive corporate HRMS web application with employee self-service, admin/HR management, attendance tracking, leave approval workflows, payroll, and analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

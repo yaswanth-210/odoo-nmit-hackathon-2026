@@ -1,0 +1,110 @@
+{
+  "entities": {
+    "user_credentials": {
+      "title": "User Credentials & Auth Database",
+      "description": "Primary identity & credential database storing user auth profiles, encrypted tokens, roles, and linked employee IDs",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique user ID" },
+        "email": { "type": "string", "format": "email", "description": "User email address for login" },
+        "name": { "type": "string", "description": "Full name of the user" },
+        "role": { "type": "string", "enum": ["ADMIN", "HR", "EMPLOYEE"], "description": "User access role" },
+        "employeeId": { "type": "string", "description": "Associated employee code" },
+        "status": { "type": "string", "enum": ["Active", "Pending_Verification", "Suspended"], "description": "Account status" },
+        "isEmailVerified": { "type": "boolean", "description": "Whether email has been verified" },
+        "lastLoginAt": { "type": "string", "format": "date-time", "description": "Timestamp of last successful authentication" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Account creation timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Account last updated timestamp" }
+      },
+      "required": ["id", "email", "name", "role", "employeeId", "status", "isEmailVerified"]
+    },
+    "email_verifications": {
+      "title": "Email Verification & OTP Database",
+      "description": "Dedicated database collection managing email verification tokens, OTPs, expiration timestamps, verification audits, and dispatch logs",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Verification record ID" },
+        "email": { "type": "string", "format": "email", "description": "Target email address to verify" },
+        "userId": { "type": "string", "description": "Associated User ID" },
+        "employeeId": { "type": "string", "description": "Associated Employee ID" },
+        "otpCode": { "type": "string", "description": "6-digit secure verification OTP code" },
+        "verificationToken": { "type": "string", "description": "Secure verification token" },
+        "status": { "type": "string", "enum": ["Pending", "Verified", "Expired", "Revoked"], "description": "Current verification state" },
+        "expiresAt": { "type": "string", "format": "date-time", "description": "Expiry timestamp for the OTP / token" },
+        "attempts": { "type": "integer", "description": "Number of failed verification attempts" },
+        "maxAttempts": { "type": "integer", "description": "Maximum allowed attempts before invalidation" },
+        "dispatchedAt": { "type": "string", "format": "date-time", "description": "When verification email/OTP was dispatched" },
+        "verifiedAt": { "type": "string", "format": "date-time", "description": "When verification was completed" },
+        "purpose": { "type": "string", "enum": ["Account_Activation", "Email_Change", "Password_Reset", "Two_Factor_Auth"], "description": "Purpose of verification" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" }
+      },
+      "required": ["id", "email", "otpCode", "status", "expiresAt", "purpose"]
+    },
+    "employees": {
+      "title": "Employee Records Database",
+      "description": "Comprehensive employee profiles including personal, job, salary, and document details",
+      "type": "object"
+    },
+    "attendance": {
+      "title": "Attendance & Check-in Database",
+      "description": "Daily check-in, check-out, working hours, and status records",
+      "type": "object"
+    },
+    "leaves": {
+      "title": "Leave Applications & Approvals Database",
+      "description": "Leave requests, duration, partial/full approvals, and financial deductions",
+      "type": "object"
+    },
+    "payrolls": {
+      "title": "Payroll & Salary Slips Database",
+      "description": "Monthly salary components, deductions, tax withholdings, and payment statuses",
+      "type": "object"
+    },
+    "notifications": {
+      "title": "Real-time Notifications Database",
+      "description": "System alerts, approval action items, and notification delivery states",
+      "type": "object"
+    },
+    "audit_logs": {
+      "title": "Security & Action Audit Logs",
+      "description": "Immutable security audits for logins, verifications, approvals, and employee changes",
+      "type": "object"
+    }
+  },
+  "firestore": {
+    "collections": {
+      "user_credentials": {
+        "entity": "user_credentials",
+        "description": "Stores user authentication and login credentials"
+      },
+      "email_verifications": {
+        "entity": "email_verifications",
+        "description": "Stores email verification OTPs, token records, and verification lifecycles"
+      },
+      "employees": {
+        "entity": "employees",
+        "description": "Stores employee master profiles and employment records"
+      },
+      "attendance": {
+        "entity": "attendance",
+        "description": "Stores attendance check-ins, check-outs, and work durations"
+      },
+      "leaves": {
+        "entity": "leaves",
+        "description": "Stores leave applications, approvals, and salary deduction tracking"
+      },
+      "payrolls": {
+        "entity": "payrolls",
+        "description": "Stores monthly payroll runs and payslip records"
+      },
+      "notifications": {
+        "entity": "notifications",
+        "description": "Stores real-time alerts and actionable leave approvals"
+      },
+      "audit_logs": {
+        "entity": "audit_logs",
+        "description": "Stores audit trails of sensitive actions"
+      }
+    }
+  }
+}
